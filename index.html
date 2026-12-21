@@ -1,19 +1,21 @@
 
-
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FS Mod Converter</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
+
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;
- font-family:Arial,sans-serif;
- background:#071426;
- color:white;
- padding:20px;
+margin:0;
+padding:20px;
+background:#071426;
+color:white;
+font-family:Arial,sans-serif;
 }
 .container{max-width:500px;margin:auto}
 header{text-align:center;padding:25px 0}
@@ -21,33 +23,37 @@ header{text-align:center;padding:25px 0}
 h1{color:#38aaff}
 p{color:#b9c9dc}
 .card{
- background:#10243d;
- padding:22px;
- border-radius:16px;
- margin-top:20px;
- border:1px solid #21466b;
+background:#10243d;
+padding:22px;
+border-radius:16px;
+border:1px solid #21466b;
 }
 input{width:100%;margin:20px 0}
 button{
- width:100%;
- padding:15px;
- border:0;
- border-radius:10px;
- background:#087de0;
- color:white;
- font-size:16px;
- font-weight:bold;
+width:100%;
+padding:15px;
+border:0;
+border-radius:10px;
+background:#087de0;
+color:white;
+font-size:16px;
+font-weight:bold;
 }
 button:disabled{opacity:.5}
 #status{
- margin-top:20px;
- padding:15px;
- background:#071426;
- border-radius:10px;
- color:#55baff;
- word-break:break-word;
+margin-top:20px;
+padding:15px;
+background:#071426;
+border-radius:10px;
+color:#55baff;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
 }
-footer{text-align:center;margin-top:35px;color:#789}
+footer{
+text-align:center;
+margin-top:35px;
+color:#789;
+}
 </style>
 </head>
 <body>
@@ -60,29 +66,86 @@ footer{text-align:center;margin-top:35px;color:#789}
 
 <div class="card">
 <h2>Selecionar MOD</h2>
-<p>Escolha um arquivo ZIP do Farming Simulator 22.</p>
+<p>Escolha um arquivo ZIP do FS22.</p>
+
 <input type="file" id="mod" accept=".zip">
-<button id="analisar">ANALISAR MOD</button>
+
+<button id="analisar" onclick="analisar()">
+ANALISAR MOD
+</button>
+
 <div id="status">Aguardando arquivo...</div>
 </div>
 
-<footer>FS Mod Converter • Versão 1.0</footer>
+<footer>FS Mod Converter • Versão 1.1</footer>
 </div>
 
 <script>
-const mod=document.getElementById("mod");
-const status=document.getElementById("status");
+async function analisar(){
+const arquivo = document.getElementById("mod").files[0];
+const status = document.getElementById("status");
+const botao = document.getElementById("analisar");
 
-document.getElementById("analisar").onclick=()=>{
- if(!mod.files.length){
- status.textContent="Selecione um arquivo ZIP primeiro.";
- return;
- }
- const file=mod.files[0];
- status.textContent="Arquivo selecionado: "+file.name+
- "\nTamanho: "+(file.size/1024/1024).toFixed(2)+" MB"+
- "\n\nPróxima etapa: análise da estrutura do mod.";
-};
+if(!arquivo){
+status.textContent = "Selecione um arquivo ZIP.";
+return;
+}
+
+botao.disabled = true;
+status.textContent = "Analisando MOD...";
+
+try{
+const zip = await JSZip.loadAsync(arquivo);
+
+const arquivos = Object.keys(zip.files)
+.filter(n => !zip.files[n].dir);
+
+const xml = arquivos.filter(n => n.toLowerCase().endsWith(".xml"));
+const i3d = arquivos.filter(n => n.toLowerCase().endsWith(".i3d"));
+const dds = arquivos.filter(n => n.toLowerCase().endsWith(".dds"));
+const lua = arquivos.filter(n => n.toLowerCase().endsWith(".lua"));
+
+let versao = "Não identificada";
+let nome = arquivo.name;
+
+const desc = arquivos.find(n => /(^|\/)modDesc\.xml$/i.test(n));
+
+if(desc){
+const conteudo = await zip.file(desc).async("string");
+
+const doc = new DOMParser()
+.parseFromString(conteudo,"application/xml");
+
+if(!doc.querySelector("parsererror")){
+versao = doc.documentElement.getAttribute("descVersion") || versao;
+nome = doc.querySelector("title > pt, title > en, title")?.textContent.trim() || nome;
+}
+}
+
+status.textContent =
+"✅ ANÁLISE CONCLUÍDA\n\n"+
+"MOD: "+nome+"\n"+
+"Tamanho: "+(arquivo.size/1048576).toFixed(2)+" MB\n"+
+"DescVersion: "+versao+"\n"+
+"Total de arquivos: "+arquivos.length+"\n\n"+
+"📄 XML: "+xml.length+"\n"+
+"🚜 I3D: "+i3d.length+"\n"+
+"🎨 Texturas DDS: "+dds.length+"\n"+
+"⚙️ Scripts LUA: "+lua.length+"\n\n"+
+"ModDesc: "+(desc ? "Encontrado" : "Não encontrado")+"\n\n"+
+"ARQUIVOS XML:\n"+xml.join("\n")+"\n\n"+
+"ARQUIVOS I3D:\n"+i3d.join("\n")+"\n\n"+
+"Conversão para FS19 ainda não implementada.";
+
+}catch(erro){
+status.textContent = "❌ Erro na análise: "+erro.message;
+}finally{
+botao.disabled = false;
+}
+}
 </script>
 </body>
 </html>
+
+
+
