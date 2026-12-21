@@ -1,56 +1,88 @@
 
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FS Mod Converter</title>
 <style>
 *{box-sizing:border-box}
-body{margin:0;padding:20px;background:#071426;color:white;font-family:Arial}
-header{text-align:center;padding:25px}
-h1{color:#32aaff}
-.card{background:#102743;border:1px solid #24527b;border-radius:16px;padding:20px;margin:18px 0}
-button,label{display:block;width:100%;padding:16px;background:#087ed0;color:white;border:0;border-radius:10px;text-align:center;font-weight:bold;margin-top:12px}
-input{display:none}
-.status{text-align:center;color:#69c5ff}
-footer{text-align:center;color:#7597b7}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#071426;
+ color:white;
+ padding:20px;
+}
+.container{max-width:500px;margin:auto}
+header{text-align:center;padding:25px 0}
+.logo{font-size:48px}
+h1{color:#38aaff}
+p{color:#b9c9dc}
+.card{
+ background:#10243d;
+ padding:22px;
+ border-radius:16px;
+ margin-top:20px;
+ border:1px solid #21466b;
+}
+input{width:100%;margin:20px 0}
+button{
+ width:100%;
+ padding:15px;
+ border:0;
+ border-radius:10px;
+ background:#087de0;
+ color:white;
+ font-size:16px;
+ font-weight:bold;
+}
+button:disabled{opacity:.5}
+#status{
+ margin-top:20px;
+ padding:15px;
+ background:#071426;
+ border-radius:10px;
+ color:#55baff;
+ word-break:break-word;
+}
+footer{text-align:center;margin-top:35px;color:#789}
 </style>
 </head>
 <body>
+<div class="container">
 <header>
-<h1>🚜 FS MOD CONVERTER</h1>
-<p>Farming Simulator 22 → 19</p>
+<div class="logo">🚜</div>
+<h1>FS MOD CONVERTER</h1>
+<p>Farming Simulator 22 → Farming Simulator 19</p>
 </header>
+
 <div class="card">
-<h2>📦 Selecionar mod</h2>
-<label for="arquivo">ESCOLHER ARQUIVO ZIP</label>
-<input type="file" id="arquivo" accept=".zip">
-<p id="nome" class="status">Nenhum arquivo selecionado</p>
+<h2>Selecionar MOD</h2>
+<p>Escolha um arquivo ZIP do Farming Simulator 22.</p>
+<input type="file" id="mod" accept=".zip">
+<button id="analisar">ANALISAR MOD</button>
+<div id="status">Aguardando arquivo...</div>
 </div>
-<div class="card">
-<h2>🔍 Analisar mod</h2>
-<button onclick="analisar()">ANALISAR MOD</button>
-<p id="analise" class="status">Aguardando arquivo...</p>
-</div>
-<div class="card">
-<h2>🔄 Conversão FS22 → FS19</h2>
-<button onclick="converter()">PREPARAR CONVERSÃO</button>
-<p id="resultado" class="status"></p>
-</div>
+
 <footer>FS Mod Converter • Versão 1.0</footer>
+</div>
+
 <script>
-let arquivo=null;
-document.getElementById("arquivo").onchange=e=>{
-arquivo=e.target.files[0];
-document.getElementById("nome").textContent=arquivo?arquivo.name:"Nenhum arquivo";
+const mod=document.getElementById("mod");
+const status=document.getElementById("status");
+
+document.getElementById("analisar").onclick=()=>{
+ if(!mod.files.length){
+ status.textContent="Selecione um arquivo ZIP primeiro.";
+ return;
+ }
+ const file=mod.files[0];
+ status.textContent="Arquivo selecionado: "+file.name+
+ "\nTamanho: "+(file.size/1024/1024).toFixed(2)+" MB"+
+ "\n\nPróxima etapa: análise da estrutura do mod.";
 };
-function analisar(){
-document.getElementById("analise").textContent=arquivo?"Arquivo selecionado. Análise técnica será implementada.":"Selecione um arquivo ZIP primeiro.";
-}
-function converter(){
-document.getElementById("resultado").textContent=arquivo?"Conversão real ainda será desenvolvida.":"Selecione um mod primeiro.";
-}
 </script>
 </body>
 </html>
