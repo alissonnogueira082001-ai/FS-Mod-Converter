@@ -126,4 +126,230 @@ class Zip {
   const out=new Uint8Array(kept);let off=0;for(const b of parts){out.set(b,off);off+=b.length}return out;
  }
  async text(e){assert(e.usize<=MAX_TEXT,'XML muito grande: '+e.name);const b=await this.inspect(e,Infinity,true);const head=new TextDecoder('windows-1252').decode(b.subarray(0,200));const label=(head.match(/encoding\s*=\s*['"]([^'"]+)/i)||[])[1];if(b[0]===255&&b[1]===254)return new TextDecoder('utf-16le',{fatal:true}).decode(b);if(b[0]===254&&b[1]===255)return new TextDecoder('utf-16be',{fatal:true}).decode(b);if(b[0]===0xef&&b[1]===0xbb&&b[2]===0xbf){try{return xmlDecoder.decode(b)}catch(e){if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b.subarray(3));throw e}}if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b);return xmlDecoder.decode(b)}
- async verifyAll(c
+ async verifyAll(cb){for(let i=0;i<this.entries.length;i++){await this.inspect(this.entries[i],0,true);if(cb)cb(i+1,this.entries.length);if(i%10===0)await yieldUI()}}
+}
+// Streaming inspector: no ciphertext is interpreted as mesh data.
+async function analyzeShapes(zip,e){
+ const rd=zip.stream(e).getReader(),freq=new Uint32Array(256),first=new Uint8Array(Math.min(128,e.usize));
+ let n=0,c=0xffffffff;
+ // SHA-256 is optional; avoid retaining large binaries in mobile memory.
+ const shaParts=e.usize<=32*MiB&&globalThis.crypto?.subtle?[]:null;
+ try{
+  while(true){const {done,value}=await rd.read();if(done)break;
+   assert(n+value.length<=e.usize,'Comprimento binário divergente: '+e.name);
+   if(n<first.length)first.set(value.subarray(0,first.length-n),n);
+   for(let i=Math.max(0,4-n);i<value.length;i++)freq[value[i]]++;
+   c=crcUpdate(c,value);n+=value.length;if(shaParts)shaParts.push(value);
+  }
+ }finally{rd.releaseLock()}
+ const actual=(c^0xffffffff)>>>0;
+ assert(n===e.usize&&actual===e.crc,'CRC ou comprimento inválido: '+e.name);
+ const payload=Math.max(0,n-4);let entropy=0;
+ if(payload)for(const count of freq)if(count){const p=count/payload;entropy-=p*Math.log2(p)}
+ let sha256=null;if(shaParts)try{const buf=await new Blob(shaParts).arrayBuffer();sha256=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).replaceAll(' ','').toLowerCase()}catch(_){}
+ const mark=n>=4?first[0]:null,known=n>=4&&[5,7].includes(mark)&&first[1]===0&&first[3]===0;
+ return {name:e.name,bytes:n,mark,head:hex(first.subarray(0,32)),header:hex(first.subarray(0,4)),headerBytes:Array.from(first.subarray(0,4)),seed:known?first[2]:null,headerKnown:known,payloadBytes:payload,entropy:payload?entropy:null,crc:actual.toString(16).padStart(8,'0').toUpperCase(),crcVerified:true,sha256,frequency:Array.from(freq),xmlLinks:[],geometryDecoded:false};
+}
+function associateShapes(res){
+ for(const i of res.i3ds){
+  if(i.shape==='sem arquivo externo')continue;
+  const v=resolveRef(res.zip,i.name,i.shape);
+  if(v.kind!=='ok'&&v.kind!=='case')continue;
+  const bin=res.shapes.find(s=>s.name===v.target);if(!bin)continue;
+  const doc=res.docs.get(i.name),ids=new Set();let refs=0;
+  for(const el of doc.getElementsByTagName('*'))if(el.hasAttribute('shapeId')){const id=el.getAttribute('shapeId');if(/^\d+$/.test(id)&&Number(id)<=4294967295){ids.add(Number(id));refs++}}
+  bin.xmlLinks.push({i3d:i.name,referenceKind:v.kind,exporter:i.exporter,shapeIdReferences:refs,uniqueShapeIds:[...ids].sort((a,b)=>a-b)});
+ }
+}
+const xmlIds=s=>s.xmlLinks.length?new Set(s.xmlLinks.flatMap(x=>x.uniqueShapeIds)).size:null;
+const entropyText=s=>s.entropy===null?'—':s.entropy.toFixed(5);
+const byteHex=v=>v==null?'—':v.toString(16).padStart(2,'0').toUpperCase();
+function parseXml(text){assert(!/<!DOCTYPE/i.test(text),'DOCTYPE não permitido para análise local.');const d=new DOMParser().parseFromString(text,'application/xml');assert(!d.querySelector('parsererror')&&d.documentElement,'XML inválido.');return d}
+function serializeXml(d){let s=new XMLSerializer().serializeToString(d);s=s.replace(/^\uFEFF?\s*<\?xml[^?]*\?>\s*/i,'').replace(/^<\?xml[^?]*\?>\s*/i,'');return '<?xml version="1.0" encoding="UTF-8"?>\n'+s}
+function norm(base,raw){const a=base?base.split('/').filter(Boolean):[];for(const seg of raw.replace(/\\/g,'/').split('/')){if(!seg||seg==='.')continue;if(seg==='..'){if(!a.length)return null;a.pop()}else a.push(seg)}return a.join('/')}
+function dirname(n){return n.includes('/')?n.slice(0,n.lastIndexOf('/')):''}
+function relative(base,target){const a=base?base.split('/'):[],b=target.split('/');while(a.length&&b.length&&a[0]===b[0]){a.shift();b.shift()}return [...a.map(()=> '..'),...b].join('/')}
+const fileExt=/\.(?:i3d(?:\.shapes)?|xml|dds|png|jpe?g|tga|bmp|ogg|wav|gls|lua|mp3|shader|gdm|grle|txt)$/i;
+const attrNames=new Set(['filename','xmlfilename','externalshapesfile','externalsoundfile','imagefilename','iconfilename','texturefilename','file','src']);
+const textNames=new Set(['filename','image','iconfilename','imagefilename','texturefilename','externalsoundfile']);
+function refs(doc){const list=[];for(const el of doc.getElementsByTagName('*')){for(const a of Array.from(el.attributes)){const v=a.value.trim();if(attrNames.has(a.name.toLowerCase())&&fileExt.test(v))list.push({el,key:a.name,value:v,kind:'attr'})}if(!el.children.length&&textNames.has(el.tagName.toLowerCase())){const v=el.textContent.trim();if(fileExt.test(v))list.push({el,value:v,kind:'text'})}}return list}
+function resolveRef(zip,owner,raw){
+ if(raw.startsWith('$')||raw.startsWith('%'))return {kind:'external'};
+ if(/^(?:[a-z]:|\/|\\|https?:)/i.test(raw))return {kind:'absolute'};
+ const bases=owner.toLowerCase().endsWith('.i3d')?[dirname(owner)]:Array.from(new Set(['',dirname(owner)]));
+ const candidates=bases.map(base=>({base,path:norm(base,raw)})).filter(x=>x.path);
+ if(!candidates.length)return {kind:'unsafe'};
+ const exact=candidates.filter(x=>zip.map.has(x.path)&&!zip.map.get(x.path).dir);
+ const distinct=a=>[...new Set(a.map(x=>x.target||x.path))];
+ if(distinct(exact).length>1)return {kind:'ambiguous'};
+ if(exact.length){const e=exact[0];return raw.includes('\\')?{kind:'case',target:e.path,replacement:relative(e.base,e.path)}:{kind:'ok',target:e.path}}
+ function possible(changeExt){let a=[];for(const e of candidates){let candidate=e.path;if(changeExt){if(!/\.(png|dds)$/i.test(candidate))continue;candidate=candidate.replace(/\.(png|dds)$/i,(_m,x)=>x.toLowerCase()==='png'?'.dds':'.png')}for(const target of zip.fold.get(candidate.toLowerCase())||[])if(!zip.map.get(target).dir)a.push({...e,target})}return a}
+ const c=possible(false);if(distinct(c).length>1)return {kind:'ambiguous'};if(c.length)return {kind:'case',target:c[0].target,replacement:relative(c[0].base,c[0].target)};
+ const e=possible(true);if(distinct(e).length>1)return {kind:'ambiguous'};if(e.length)return {kind:'extension',target:e[0].target,replacement:relative(e[0].base,e[0].target)};
+ return {kind:'missing'};
+}
+function setRef(r,v){if(r.kind==='attr')r.el.setAttribute(r.key,v);else r.el.textContent=v}
+function diagnostic(level,file,msg){return {level,file,msg}}
+async function scan(zip,label,onProgress){
+ const res={zip,label,issues:[],docs:new Map(),shapes:[],i3ds:[],dds:[],edits:[],version:null,descriptor:null,external:0,missing:0,caseFix:0,extFix:0,invalid:0,scripts:0};
+ const files=zip.entries.filter(e=>!e.dir);const desc=zip.map.get('modDesc.xml');res.descriptor=desc||null;
+ if(!desc)res.issues.push(diagnostic('critical','modDesc.xml','Descritor ausente na raiz do ZIP (não será exportado).'));
+ for(const [key,names] of zip.fold)if(names.length>1)res.issues.push(diagnostic('warning',key,'Nomes diferentes apenas por caixa: '+names.join(', ')));
+ for(let i=0;i<files.length;i++){
+  const e=files[i],n=e.name.toLowerCase();
+  try{
+   if(n.endsWith('.i3d.shapes')){
+    const bin=await analyzeShapes(zip,e);res.shapes.push(bin);if(bin.mark===null)res.issues.push(diagnostic('critical',e.name,'Cabeçalho de formas truncado.'));else if(!bin.headerKnown)res.issues.push(diagnostic('warning',e.name,'Cabeçalho fora dos casos v5/v7 conhecidos; sem interpretação da semente.'));
+   }else if(n.endsWith('.dds')){
+    const b=await zip.inspect(e,148,false);let format='inválido';if(b.length>=128&&String.fromCharCode(...b.slice(0,4))==='DDS '&&u32(b,4)===124&&u32(b,76)===32){const four=String.fromCharCode(...b.slice(84,88));format=(u32(b,80)&4)?four:'sem FourCC';if(four==='DX10'&&b.length>=148)format+=' / DXGI '+u32(b,128);res.dds.push({name:e.name,format,width:u32(b,16),height:u32(b,12)});if(four==='DX10')res.issues.push(diagnostic('warning',e.name,'DDS com cabeçalho DX10; suporte no FS19 mobile não verificado.'))}else{res.dds.push({name:e.name,format,width:0,height:0});res.issues.push(diagnostic('warning',e.name,'Cabeçalho DDS inválido ou truncado.'))}
+   }else if(n.endsWith('.xml')||n.endsWith('.i3d')){
+    const doc=parseXml(await zip.text(e));res.docs.set(e.name,doc);
+    if(e===desc){assert(doc.documentElement.tagName==='modDesc','Raiz modDesc incorreta.');res.version=doc.documentElement.getAttribute('descVersion')}
+    if(n.endsWith('.i3d')){
+     const exp=doc.getElementsByTagName('Export')[0];const shape=doc.getElementsByTagName('Shapes')[0];const shader=Array.from(doc.getElementsByTagName('Material')).filter(m=>m.hasAttribute('customShaderId')).length;
+     res.i3ds.push({name:e.name,exporter:exp?.getAttribute('version')||'não informado',shape:shape?.getAttribute('externalShapesFile')||'sem arquivo externo',shader});
+     if(shader)res.issues.push(diagnostic('info',e.name,shader+' materiais com shader personalizado; compatibilidade não testada.'));
+    }
+    for(const r of refs(doc)){
+     const v=resolveRef(zip,e.name,r.value);
+     if(v.kind==='ok')continue;
+     if(v.kind==='external'){res.external++;continue;}
+     if(v.kind==='case'||v.kind==='extension'){if(v.kind==='case')res.caseFix++;else res.extFix++;res.edits.push({owner:e.name,kind:v.kind,from:r.value,to:v.replacement});res.issues.push(diagnostic('fix',e.name,r.value+' → '+v.replacement+(v.kind==='extension'?' (extensão diferente, opcional)':'')))}
+     else {res.missing++;res.issues.push(diagnostic(v.kind==='unsafe'||v.kind==='absolute'?'critical':'warning',e.name,(v.kind==='ambiguous'?'Caminho ambíguo: ':v.kind==='absolute'?'Caminho absoluto: ':v.kind==='unsafe'?'Caminho inseguro: ':'Arquivo local não encontrado: ')+r.value))}
+    }
+   }else if(n.endsWith('.lua')){res.scripts++;res.issues.push(diagnostic('warning',e.name,'Script Lua preservado, não executado nem convertido.'))}
+  }catch(error){res.invalid++;res.issues.push(diagnostic('critical',e.name,String(error.message||error)))}
+  if(i%8===0||i===files.length-1){onProgress?.(i+1,files.length);await yieldUI()}
+ }
+ if(res.external)res.issues.push(diagnostic('info','Recursos do jogo',res.external+' referências externas ($data, $dataS etc.) não verificáveis no ZIP. Não serão alteradas.'));
+ if(desc&&!/^\d+$/.test(res.version||''))res.issues.push(diagnostic('critical','modDesc.xml','descVersion inválido ou não encontrado.'));
+ if(!res.shapes.length)res.issues.push(diagnostic('info','Geometria','Nenhum .i3d.shapes encontrado.'));
+ associateShapes(res);
+ return res;
+}
+function markers(r){return r?[...new Set(r.shapes.map(x=>x.mark).filter(x=>x!==null))].sort((a,b)=>a-b):[]}
+function markerText(r){const m=markers(r);return m.length?m.map(v=>'0x'+v.toString(16).padStart(2,'0').toUpperCase()).join(', '):'—'}
+function comparison(a,b){
+ const notes=[];if(b&&Number(a.version)>Number(b.version)&&a.version&&b.version)notes.push(diagnostic('warning','modDesc.xml','descVersion '+a.version+' é maior que '+b.version+' da referência. Alterar somente o descritor não converte o mod.'));
+ const am=markers(a),bm=markers(b);if(b&&am.length&&bm.length&&am.some(x=>!bm.includes(x)))notes.push(diagnostic('critical','Geometria binária','Origem '+markerText(a)+' ≠ referência '+markerText(b)+'. Diferença no marcador observado. Não há conversão de geometria nesta versão.'));
+ else if(am.includes(7))notes.push(diagnostic('warning','Geometria binária','Marcador 0x07 observado no Valtra FS22. Pode não ser aceito pelo FS19; geometria será preservada.'));
+ if(b){const av=[...new Set(a.i3ds.map(x=>x.exporter))],bv=[...new Set(b.i3ds.map(x=>x.exporter))];if(av.some(x=>!bv.includes(x)))notes.push(diagnostic('warning','GIANTS Editor','Exportadores I3D diferentes: '+av.join(', ')+' / '+bv.join(', ')+'.'))}
+ return notes;
+}
+// Build a conventional ZIP using original compressed byte slices for all unchanged
+// entries. Changed XMLs are stored uncompressed. No binary shape data is touched.
+function mkHeader(len){const b=new Uint8Array(len),d=view(b);return {b,w16:(o,v)=>d.setUint16(o,v,true),w32:(o,v)=>d.setUint32(o,v>>>0,true)}}
+function buildZip(zip,changes){
+ const chunks=[],central=[];let offset=0,cdLen=0;
+ for(const e of zip.entries){const modified=changes.get(e.name);const bytes=modified||zip.blob.slice(e.start,e.end);const method=modified?0:e.method;const csize=modified?modified.length:e.csize,usize=modified?modified.length:e.usize,crc=modified?crc32(modified):e.crc;const nb=enc.encode(e.name);const l=mkHeader(30);
+ l.w32(0,0x04034b50);l.w16(4,20);l.w16(6,2048);l.w16(8,method);l.w16(10,e.time);l.w16(12,e.date);l.w32(14,crc);l.w32(18,csize);l.w32(22,usize);l.w16(26,nb.length);chunks.push(l.b,nb,bytes);
+ const c=mkHeader(46);c.w32(0,0x02014b50);c.w16(4,20);c.w16(6,20);c.w16(8,2048);c.w16(10,method);c.w16(12,e.time);c.w16(14,e.date);c.w32(16,crc);c.w32(20,csize);c.w32(24,usize);c.w16(28,nb.length);c.w32(38,e.dir?16:0);c.w32(42,offset);central.push(c.b,nb);cdLen+=46+nb.length;offset+=30+nb.length+csize;}
+ assert(offset+cdLen+22<=LIMIT,'ZIP de saída ultrapassa 512 MB.');
+ const end=mkHeader(22);end.w32(0,0x06054b50);end.w16(8,zip.entries.length);end.w16(10,zip.entries.length);end.w32(12,cdLen);end.w32(16,offset);
+ return new Blob([...chunks,...central,end.b],{type:'application/zip'});
+}
+async function prepareExport(a,b,options,progress){
+ assert(a.descriptor&&a.docs.has('modDesc.xml')&&a.version&&/^\d+$/.test(a.version),'Não é possível exportar sem modDesc.xml válido na raiz.');
+ const changes=new Map(),log=[];
+ for(const [name,doc] of a.docs){
+  const cloned=doc.cloneNode(true);let dirty=false;
+  for(const r of refs(cloned)){const c=resolveRef(a.zip,name,r.value);if((c.kind==='case'&&options.fixCase)||(c.kind==='extension'&&options.fixExt)){const old=r.value;const v=resolveRef(a.zip,name,c.replacement);assert(v.kind==='ok'&&v.target===c.target,'Correção não verificável: '+name+' / '+old);setRef(r,c.replacement);log.push(name+': '+old+' → '+c.replacement);dirty=true}}
+  if(name==='modDesc.xml'&&options.desc){assert(b?.version&&/^\d+$/.test(b.version),'Referência sem descVersion válido.');if(a.version!==b.version){cloned.documentElement.setAttribute('descVersion',b.version);log.push('modDesc.xml: descVersion '+a.version+' → '+b.version+' (experimental)');dirty=true}}
+  if(dirty){const bytes=enc.encode(serializeXml(cloned));parseXml(xmlDecoder.decode(bytes));changes.set(name,bytes)}
+ }
+ const blob=buildZip(a.zip,changes);progress?.(0,1,'Conferindo estrutura do ZIP...');
+ const result=await Zip.open(blob);assert(result.entries.length===a.zip.entries.length,'Número de entradas divergente.');
+ for(const e of a.zip.entries){
+  const n=result.map.get(e.name);assert(n,'Arquivo perdido: '+e.name);
+  if(!changes.has(e.name))assert(n.crc===e.crc&&n.usize===e.usize&&n.csize===e.csize&&n.method===e.method,'Arquivo original alterado: '+e.name);
+  if(e.name.toLowerCase().endsWith('.i3d.shapes'))assert(!changes.has(e.name),'Malha alterada indevidamente.');
+ }
+ await result.verifyAll((i,n)=>progress?.(i,n,'Validando CRC '+i+'/'+n));
+ for(const [name,bytes] of changes){const e=result.map.get(name),out=await result.inspect(e,Infinity,true);assert(same(bytes,out),'XML exportado diferente: '+name);parseXml(xmlDecoder.decode(out))}
+ return {blob,log,changed:changes.size,validated:result.entries.length};
+}
+let state=null,busy=false,lastExport=null;
+const levels={critical:'Bloqueio',warning:'Atenção',fix:'Correção',info:'Info'};
+function td(tr,value,code=false){const el=document.createElement('td');if(code){const c=document.createElement('code');c.textContent=value;el.append(c)}else el.textContent=value;tr.append(el);return el}
+function tableRow(table,values){const tr=document.createElement('tr');for(const v of values)td(tr,String(v??'—'));table.append(tr);return tr}
+function status(msg,type=''){const s=$('status');s.textContent=msg;s.className=type}
+function setBusy(v){busy=v;$('source').disabled=v;$('reference').disabled=v;$('reset').disabled=v;$('analyze').disabled=v||!$('source').files.length;$('export').disabled=v||!state?.a.descriptor||!state?.a.docs.has('modDesc.xml')||!/^\d+$/.test(state?.a.version||'');$('report').disabled=v||!state;for(const id of ['fixCase','fixExt'])$(id).disabled=v;$('desc').disabled=v||!state?.b?.version||!/^\d+$/.test(state.b.version)}
+function cleanState(){++peekGeneration;binaryChoices=[];state=null;lastExport=null;for(const id of ['overview','exportPanel'])$(id).hidden=true;$('progress').hidden=true;$('exportProgress').hidden=true;$('exportStatus').textContent='';setBusy(false)}
+function updateFiles(){cleanState();$('desc').checked=false;$('fixExt').checked=false;for(const id of ['source','reference']){const f=$(id).files[0];$(id+'Name').textContent=f?f.name+' · '+size(f.size):''}status($('source').files.length?'Arquivos selecionados. Toque em Analisar.':'Escolha pelo menos o mod de origem.')}
+$('source').addEventListener('change',updateFiles);$('reference').addEventListener('change',updateFiles);
+$('reset').addEventListener('click',()=>{for(const id of ['source','reference'])$(id).value='';$('fixCase').checked=true;$('fixExt').checked=false;$('desc').checked=false;updateFiles()});
+function renderIssues(){
+ const f=$('severity').value,q=$('query').value.toLowerCase(),items=state?.issues||[],filtered=items.filter(x=>(f==='all'||x.level===f)&&(!q||(x.file+' '+x.msg).toLowerCase().includes(q)));
+ $('issues').replaceChildren();for(const x of filtered.slice(0,600)){const tr=document.createElement('tr'),cell=td(tr,'');const badge=document.createElement('span');badge.className='pill '+x.level;badge.textContent=levels[x.level];cell.append(badge);td(tr,x.file,true);td(tr,x.msg);$('issues').append(tr)}
+ if(!filtered.length)tableRow($('issues'),['—','—','Nenhum resultado.']);$('issueCount').textContent=filtered.length+' ocorrências'+(filtered.length>600?' (600 exibidas; o relatório contém todas)':'');
+}
+$('severity').addEventListener('change',renderIssues);$('query').addEventListener('input',renderIssues);
+let binaryChoices=[],peekGeneration=0;
+function renderBinary(){
+ $('shapes').replaceChildren();$('binaryFile').replaceChildren();binaryChoices=[];
+ for(const r of [state.a,state.b].filter(Boolean))for(const x of r.shapes){
+  tableRow($('shapes'),[r.label+' / '+x.name,x.bytes,x.header,x.crc+' ✓ / '+entropyText(x),xmlIds(x)]);
+  const o=document.createElement('option');o.value=String(binaryChoices.length);o.textContent=r.label+' / '+x.name;binaryChoices.push({r,x});$('binaryFile').append(o);
+ }
+ if(!binaryChoices.length)tableRow($('shapes'),['Sem arquivos validados','—','—','—','—']);
+ for(const id of ['binaryFile','peek','binaryJson','offset'])$(id).disabled=!binaryChoices.length;
+ showBinary();
+}
+function showBinary(){
+ ++peekGeneration;$('binaryFields').replaceChildren();$('dump').textContent='';$('histogram').textContent='';$('offset').value='0';
+ const item=binaryChoices[Number($('binaryFile').value)];if(!item)return;const {x}=item;
+ for(const [k,v] of [['Cabeçalho bruto (0–3)',x.header],['Offset 0: versão observada',byteHex(x.mark)],['Offsets 1 e 3: valores brutos',x.headerBytes.length===4?byteHex(x.headerBytes[1])+' / '+byteHex(x.headerBytes[3]):'—'],['Offset 2: semente (interpretação comunitária)',byteHex(x.seed)],['Payload a partir do offset 4',x.payloadBytes+' bytes'],['Entropia de Shannon (0 a 8 bits/byte)',entropyText(x)],['CRC-32 calculado e conferido',x.crc+' ✓'],['SHA-256',x.sha256||'Não calculado (HTTPS/Web Crypto ou limite de 32 MB)'],['Decodificação de geometria','NÃO implementada'],['Vínculos ao XML I3D',x.xmlLinks.map(l=>l.i3d+' | '+l.shapeIdReferences+' referências / '+l.uniqueShapeIds.length+' IDs únicos | GE '+l.exporter+' | '+l.referenceKind).join('; ')||'Sem vínculo resolvido'],['IDs do XML (não do binário)',x.xmlLinks.map(l=>l.i3d+': '+l.uniqueShapeIds.join(', ')).join('; ')||'—']])tableRow($('binaryFields'),[k,v]);
+ $('histogram').textContent=Array.from({length:16},(_,row)=>Array.from({length:16},(_,col)=>{const i=row*16+col;return byteHex(i)+':'+x.frequency[i]}).join('  ')).join('\n');
+ $('dump').textContent='Toque em Ler 128 bytes para consultar o binário real.';
+}
+$('binaryFile').addEventListener('change',showBinary);
+$('peek').addEventListener('click',async()=>{
+ const item=binaryChoices[Number($('binaryFile').value)];if(!item)return;
+ const gen=++peekGeneration,{r,x}=item;const raw=$('offset').value.trim().replace(/^0x/i,'');
+ if(!/^[0-9a-f]{1,8}$/i.test(raw)){$('dump').textContent='Offset hexadecimal inválido.';return}
+ const start=parseInt(raw,16);if(start>=x.bytes){$('dump').textContent='Offset fora do arquivo.';return}
+ $('dump').textContent='Lendo...';
+ // Stream to the selected offset, keeping at most 128 bytes.
+ try{const rd=r.zip.stream(r.zip.map.get(x.name)).getReader(),out=new Uint8Array(Math.min(128,x.bytes-start));let n=0,kept=0;
+  try{while(kept<out.length){const {done,value}=await rd.read();if(done)break;const from=Math.max(0,start-n);if(from<value.length){const part=value.subarray(from,from+out.length-kept);out.set(part,kept);kept+=part.length}n+=value.length;if(gen!==peekGeneration)break}}finally{await rd.cancel();rd.releaseLock()}
+  if(gen!==peekGeneration)return;assert(kept===out.length,'Binário truncado');const rows=[];
+  for(let i=0;i<out.length;i+=16){const a=out.subarray(i,i+16);rows.push((start+i).toString(16).padStart(8,'0')+'  '+hex(a).padEnd(47,' ')+'  '+Array.from(a,v=>v>=32&&v<127?String.fromCharCode(v):'.').join(''))}
+  $('dump').textContent=rows.join('\n');
+ }catch(e){if(gen===peekGeneration)$('dump').textContent=String(e.message||e)}
+});
+$('binaryJson').addEventListener('click',()=>{if(!state)return;const data={version:'2.1',geometryDecoded:false,geometryConverted:false,archives:[state.a,state.b].filter(Boolean).map(r=>({label:r.label,descVersion:r.version,files:r.shapes}))};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'FS_Mod_Converter_2_1_binario.json')});
+function render(){
+ const {a,b,issues}=state;
+ $('metrics').replaceChildren();for(const [label,num] of [['Arquivos de origem',a.zip.entries.filter(e=>!e.dir).length],['Arquivos shapes',a.shapes.length],['Correções possíveis',a.caseFix+a.extFix]]){const el=document.createElement('div');el.className='metric';const span=document.createElement('span');span.textContent=label;const bold=document.createElement('b');bold.textContent=num;el.append(span,bold);$('metrics').append(el)}
+ $('compare').replaceChildren();const exp=x=>x?[...new Set(x.i3ds.map(i=>i.exporter))].join(', ')||'—':'—';
+ for(const [key,av,bv] of [['descVersion',a.version,b?.version],['Versões observadas .shapes',markerText(a),markerText(b)],['Shapes com CRC validado',a.shapes.length,b?.shapes.length],['Bytes shapes',a.shapes.reduce((n,x)=>n+x.bytes,0),b?.shapes.reduce((n,x)=>n+x.bytes,0)],['Exportador GIANTS',exp(a),exp(b)],['I3D',a.i3ds.length,b?.i3ds.length],['DDS',a.dds.length,b?.dds.length],['Referências externas',a.external,b?.external],['Refs. sem solução automática',a.missing,b?.missing]])tableRow($('compare'),[key,av,bv]);
+ renderBinary();
+ $('assets').textContent=[a,b].filter(Boolean).map(r=>r.label+'\n'+r.i3ds.map(x=>x.name+' | GE '+x.exporter+' | shapes: '+x.shape+' | shaders: '+x.shader).join('\n')+'\n'+r.dds.map(x=>x.name+' | '+x.width+'×'+x.height+' | '+x.format).join('\n')).join('\n\n');
+ $('exportNotice').textContent='Geometria permanecerá inalterada. '+(issues.some(x=>x.level==='critical')?'Há bloqueios ou diferenças na análise: o ZIP pode continuar invisível ou não funcionar. ':'')+'Teste em um save separado e mantenha o original.';
+ $('overview').hidden=false;$('exportPanel').hidden=false;renderIssues();setBusy(false);
+}
+$('analyze').addEventListener('click',async()=>{
+ cleanState();setBusy(true);$('progress').hidden=false;$('progress').value=0;
+ try{
+  status('Lendo diretório ZIP de origem...');const az=await Zip.open($('source').files[0]);const rf=$('reference').files[0];const bz=rf?await Zip.open(rf):null;
+  const a=await scan(az,'Origem',(i,n)=>{status('Analisando origem: '+i+'/'+n);$('progress').value=(i/n)*(bz?50:100)});
+  const b=bz?await scan(bz,'Referência',(i,n)=>{status('Analisando referência: '+i+'/'+n);$('progress').value=50+50*i/n}):null;
+  state={a,b,issues:[...comparison(a,b),...a.issues,...(b?b.issues.map(x=>({...x,file:'[Referência] '+x.file})):[])]};render();status('Análise concluída. '+state.issues.length+' ocorrências encontradas.','ok');$('progress').value=100;
+ }catch(e){cleanState();status(String(e.message||e),'error')}finally{setBusy(false)}
+});
+function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
+$('export').addEventListener('click',async()=>{
+ if(!state||busy)return;setBusy(true);$('exportProgress').hidden=false;$('exportProgress').value=0;$('exportStatus').textContent='Preparando XMLs e copiando arquivos originais...';
+ try{const {a,b}=state;const options={fixCase:$('fixCase').checked,fixExt:$('fixExt').checked,desc:$('desc').checked};const r=await prepareExport(a,b,options,(i,n,m)=>{$('exportProgress').value=i/n*100;$('exportStatus').textContent=m});lastExport={...r,blob:undefined};let name=$('source').files[0].name.replace(/\.zip$/i,'').replace(/[^a-zA-Z0-9_\-]/g,'_');download(r.blob,name+'_FS19_EXPERIMENTAL.zip');$('exportStatus').textContent='ZIP gerado: '+r.changed+' XMLs modificados; '+r.validated+' entradas verificadas por CRC. Shapes preservados. '+(r.changed===0?'Nenhuma alteração selecionada se aplicou.':'');$('exportProgress').value=100;}catch(e){$('exportStatus').textContent='Falha: '+String(e.message||e)}finally{setBusy(false)}
+});
+$('report').addEventListener('click',()=>{
+ if(!state)return;const {a,b,issues}=state;const lines=['FS MOD CONVERTER 2.1 — ALISSON','Relatório local. Conversão binária de geometria NÃO implementada.','Origem: '+$('source').files[0].name,'Referência: '+($('reference').files[0]?.name||'não fornecida'),''];
+ for(const r of [a,b].filter(Boolean)){lines.push(r.label+' | descVersion='+r.version+' | marcadores '+markerText(r));for(const s of r.shapes)lines.push(s.name+' | '+s.bytes+' bytes | CRC '+s.crc+' | HEX '+s.head);for(const i of r.i3ds)lines.push(i.name+' | GE '+i.exporter+' | shaders '+i.shader);lines.push('');}
+ lines.push('OCORRÊNCIAS');for(const x of issues)lines.push('['+levels[x.level]+'] '+x.file+': '+x.msg);
+ if(lastExport){lines.push('','EXPORTAÇÃO: '+lastExport.changed+' XMLs modificados; '+lastExport.validated+' entradas verificadas por CRC.',...lastExport.log)}else lines.push('','Nenhuma exportação nesta análise.');
+ download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'FS_Mod_Converter_2_1_relatorio.txt');
+});
+updateFiles();
+</script>
+</body>
+</html>
