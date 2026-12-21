@@ -3,9 +3,8 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <title>FS Mod Converter</title>
-
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <style>
@@ -32,6 +31,7 @@ input{width:100%;margin:20px 0}
 button{
 width:100%;
 padding:15px;
+margin-bottom:10px;
 border:0;
 border-radius:10px;
 background:#087de0;
@@ -39,9 +39,9 @@ color:white;
 font-size:16px;
 font-weight:bold;
 }
-button:disabled{opacity:.5}
+button:disabled{opacity:.4}
 #status{
-margin-top:20px;
+margin-top:15px;
 padding:15px;
 background:#071426;
 border-radius:10px;
@@ -56,6 +56,7 @@ color:#789;
 }
 </style>
 </head>
+
 <body>
 <div class="container">
 <header>
@@ -66,86 +67,199 @@ color:#789;
 
 <div class="card">
 <h2>Selecionar MOD</h2>
-<p>Escolha um arquivo ZIP do FS22.</p>
-
 <input type="file" id="mod" accept=".zip">
 
-<button id="analisar" onclick="analisar()">
+<button id="btnAnalisar" onclick="analisar()">
 ANALISAR MOD
+</button>
+
+<button id="btnConverter" onclick="converter()" disabled>
+CONVERTER MOD
 </button>
 
 <div id="status">Aguardando arquivo...</div>
 </div>
 
-<footer>FS Mod Converter • Versão 1.1</footer>
+<footer>FS Mod Converter • Versão 1.2</footer>
 </div>
 
 <script>
-async function analisar(){
-const arquivo = document.getElementById("mod").files[0];
+let arquivoOriginal = null;
+
+const entrada = document.getElementById("mod");
 const status = document.getElementById("status");
-const botao = document.getElementById("analisar");
+const btnAnalisar = document.getElementById("btnAnalisar");
+const btnConverter = document.getElementById("btnConverter");
+
+entrada.onchange = function(){
+arquivoOriginal = null;
+btnConverter.disabled = true;
+status.textContent = "Arquivo selecionado. Analise o MOD.";
+};
+
+function lerXML(conteudo){
+const doc = new DOMParser()
+.parseFromString(conteudo,"application/xml");
+
+if(doc.querySelector("parsererror")){
+throw new Error("XML inválido.");
+}
+return doc;
+}
+
+async function analisar(){
+const arquivo = entrada.files[0];
 
 if(!arquivo){
 status.textContent = "Selecione um arquivo ZIP.";
 return;
 }
 
-botao.disabled = true;
+arquivoOriginal = null;
+btnAnalisar.disabled = true;
+btnConverter.disabled = true;
+entrada.disabled = true;
+
 status.textContent = "Analisando MOD...";
 
 try{
 const zip = await JSZip.loadAsync(arquivo);
-
-const arquivos = Object.keys(zip.files)
+const nomes = Object.keys(zip.files)
 .filter(n => !zip.files[n].dir);
 
-const xml = arquivos.filter(n => n.toLowerCase().endsWith(".xml"));
-const i3d = arquivos.filter(n => n.toLowerCase().endsWith(".i3d"));
-const dds = arquivos.filter(n => n.toLowerCase().endsWith(".dds"));
-const lua = arquivos.filter(n => n.toLowerCase().endsWith(".lua"));
+const desc = nomes.find(n => n === "modDesc.xml");
 
-let versao = "Não identificada";
-let nome = arquivo.name;
+if(!desc){
+throw new Error("modDesc.xml não encontrado na raiz do ZIP.");
+}
 
-const desc = arquivos.find(n => /(^|\/)modDesc\.xml$/i.test(n));
+const doc = lerXML(await zip.file(desc).async("string"));
+const versao = doc.documentElement.getAttribute("descVersion");
 
-if(desc){
-const conteudo = await zip.file(desc).async("string");
+const xml = nomes.filter(n => /\.xml$/i.test(n));
+const i3d = nomes.filter(n => /\.i3d$/i.test(n));
+const dds = nomes.filter(n => /\.dds$/i.test(n));
+const lua = nomes.filter(n => /\.lua$/i.test(n));
 
-const doc = new DOMParser()
-.parseFromString(conteudo,"application/xml");
+let referencias = 0;
+let invalidos = 0;
 
-if(!doc.querySelector("parsererror")){
-versao = doc.documentElement.getAttribute("descVersion") || versao;
-nome = doc.querySelector("title > pt, title > en, title")?.textContent.trim() || nome;
+for(const nome of xml){
+const conteudo = await zip.file(nome).async("string");
+
+if(conteudo.includes("$data/")){
+referencias++;
+}
+
+try{
+lerXML(conteudo);
+}catch(e){
+invalidos++;
 }
 }
 
 status.textContent =
 "✅ ANÁLISE CONCLUÍDA\n\n"+
-"MOD: "+nome+"\n"+
-"Tamanho: "+(arquivo.size/1048576).toFixed(2)+" MB\n"+
-"DescVersion: "+versao+"\n"+
-"Total de arquivos: "+arquivos.length+"\n\n"+
-"📄 XML: "+xml.length+"\n"+
-"🚜 I3D: "+i3d.length+"\n"+
-"🎨 Texturas DDS: "+dds.length+"\n"+
-"⚙️ Scripts LUA: "+lua.length+"\n\n"+
-"ModDesc: "+(desc ? "Encontrado" : "Não encontrado")+"\n\n"+
-"ARQUIVOS XML:\n"+xml.join("\n")+"\n\n"+
-"ARQUIVOS I3D:\n"+i3d.join("\n")+"\n\n"+
-"Conversão para FS19 ainda não implementada.";
+"Arquivo: "+arquivo.name+"\n"+
+"Versão original: "+versao+"\n"+
+"Versão de destino: 53\n"+
+"Total de arquivos: "+nomes.length+"\n\n"+
+"XML: "+xml.length+"\n"+
+"I3D: "+i3d.length+"\n"+
+"DDS: "+dds.length+"\n"+
+"LUA: "+lua.length+"\n\n"+
+"XML inválidos: "+invalidos+"\n"+
+"XML com referências $data/: "+referencias+"\n\n"+
+"⚠️ Modelos, scripts e referências precisam de revisão.";
 
-}catch(erro){
-status.textContent = "❌ Erro na análise: "+erro.message;
+if(doc.documentElement.localName === "modDesc" &&
+Number(versao) > 53 &&
+invalidos === 0){
+arquivoOriginal = arquivo;
+btnConverter.disabled = false;
+}
+
+}catch(e){
+status.textContent = "❌ Erro: "+e.message;
 }finally{
-botao.disabled = false;
+btnAnalisar.disabled = false;
+entrada.disabled = false;
+}
+}
+
+async function converter(){
+if(!arquivoOriginal)return;
+
+btnConverter.disabled = true;
+btnAnalisar.disabled = true;
+entrada.disabled = true;
+
+status.textContent = "Preparando conversão experimental...";
+
+try{
+const zip = await JSZip.loadAsync(arquivoOriginal);
+
+const doc = lerXML(
+await zip.file("modDesc.xml").async("string")
+);
+
+const antiga = doc.documentElement.getAttribute("descVersion");
+
+doc.documentElement.setAttribute("descVersion","53");
+
+const novoXML = new XMLSerializer().serializeToString(doc);
+
+zip.file("modDesc.xml",novoXML);
+
+const blob = await zip.generateAsync({
+type:"blob",
+compression:"DEFLATE",
+compressionOptions:{level:3}
+},function(meta){
+status.textContent =
+"Gerando ZIP: "+Math.round(meta.percent)+"%";
+});
+
+let nome = arquivoOriginal.name
+.replace(/^FS22_/i,"")
+.replace(/\.zip$/i,"")
+.replace(/[^a-zA-Z0-9_]/g,"_");
+
+nome = "FS19_"+nome+"_Experimental.zip";
+
+const link = document.createElement("a");
+const url = URL.createObjectURL(blob);
+
+link.href = url;
+link.download = nome;
+document.body.appendChild(link);
+link.click();
+link.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+
+status.textContent =
+"✅ ZIP EXPERIMENTAL GERADO!\n\n"+
+"DescVersion: "+antiga+" → 53\n"+
+"Arquivo: "+nome+"\n\n"+
+"Arquivo original preservado.\n\n"+
+"⚠️ Conversão parcial: I3D, LUA, texturas "+
+"e demais XML ainda não foram adaptados.\n"+
+"É necessário testar no FS19.";
+
+}catch(e){
+status.textContent = "❌ Erro: "+e.message;
+}finally{
+btnConverter.disabled = false;
+btnAnalisar.disabled = false;
+entrada.disabled = false;
 }
 }
 </script>
 </body>
 </html>
+
+
 
 
 
