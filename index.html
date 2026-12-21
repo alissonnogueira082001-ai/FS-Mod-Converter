@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FS Mod Converter</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;padding:20px;background:#071426;color:white;font-family:Arial}
+header{text-align:center;padding:25px}
+h1{color:#32aaff}
+.card{background:#102743;border:1px solid #24527b;border-radius:16px;padding:20px;margin:18px 0}
+button,label{display:block;width:100%;padding:16px;background:#087ed0;color:white;border:0;border-radius:10px;text-align:center;font-weight:bold;margin-top:12px}
+input{display:none}
+.status{text-align:center;color:#69c5ff}
+footer{text-align:center;color:#7597b7}
+</style>
+</head>
+<body>
+<header>
+<h1>🚜 FS MOD CONVERTER</h1>
+<p>Farming Simulator 22 → 19</p>
+</header>
+<div class="card">
+<h2>📦 Selecionar mod</h2>
+<label for="arquivo">ESCOLHER ARQUIVO ZIP</label>
+<input type="file" id="arquivo" accept=".zip">
+<p id="nome" class="status">Nenhum arquivo selecionado</p>
+</div>
+<div class="card">
+<h2>🔍 Analisar mod</h2>
+<button onclick="analisar()">ANALISAR MOD</button>
+<p id="analise" class="status">Aguardando arquivo...</p>
+</div>
+<div class="card">
+<h2>🔄 Conversão FS22 → FS19</h2>
+<button onclick="converter()">PREPARAR CONVERSÃO</button>
+<p id="resultado" class="status"></p>
+</div>
+<footer>FS Mod Converter • Versão 1.0</footer>
+<script>
+let arquivo=null;
+document.getElementById("arquivo").onchange=e=>{
+arquivo=e.target.files[0];
+document.getElementById("nome").textContent=arquivo?arquivo.name:"Nenhum arquivo";
+};
+function analisar(){
+document.getElementById("analise").textContent=arquivo?"Arquivo selecionado. Análise técnica será implementada.":"Selecione um arquivo ZIP primeiro.";
+}
+function converter(){
+document.getElementById("resultado").textContent=arquivo?"Conversão real ainda será desenvolvida.":"Selecione um mod primeiro.";
+}
+</script>
+</body>
+</html>
