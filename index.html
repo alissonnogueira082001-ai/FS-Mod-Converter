@@ -1,133 +1,59 @@
 <!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#081b35">
-<title>FS Mod Converter 2.2 | Alisson</title>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#0b2347"><title>FS Mod Converter 3.0 — Alisson</title>
 <style>
-:root{color-scheme:dark;--bg:#071528;--panel:#10233d;--panel2:#142c49;--edge:#274664;--text:#ebf5ff;--muted:#a2bdd6;--blue:#2189f7;--light:#7bc4ff;--green:#67e0b0;--yellow:#ffd17b;--red:#ff9c9c}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#153d67 0,transparent 50%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}main{max-width:930px;margin:auto;padding:20px 16px 48px}header{display:flex;align-items:center;gap:13px;padding:10px 0 24px}.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#40a9ff,#0861c7);box-shadow:0 8px 30px #0b79d84a;display:grid;place-items:center;font-size:21px;font-weight:900;letter-spacing:-1px;color:white}h1{font-size:clamp(21px,5vw,31px);line-height:1.15;margin:0;letter-spacing:-.6px}header p{margin:3px 0 0;color:var(--muted);font-size:13px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}p{margin:0 0 10px}.panel{background:linear-gradient(130deg,var(--panel),#0b2038);border:1px solid var(--edge);border-radius:18px;margin-bottom:14px;padding:17px;box-shadow:0 12px 30px #0002}.notice{background:#152c47;border-left:3px solid var(--light);padding:12px 14px;color:#c6def6;font-size:13px;border-radius:7px;margin-bottom:15px}.notice strong{color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.file-card{display:block;border:1px dashed #4577a6;border-radius:13px;padding:14px;background:#0a1b30;cursor:pointer;min-width:0}.file-card:hover,.file-card:focus-within{border-color:var(--light);background:#122d4d}.file-card strong{display:block;font-size:15px}.file-card small{color:var(--muted);display:block;margin:4px 0 10px}.file-card input{display:block;font-size:13px;width:100%;color:var(--muted)}input::file-selector-button{border:0;border-radius:7px;padding:9px;background:#244b73;color:white;font-weight:650;cursor:pointer;margin-right:6px}.file-name{font-size:12px;color:var(--light);margin-top:9px;overflow-wrap:anywhere;min-height:18px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{background:linear-gradient(150deg,#289cff,#0966d4);border:1px solid #42a4ff;border-radius:10px;color:white;font-size:14px;font-weight:700;padding:12px 16px;min-height:44px;cursor:pointer}button:hover{filter:brightness(1.1)}button.secondary{background:#172e4b;border-color:#365d83}button:disabled{opacity:.42;cursor:not-allowed;filter:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #89caff;outline-offset:3px}progress{display:block;width:100%;height:8px;margin:10px 0 0;accent-color:var(--blue)}#status{font-size:13px;margin-top:10px;color:var(--muted);overflow-wrap:anywhere}#status.error{color:var(--red)}#status.ok{color:var(--green)}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:#0b1d33;border:1px solid #244662;border-radius:12px;padding:10px;min-width:0}.metric span{display:block;font-size:11px;color:var(--muted)}.metric b{display:block;font-size:22px;font-weight:800;color:var(--light);overflow-wrap:anywhere}.scroll{overflow-x:auto;max-height:430px;overflow-y:auto;border:1px solid #244662;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #1e3a55;vertical-align:top;overflow-wrap:anywhere}thead{position:sticky;top:0;z-index:1;background:#163952}th{color:#b9daf4;font-weight:650}td code{font-size:11px;white-space:normal;color:var(--light)}.pill{display:inline-block;border-radius:6px;font-weight:750;font-size:11px;padding:3px 7px;white-space:nowrap;background:#23445c;color:var(--light)}.pill.critical{background:#5b2b3b;color:var(--red)}.pill.warning{background:#523d25;color:var(--yellow)}.pill.fix{background:#17433d;color:var(--green)}.pill.info{background:#21415d;color:#b8d9fb}.muted{font-size:12px;color:var(--muted)}.sub{margin-top:18px}.switch{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #244662;cursor:pointer}.switch input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:3px 0 0}.switch strong{display:block;font-size:14px}.switch small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}select,input[type=search]{background:#081b30;color:var(--text);border:1px solid #355c80;border-radius:8px;padding:9px;font-size:13px;min-width:0}input[type=search]{flex:1}details{margin:12px 0}summary{cursor:pointer;color:var(--light);font-weight:650;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#081a2d;border-radius:9px;padding:10px;font-size:12px;color:#b9d9f6;max-height:290px;overflow:auto}.danger{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:12px;padding:5px 0}button.primary{flex:1}button.secondary{flex:1}[hidden]{display:none!important}@media(max-width:580px){main{padding:15px 12px 35px}.grid{grid-template-columns:1fr}.panel{padding:14px}.summary{gap:5px}.metric{padding:8px}.metric b{font-size:19px}.actions button{flex:1}.scroll{max-height:380px}th,td{padding:7px;font-size:11px}.logo{width:48px;height:48px}}
-</style>
-</head>
-<body>
-<main>
-<header><div class="logo" aria-hidden="true">FS</div><div><h1>FS Mod Converter <span style="color:var(--light)">2.2</span></h1><p>Alisson • FS22 para FS19 • Android / navegador</p></div></header>
-<div class="notice"><strong>Modo experimental:</strong> decodifica a estrutura v5/v7 e verifica índices e posições onde o layout é conhecido. Não converte a geometria para FS19. Os ZIPs ficam no seu aparelho.</div>
-<section class="panel">
-<h2>1. Selecione os mods</h2>
-<div class="grid">
-<label class="file-card"><strong>Mod de origem (FS22)</strong><small>O ZIP que você quer adaptar.</small><input id="source" type="file" accept=".zip,application/zip" aria-label="Mod de origem FS22"><div class="file-name" id="sourceName"></div></label>
-<label class="file-card"><strong>Referência funcional (FS19)</strong><small>Opcional, mas recomendado: escolha um mod que você já testou.</small><input id="reference" type="file" accept=".zip,application/zip" aria-label="Mod de referência FS19"><div class="file-name" id="referenceName"></div></label>
-</div>
-<div class="actions"><button id="analyze" class="primary" disabled>Analisar arquivos</button><button id="reset" class="secondary">Limpar</button></div>
-<progress id="progress" max="100" value="0" hidden></progress><div id="status" role="status" aria-live="polite">Escolha pelo menos o mod de origem.</div>
-</section>
-<section class="panel" id="overview" hidden>
-<h2>2. Resultado da análise</h2>
-<div class="summary" id="metrics"></div>
-<div class="scroll"><table><thead><tr><th>Indicador</th><th>Origem</th><th>Referência</th></tr></thead><tbody id="compare"></tbody></table></div>
-<p class="muted" style="margin-top:10px">Versões observadas: 05 no A135 FS19 e 07 no A144 FS22. A interpretação do cabeçalho segue documentação comunitária; não é uma especificação oficial.</p>
-<div class="sub"><h3>Leitor binário experimental</h3>
-<div class="scroll"><table><thead><tr><th>ZIP / arquivo</th><th>Bytes</th><th>Cabeçalho (4 B)</th><th>CRC / entropia</th><th>Decodificação / IDs XML*</th></tr></thead><tbody id="shapes"></tbody></table></div>
-<p class="muted">* Entidades decodificadas e IDs únicos encontrados no XML; malha verificada significa somente subsets, índices e posições conferidos.</p>
-<label for="binaryFile" class="muted">Inspecionar arquivo</label><select id="binaryFile" style="display:block;width:100%;margin:5px 0 10px"></select>
-<div id="binaryDetail" class="scroll"><table><tbody id="binaryFields"></tbody></table></div>
-<div class="sub"><h3>Entidades decodificadas</h3><p class="muted" id="entityStatus"></p><input id="entitySearch" type="search" placeholder="Buscar nome ou ID..." aria-label="Buscar entidade"><div class="scroll" style="margin-top:8px"><table><thead><tr><th>ID / nome</th><th>Tipo / bytes</th><th>Vértices / triângulos</th><th>Verificação</th></tr></thead><tbody id="entityRows"></tbody></table></div><p class="muted" id="entityCount"></p></div><div class="toolbar"><label for="offset" class="muted">Offset em hex (ex.: 0, 10, FF)</label><input id="offset" type="text" value="0" inputmode="text" maxlength="10" style="width:100px;background:#081b30;color:white;border:1px solid #355c80;padding:9px;border-radius:8px"><button id="peek" class="secondary">Ler 128 bytes</button></div>
-<pre id="dump" aria-live="polite"></pre>
-<details><summary>Distribuição dos bytes após o cabeçalho</summary><pre id="histogram"></pre></details>
-<details><summary>Metodologia e limites do leitor 2.2</summary><p class="muted">O leitor valida CRC-32 e tamanho; interpreta o cabeçalho v5/v7 e decifra cada registro separadamente com o contador de blocos correto. Lê tipo, tamanho, nome e ID e confere a estrutura inteira até o final do arquivo. Para tipo 1 com flags conhecidas, verifica limites dos subsets, índices e posições finitas. Atributos restantes, materiais, animação, skinning, física e compatibilidade do jogo não são verificados. Flags desconhecidas deixam a malha como não verificada. Limite de decodificação: 64 MB por arquivo e 30 mil entidades. O XML pode ter IDs repetidos; a comparação usa IDs únicos. Não altera marcadores, não converte nem regrava geometria.</p><p class="muted">Código de interoperabilidade adaptado de <a style="color:var(--light)" href="https://github.com/Donkie/I3DShapesTool" target="_blank" rel="noopener">I3DShapesTool (MIT)</a> e <a style="color:var(--light)" href="https://github.com/BrewingCoder/giants-fs-codecs" target="_blank" rel="noopener">giants-fs-codecs (MIT)</a>. Licenças incluídas no código HTML.</p></details>
-<div class="actions"><button id="binaryJson" class="secondary">Baixar análise binária (JSON)</button></div>
-</div>
-<details><summary>Arquivos I3D e texturas DDS</summary><pre id="assets"></pre></details>
-<div class="sub"><h3>Incompatibilidades e referências</h3><div class="toolbar"><select id="severity" aria-label="Filtrar incompatibilidades"><option value="all">Todas</option><option value="critical">Bloqueios</option><option value="warning">Atenção</option><option value="fix">Correções</option><option value="info">Informações</option></select><input id="query" type="search" placeholder="Buscar arquivo..." aria-label="Buscar arquivo"></div><div class="scroll"><table><thead><tr><th>Tipo</th><th>Arquivo</th><th>Detalhe</th></tr></thead><tbody id="issues"></tbody></table></div><p class="muted" id="issueCount" style="margin-top:7px"></p></div>
-</section>
-<section class="panel" id="exportPanel" hidden>
-<h2>3. Exportar ZIP experimental</h2>
-<label class="switch"><input id="fixCase" type="checkbox" checked><div><strong>Corrigir maiúsculas, minúsculas e barras</strong><small>Só quando existe um único caminho local correspondente.</small></div></label>
-<label class="switch"><input id="fixExt" type="checkbox"><div><strong>Trocar referência PNG ↔ DDS, se o outro arquivo existir</strong><small>Opcional. Não converte nem modifica a textura.</small></div></label>
-<label class="switch"><input id="desc" type="checkbox" disabled><div><strong>Usar descVersion do ZIP de referência</strong><small>Experimento de registro na loja. Não garante compatibilidade de motor, física ou gráfico.</small></div></label>
-<p class="muted" style="margin-top:12px">Malhas, texturas, scripts e demais arquivos são preservados. XMLs alterados serão revalidados. O ZIP exportado passa por verificação CRC de todos os arquivos.</p>
-<div class="notice" id="exportNotice"></div>
-<div class="actions"><button id="export" class="primary">Gerar ZIP experimental</button><button id="report" class="secondary">Baixar relatório</button></div>
-<progress id="exportProgress" max="100" value="0" hidden></progress><div id="exportStatus" role="status" aria-live="polite" class="muted" style="margin-top:10px"></div>
-</section>
-<footer>FS Mod Converter 2.2 • Alisson • Processamento local</footer>
-<details class="panel"><summary>Resultados de referência dos Valtra originais</summary>
-<p class="muted" style="margin-top:10px">Teste de desenvolvimento com os ZIPs previamente enviados: FS19_ValtraASeries.zip e FS22_ValtraASeriesSA_NattoEdit.zip. Valores fixos de referência; os resultados acima são calculados a partir dos arquivos selecionados.</p>
-<div class="scroll"><table><thead><tr><th>Arquivo</th><th>Bytes</th><th>Header</th><th>CRC-32</th><th>IDs XML únicos</th></tr></thead><tbody>
-<tr><td>FS19 ASeries</td><td>9596184</td><td>05 00 D6 00</td><td>0526EFC3</td><td>193</td></tr>
-<tr><td>FS19 A5Series</td><td>9611612</td><td>05 00 A5 00</td><td>80308619</td><td>194</td></tr>
-<tr><td>FS22 A144</td><td>11072892</td><td>07 00 D5 00</td><td>B04DDDA4</td><td>231</td></tr>
-</tbody></table></div>
-<p class="muted" style="margin-top:10px">Teste do núcleo 2.2 em Node.js com os três ZIPs originais: 21 arquivos de formas, 945 entidades decifradas, 945 IDs XML encontrados, 941 malhas com índices/subsets/posições conferidos. Quatro entidades têm flag desconhecida 0x1000003. A exportação experimental modificou 12 XMLs e verificou 120 entradas; os 10 shapes de origem permaneceram idênticos byte a byte. Interface em Android e execução no jogo não testadas.</p>
-</details>
-</main>
-<script>
-'use strict';
-const $=id=>document.getElementById(id);
-const enc=new TextEncoder(), utf8=new TextDecoder('utf-8',{fatal:true}), xmlDecoder=new TextDecoder('utf-8',{fatal:true});
-const MiB=1024*1024, LIMIT=512*MiB, MAX_ENTRY=256*MiB, MAX_TOTAL=2*1024*MiB, MAX_TEXT=8*MiB, MAX_ENTRIES=10000;
-const CRC_TABLE=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?(0xedb88320^(n>>>1)):(n>>>1);return n>>>0});
-const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);
-const u16=(b,o)=>view(b).getUint16(o,true),u32=(b,o)=>view(b).getUint32(o,true);
-const crcUpdate=(crc,b)=>{for(let i=0;i<b.length;i++)crc=CRC_TABLE[(crc^b[i])&255]^(crc>>>8);return crc>>>0};
-const crc32=b=>(crcUpdate(0xffffffff,b)^0xffffffff)>>>0;
-const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
-const size=n=>n<1024?n+' B':n<MiB?(n/1024).toFixed(1)+' KB':(n/MiB).toFixed(1)+' MB';
-const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
-const read=async(blob,a,b)=>new Uint8Array(await blob.slice(a,b).arrayBuffer());
-const yieldUI=()=>new Promise(r=>setTimeout(r,0));
-function assert(v,m){if(!v)throw new Error(m)}
-function safeName(n){return n.length>0&&!n.includes('\\')&&!n.startsWith('/')&&!/^[a-z]:/i.test(n)&&!n.includes('\0')&&!n.split('/').some(p=>p==='..'||p==='.')&& !n.includes('//')}
-function decodeName(b,flags){if(!(flags&2048)&&b.some(v=>v>=128))throw new Error('Nome legado não ASCII sem marca UTF-8: ZIP não suportado. Recompacte com nomes UTF-8.');return utf8.decode(b)}
-class Zip {
- constructor(blob,entries){this.blob=blob;this.entries=entries;this.map=new Map(entries.map(e=>[e.name,e]));this.fold=new Map();for(const e of entries){const k=e.name.toLowerCase();if(!this.fold.has(k))this.fold.set(k,[]);this.fold.get(k).push(e.name)}}
- static async open(blob){
-  assert(blob.size>=22&&blob.size<=LIMIT,'ZIP fora do limite de 512 MB ou inválido.');
-  const tail=await read(blob,Math.max(0,blob.size-65557),blob.size);let pos=-1;
-  for(let i=tail.length-22;i>=0;i--)if(u32(tail,i)===0x06054b50&&i+22+u16(tail,i+20)===tail.length){pos=i;break}
-  assert(pos>=0,'Fim do ZIP não encontrado.');
-  const count=u16(tail,pos+10),cdSize=u32(tail,pos+12),cdOff=u32(tail,pos+16),end=blob.size-tail.length+pos;
-  assert(u16(tail,pos+4)===0&&u16(tail,pos+6)===0&&u16(tail,pos+8)===count,'ZIP multidisco não suportado.');
-  assert(count>0&&count<65535&&count<=MAX_ENTRIES&&cdOff!==0xffffffff&&cdSize!==0xffffffff&&cdOff+cdSize===end&&cdSize<=32*MiB,'ZIP64 ou diretório ZIP inválido.');
-  const cd=await read(blob,cdOff,cdOff+cdSize);let p=0,total=0;const entries=[],seen=new Set();
-  for(let i=0;i<count;i++){
-   assert(p+46<=cd.length&&u32(cd,p)===0x02014b50,'Diretório central corrompido.');
-   const flags=u16(cd,p+8),method=u16(cd,p+10),crc=u32(cd,p+16),csize=u32(cd,p+20),usize=u32(cd,p+24),nl=u16(cd,p+28),xl=u16(cd,p+30),cl=u16(cd,p+32),off=u32(cd,p+42),attrs=u32(cd,p+38);
-   assert(p+46+nl+xl+cl<=cd.length,'Registro ZIP truncado.');
-   assert((flags&~(2|4|8|2048))===0&&(method===0||method===8),'ZIP criptografado ou método de compressão não suportado.');
-   assert(usize<=MAX_ENTRY&&csize<=LIMIT&&off<cdOff&&(method!==0||csize===usize),'Arquivo ZIP excede o limite ou tamanho inconsistente.');
-   const nb=cd.slice(p+46,p+46+nl),name=decodeName(nb,flags);
-   assert(safeName(name)&&!seen.has(name)&&((attrs>>>16)&0xf000)!==0xa000,'Caminho inseguro, duplicado ou link simbólico no ZIP: '+name);
-   const dir=name.endsWith('/');assert(!dir||usize===0,'Diretório inválido: '+name);
-   total+=usize;assert(total<=MAX_TOTAL,'ZIP descompactado excede 2 GB.');
-   seen.add(name);entries.push({name,nb,flags,method,crc,csize,usize,off,attrs,dir,time:u16(cd,p+12),date:u16(cd,p+14)});p+=46+nl+xl+cl;
-  }
-  assert(p===cd.length,'Dados extras não reconhecidos no diretório central.');
-  const ranges=[];
-  for(const e of entries){
-   const h=await read(blob,e.off,e.off+30);
-   assert(h.length===30&&u32(h,0)===0x04034b50&&u16(h,6)===e.flags&&u16(h,8)===e.method,'Cabeçalho local inválido: '+e.name);
-   const nl=u16(h,26),xl=u16(h,28),nameb=await read(blob,e.off+30,e.off+30+nl);
-   assert(same(e.nb,nameb),'Nome local divergente: '+e.name);
-   if(!(e.flags&8))assert(u32(h,14)===e.crc&&u32(h,18)===e.csize&&u32(h,22)===e.usize,'Tamanho/CRC local divergente: '+e.name);
-   e.start=e.off+30+nl+xl; e.end=e.start+e.csize;
-   assert(e.end<=cdOff,'Dados ZIP fora do limite: '+e.name);ranges.push([e.off,e.end]);
-  }
-  ranges.sort((a,b)=>a[0]-b[0]);for(let i=1;i<ranges.length;i++)assert(ranges[i][0]>=ranges[i-1][1],'Entradas ZIP sobrepostas.');
-  return new Zip(blob,entries);
- }
- stream(e){let s=this.blob.slice(e.start,e.end).stream();if(e.method===8){assert(typeof DecompressionStream!=='undefined','Atualize o Chrome: descompressão não disponível.');try{s=s.pipeThrough(new DecompressionStream('deflate-raw'))}catch(_){throw new Error('O navegador não suporta DEFLATE bruto. Use Chrome Android atualizado.')}}return s}
- async inspect(e,limit=Infinity,verify=false){
-  const rd=this.stream(e).getReader();let n=0,c=0xffffffff;const parts=[];let kept=0;
-  try{while(true){const {done,value}=await rd.read();if(done)break;n+=value.length;assert(n<=e.usize&&n<=MAX_ENTRY,'Tamanho descompactado inválido: '+e.name);if(verify)c=crcUpdate(c,value);if(kept<limit){const sub=value.slice(0,Math.min(value.length,limit-kept));parts.push(sub);kept+=sub.length}if(!verify&&kept>=limit){await rd.cancel();break}}if(verify){assert(n===e.usize&&((c^0xffffffff)>>>0)===e.crc,'CRC inválido: '+e.name)}}finally{rd.releaseLock()}
-  const out=new Uint8Array(kept);let off=0;for(const b of parts){out.set(b,off);off+=b.length}return out;
- }
- async text(e){assert(e.usize<=MAX_TEXT,'XML muito grande: '+e.name);const b=await this.inspect(e,Infinity,true);const head=new TextDecoder('windows-1252').decode(b.subarray(0,200));const label=(head.match(/encoding\s*=\s*['"]([^'"]+)/i)||[])[1];if(b[0]===255&&b[1]===254)return new TextDecoder('utf-16le',{fatal:true}).decode(b);if(b[0]===254&&b[1]===255)return new TextDecoder('utf-16be',{fatal:true}).decode(b);if(b[0]===0xef&&b[1]===0xbb&&b[2]===0xbf){try{return xmlDecoder.decode(b)}catch(e){if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b.subarray(3));throw e}}if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b);return xmlDecoder.decode(b)}
- async verifyAll(cb){for(let i=0;i<this.entries.length;i++){await this.inspect(this.entries[i],0,true);if(cb)cb(i+1,this.entries.length);if(i%10===0)await yieldUI()}}
-}
-/*
+*{box-sizing:border-box}body{margin:0;background:#081426;color:#eaf2ff;font:16px system-ui,sans-serif;min-height:100vh}main{max-width:760px;margin:auto;padding:28px 18px 48px}header{display:flex;align-items:center;gap:14px;margin-bottom:30px}.mark{background:#2a78ed;color:white;border-radius:15px;padding:12px;font-weight:900;font-size:22px;box-shadow:0 8px 30px #1261c844}h1{font-size:clamp(22px,5vw,34px);margin:0;letter-spacing:-1px}small,.muted{color:#9db8dc}h2{margin:0 0 14px;font-size:19px}p{line-height:1.55}.panel{background:#10233d;border:1px solid #264769;border-radius:19px;padding:22px;margin:16px 0}.route{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:20px;font-weight:750}.route span{flex:1;text-align:center;padding:15px 8px;border-radius:12px;background:#18385c}.route b{color:#69acff}.upload{display:block;margin-top:14px;border:1px dashed #4c7cad;border-radius:12px;padding:20px 14px;text-align:center;cursor:pointer;background:#0b1c31}.upload input{display:block;max-width:100%;margin:14px auto 0;color:#d4e5ff;font-size:14px}.name{overflow-wrap:anywhere;font-size:14px;color:#a8c6e8}.actions{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}button{border:1px solid #4581b9;border-radius:11px;padding:14px 10px;background:#193a60;color:#fff;font:600 15px system-ui;cursor:pointer}button.primary{background:#2874e4;border-color:#488ffe}button:disabled{opacity:.42;cursor:not-allowed}button:focus-visible,input:focus-visible{outline:3px solid #92ceff;outline-offset:3px}progress{width:100%;height:10px;accent-color:#62a9ff}#status{overflow-wrap:anywhere;color:#afc9ef;font-size:14px;margin:8px 0 0}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.metric{background:#0b1c31;border-radius:12px;padding:12px 6px;text-align:center}.metric strong{display:block;font-size:22px;color:#78b7ff}.metric small{font-size:12px}#flag{color:#ffcb84}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#0b1c31;padding:13px;border-radius:10px;max-height:340px;overflow:auto;font-size:12px;line-height:1.6}details{color:#9db8dc;font-size:13px}summary{cursor:pointer}footer{color:#9db8dc;font-size:13px;padding:0 4px}@media(max-width:370px){.actions{grid-template-columns:1fr}.panel{padding:15px}}
+</style></head><body><main>
+<header><div class="mark">FS</div><div><h1>Mod Converter 3.0</h1><small>Alisson · Conversor experimental</small></div></header>
+<section class="panel"><h2>Converter mod</h2><div class="route"><span>FS22</span><b>→</b><span>FS19</span></div><label class="upload"><strong>Selecionar arquivo ZIP</strong><input id="file" type="file" accept=".zip,application/zip"><div id="filename" class="name">Nenhum ZIP escolhido</div></label><div class="actions"><button id="analyze" disabled>Somente analisar</button><button class="primary" id="convert" disabled>Converter experimental</button></div><p class="muted">O arquivo original permanece intacto. O processamento acontece no navegador, sem enviar o mod a um servidor.</p><progress id="bar" value="0" max="100"></progress><p id="status" role="status" aria-live="polite">Aguardando análise</p></section>
+<section id="outcome" class="panel" hidden><h2>Diagnóstico</h2><div class="metrics"><div class="metric"><strong id="count">0</strong><small>Arquivos shapes</small></div><div class="metric"><strong id="meshes">0</strong><small>Malhas</small></div><div class="metric"><strong id="vertices">0</strong><small>Vértices</small></div></div><p id="flag"></p><details open><summary>Ver detalhes e pendências</summary><pre id="details"></pre></details><div class="actions"><button id="report" disabled>Baixar diagnóstico</button><button class="primary" id="download" disabled>Baixar ZIP experimental</button></div></section>
+<section class="panel"><h2>O que esta versão faz</h2><p>Converte malhas shapes v7 para v5 retirando apenas densidades UV de subsets, verifica reabertura e preservação dos demais bytes. Ajusta descVersion para 51 quando aplicável e corrige capitalização de caminhos locais inequívocos. Formatos desconhecidos bloqueiam a exportação.</p><p class="muted">A compatibilidade com o jogo, principalmente a edição móvel, não foi comprovada. Não converte automaticamente shaders, texturas ou scripts.</p></section>
+<footer><details><summary>Créditos e licenças</summary><pre>
+MIT License
+
+Copyright (c) 2026 Gabriel Mods Editor contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
+MIT License
+
+Copyright (c) 2026 BrewingCoder
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the &quot;Software&quot;), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+
 # Third-party notices
 
 ## I3DShapesTool
@@ -142,7 +68,7 @@ MIT License
 Copyright (c) 2017 Daniel Hultgren
 
 Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
+of this software and associated documentation files (the &quot;Software&quot;), to deal
 in the Software without restriction, including without limitation the rights
 to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
 copies of the Software, and to permit persons to whom the Software is
@@ -151,7 +77,7 @@ furnished to do so, subject to the following conditions:
 The above copyright notice and this permission notice shall be included in all
 copies or substantial portions of the Software.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+THE SOFTWARE IS PROVIDED &quot;AS IS&quot;, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
 IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
 FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
 AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
@@ -161,606 +87,214 @@ SOFTWARE.
 ```
 
 Upstream license: https://github.com/Donkie/I3DShapesTool/blob/master/LICENSE
+</pre></details></footer></main><script>
+const KEY = new Uint32Array([3823429091,3823363044,3789743075,3806519777,3789742562,3789677281,3789743331,3789677281,3739214562,3739213790,3772768480,3789676769,3772571105,3739213280,3756056799,3739213791,3739016670,3755991264,3772702175,3739147743,3739082208,3688685276,3688750555,3755859420,3688750557,3705528030,3739082205,3722304990,3739016157,3688816604,3705462237,3671775964,3840206053,3856917220,3772966115,3789742817,3806454496,3806454242,3789677283,3756057057,3789611487,3789873631,3789677026,3806454242,3739213794,3739016927,3722436576,3755925984,3739213277,3739345121,3739213787,3772767967,3705593822,3722305501,3722305246,3722371038,3705462238,3722305502,3722304989,3705593308,3688684507,3671907803,3705461723,3722173403,3823428836,3840205794,3772768481,3789743331,3772899810,3823297761,3789611491,3772768224,3806519776,3789742818,3772899553,3806454498,3772768737,3772900065,3772900322,3739280607,3789544926,3755925729,3722371039,3772834017,3722305246,3739279325,3755859422,3722305762,3722304988,3705527773,3739147742,3688881629,3688750557,3688552922,3705330651,3705330652,3823428836,3856917731,3823296480,3789808355,3806520289,3806388705,3772834786,3789742560,3789545441,3823165922,3789545954,3755991266,3789677023,3368999650,3806122954,3805926113,3756122853,3772636381,3722436575,3739082206,3722304479,3705461982,3772768224,3722305760,3722305246,3688618973,3722305501,3705462238,3722370522,3688552922,3722304731,3722304990,3840206053,3840074212,3840205282,3789742821,3789677282,3806520035,3806454499,3756122850,3772572127,3789742562,3772900066,3756122336,3739280096,2629223638,1449422978,2405914711,3823621292,3789676256,3722436830,3755793884,3739147742,3739081950,3722436575,3688619227,3722370525,3755859676,3671908063,3654933466,3722239453,3722370523,3739016668,3722304734,3840206054,3840074981,3840205283,3789742819,3856983011,3840139747,3806520034,3756123105,3705594337,3772965345,3789677025,3806388190,3688816866,2192818128,724647770,656351522,3196931899,3705658310,3823165662,3772702436,3705528030,3755990494,3688685022,3688685275,3722305245,3739279324,3655130847,3722042074,3705396445,3722238684,3705396701,3722303962,3856983013,3856983267,3823428325,3823166178,3773031908,3823362784,3823428577,3739214050,3722436832,3789677020,3789611232,3739148512,3217936599,675110032,589505316,505554213,1244537118,1855167860,2288542564,3537031089,3739279837,3722436059,3705462238,3722370782,3705330909,3722239710,3688619229,3722173916,3705527772,3739082204,3671842013,3688815321,3806585572,3840074465,3823362276,3823362786,3756189154,3806585569,3823363298,3789742818,3789677024,3806518748,3756056799,3638681822,1198959559,556082739,555687199,505486878,622861593,724709162,724117541,1732918578,3618809998,3722305248,3739082206,3739147999,3722173662,3722304990,3722238939,3722239710,3705528031,3722370782,3688684764,3688685020,3789808612,3823429347,3823296994,3806520036,3806520032,3806716897,3789742819,3756122850,3823296992,3789675487,3722437087,3419790298,657479069,505553447,421010204,471472408,488381212,555752988,589373730,656679718,1683442481,3756383398,3772702174,3722304991,3722239454,3705396956,3739016669,3739016927,3705461725,3705330653,3688618972,3705462492,3840140517,3840074725,3806520290,3823296737,3806454754,3773031393,3772965858,3755925214,3772900322,3806125282,3840009186,1890505441,707340338,539042598,404298781,420812053,471538973,471604770,538909470,572727324,757802534,3551160124,3688552665,3722371038,3705658845,3688619227,3739082205,3722370526,3671972827,3688684762,3705461979,3722304733,3856917988,3823297253,3806651361,3806585568,3806520547,3772900835,3806520033,3772900064,3772768994,3772375265,2479216347,775771757,673984042,623125800,488513825,505158427,589241885,538976292,488447775,471669788,774119966,2085698101,3688353963,3722370779,3705527773,3722370522,3688685021,3739082204,3722239454,3705593052,3738950875,3705461726,3856917733,3840205798,3772965602,3806323425,3823296994,3772900323,3823297249,3806454754,3789545955,3739082977,877957076,673852714,740764461,825308207,572598319,622993441,808002848,690234670,522265640,488381212,589306905,1295527724,3722294623,3722304988,3722371293,3722436316,3705528031,3705461981,3739016412,3722370524,3705461980,3705527517,3840272101,3789874403,3806520546,3806520291,3823231716,3756057314,3806586338,3789611234,3755925216,2479808481,690170437,791357739,976234797,960775235,690960699,757737769,1060515886,758068539,640100652,471670307,505355035,1160718114,3752360037,3739082464,3739082463,3705528542,3722239452,3722238940,3739147998,3705461981,3722304730,3705527773,3806586341,3857049059,3856983524,3823494113,3806520291,3823231201,3806520293,3739344865,3789676766,628736218,724115226,791554858,1296383025,1296979032,994199111,1094336315,1330724161,859454785,623521584,589505058,471539233,673587743,2404404275,3722239190,3705462237,3688750814,3722305243,3755924701,3688750557,3705396186,3705396189,3705462238,3840272102,3873695461,3806586086,3840271075,3806519778,3823296737,3789677281,3772965345,3604669153,522407344,656615971,976104493,1650942282,1466066789,1381192278,1380863050,1449483340,977290314,707537969,656614440,522266922,656481055,825567786,3689008493,3739081949,3705593566,3755925213,3705593821,3705462237,3722370780,3722239196,3705330651,3857049062,3890603750,3823362790,3823494115,3789742819,3806388962,3806520033,3823362786,2715278815,605821758,690037032,1480798504,2055568230,1584166259,1650420320,1684232288,1600352102,1112431199,724514877,640100137,657073958,673128226,975906604,3887747906,3722436574,3722370526,3755925213,3722305245,3705593565,3705593311,3688685018,3688553436,3856918502,3857114597,3823296737,3806651105,3840008675,3823231460,3823362787,3722568418,781772766,623058464,673324835,2036877361,2139455870,1785623677,1852601451,2055238254,1869772924,1314680687,741818950,657141288,724247588,539437352,707340067,3393334577,3722436584,3705593565,3722239710,3722370269,3722239453,3688750300,3722304730,3705330909,3857049573,3806454498,3823297249,3806651362,3856851425,3840139747,3823297251,3806323170,539792106,555687712,858202149,1987140161,1852601715,1768452977,1852794980,2391769450,2156235401,1499820154,960973652,774844203,707011627,724642602,673522208,1092757802,3688555711,3705593566,3739082461,3705265631,3722305503,3722238940,3739213019,3688618716,3806521062,3806520290,3823363042,3806586082,3840206049,3789677026,3773031138,3789808352,471869577,588914203,1228153638,2071556188,2441511811,2358219923,1886616968,2206101615,2375128456,1937013637,1111970660,875376186,657273393,943338029,606281769,455814184,3655322435,3722305245,3722370781,3705396445,3655065053,3705528030,3688815835,3688684507,3823428835,3823428835,3823494629,3756187874,3873760740,3840205795,3806520292,2162156513,522395687,639639325,1715677732,2492631166,2543226775,2426051224,2005044876,2122023802,2290779521,2038663050,1213422184,1043939138,909981756,1144664368,505359415,707536161,3704507674,3705528029,3722239708,3688619485,3705396702,3705592797,3688751068,3739082204,3857114083,3823494885,3823232742,3806651617,3857114596,3840205537,3806520035,628677094,522265115,522330915,2070233128,2661061249,2661064352,2509871006,2560663194,2223997057,2088272011,2123008387,1651273847,1094996054,977226569,1244869949,455621965,656744735,3310231334,3739082467,3722239453,3705396958,3739147741,3722304988,3688684764,3739016669,3856983781,3806455526,3823297252,3806455525,3789874404,3806651362,3873694431,404514514,505292319,622467872,2323931189,2762187409,2678564258,2930482327,2778966186,2408156579,2407827338,2442104973,1786151819,1264017251,1196574788,1043545915,573850700,572595224,2906464545,3722304986,3739082461,3722239198,3705462492,3705396189,3705461980,3722239453,3840271077,3857048803,3823363042,3806586086,3772965859,3806585571,3722830560,505159780,488645156,824187418,2593094225,2863508390,2896866476,2964433577,2914037422,2291116203,2610204560,2593823390,2139393431,1331720050,1447378505,994263630,826232140,606017825,2485657375,3705593047,3705527515,3722370780,3705462237,3722173404,3688750301,3705593051,3840205540,3806651877,3840206050,3840205796,3806454755,3806585572,2010702817,555489313,405021471,1227693594,2795015795,2897129390,2964369071,3082598578,2981147058,2493885358,2677906324,2610667424,2341312410,1702458752,1245928798,1128815202,1012029519,538451498,941563681,3722372272,3655064541,3688553691,3722304988,3688684508,3739147996,3722304732,3823363559,3823297508,3857179876,3806651876,3823232226,3722502883,648471009,538843669,471739683,1748902687,2946668946,2930815409,3031675312,3250832058,2947724990,2813046699,2745146784,2661590438,2543558559,2223406995,1416788090,1163090761,1213487703,421275446,555752988,3705848130,3671973084,3654933210,3688487643,3705592794,3705528030,3671842522,3857049319,3856983270,3806717156,3789677538,3856785122,3806454754,289849824,539172633,522004009,2287480606,2947457693,2947527345,3132405169,3301297352,3065560770,2947265204,2778833323,2762451363,2728699298,2374667932,1887010699,1381258594,1348101983,522268480,538712857,3755498019,3722370781,3688816349,3688684765,3705527516,3688684764,3688750555,3890734565,3823559908,3806520289,3756123107,3806454241,3840073953,303389657,589307165,471605804,2642627882,2998185119,2964501169,3317216691,3318535119,3301294527,2997793723,2795613361,2779359140,2779162274,2576652196,2021294736,1432581753,1567057247,555824201,454893087,3801360929,3655064797,3722108123,3705527515,3688685021,3738950621,3705462494,3823429094,3789939681,3823363042,3789677283,3840140259,3974291684,353578687,538582300,672931878,2694410558,3014832809,2998056116,3350836659,3402222028,3301228484,3065165758,2795941298,2812914088,2863113894,2644418213,2172947611,1685682818,1668313704,522732372,522198307,3343130653,3688685280,3688619228,3722173146,3722239194,3722239196,3722173916,3823297509,3806585571,3823494884,3823231715,3823363300,3823362018,421011584,538581784,891559204,2762248802,2998055343,2981344177,3216618931,3334850500,3250438342,3031807676,2863509170,2896800170,2863245997,2695078310,2207028381,2105903242,1954184567,557142634,505421858,2485461275,3705462241,3688619228,3671776219,3722239193,3739147484,3722239455,3806651107,3823363556,3806652132,3806389218,3806520291,3521110497,371008369,571874068,1328422689,2863047560,2981212592,2981343665,3199709873,3284388292,3183264197,3048782011,2863509683,2879825574,2796137645,2695079078,2358221470,2341375629,2038333058,675176050,522134049,2098993948,3688553694,3722239966,3688553179,3688750811,3739147482,3722238683,3823494372,3823363043,3823363813,3823231714,3840205539,3353404130,387784800,605493526,1765877797,2896668057,2964370097,2981277871,3115692976,3217475776,3099443391,3099113654,2863378612,2812781992,2829757353,2711789729,2493029536,2375062164,2156431499,861368698,488645411,1142627100,3722174413,3672104671,3705527516,3722305245,3739081948,3705593307,3823429092,3823494629,3806651875,3806454500,3840205539,2346180834,387719217,656218903,2270508586,2846336929,2947460525,2930683566,3031609778,3284583097,3065757374,3031675571,2846732467,2812782504,2812848554,2677972641,2594021024,2392036759,2307755663,1181776253,505423656,488380443,3722174074,3671973597,3722304474,3739147740,3739082205,3722173661,3823363302,3840206052,3789677285,3806520547,3756188643,1925438944,404562233,673127963,2456306480,2812651430,2930749357,2880023727,2964369581,3200235699,3048585146,3014832820,2813112241,2796005286,2796136871,2661196194,2627574943,2391970455,2324664718,1534556800,539306029,454563613,3722169692,3688619229,3722370267,3739016667,3739081437,3688553692,3857114854,3890471907,3806454499,3806454243,3806520034,2244861665,421536815,673324831,2658948664,2846468265,2947395502,2846600111,2880154792,3065360556,3048321975,2947460788,2846600879,2812715685,2728830628,2661196192,2593888669,2375194007,2358482062,1836875654,505488187,320411424,3722167626,3722173148,3688618715,3722042076,3705462236,3705331421,3890537957,3823494885,3823362786,3806520547,3840271075,1102438626,438314530,723787548,2777638723,2812717482,2896866218,2796071339,2762384806,3048583844,2997990838,2846535345,2829757100,2812585381,2728568229,2610797214,2560334493,2391839637,2408747921,2072216458,505358159,387389727,3705310499,3688553438,3722173147,3671710428,3705330650,3739016411,3823362788,3823494886,3823428323,3789677027,3840206051,999347677,471671079,791027993,2795273038,2829428903,2879957160,2812782503,2947130533,2947789486,2897129903,2829691564,2762451367,2779095715,2661327010,2610535068,2492897434,2425590674,2425590673,2122680203,454899304,404035616,3721351960,3688487643,3705527258,3705330650,3738950362,3722436316,3840206051,3823493860,3857048804,3789677029,3772900066,1049810913,471670565,942285851,2812447070,2829362854,2829560487,2762123177,2762253476,2829757094,2863443370,2728831144,2644812703,2762055583,2644418465,2543230106,2408748952,2475856016,2459145877,2189986444,438323316,370349857,3702272282,3671775706,3688618971,3705461467,3722238939,3739147997,3857114597,3823297765,3857049060,3789676514,3806520032,831709408,421272868,1093281053,2829423209,2762253221,2795742630,2745411495,2762253219,2795939492,2846271913,2796005543,2695079077,2694750368,2644549280,2560071837,2391839382,2425393039,2425524880,2274069390,438850430,370350624,3683331096,3722172892,3671775963,3688619227,3654999258,3705395929,3840402917,3840140004,3806585828,3789808351,3789808612,830395360,454892577,1261315359,2863240819,2728633509,2745279396,2728699557,2762187424,2812518818,2812717480,2778899623,2678302373,2627576482,2594020252,2543228052,2391773076,2408616079,2442170510,2341310094,422797442,404036638,3700106267,3671710686,3688618454,3705330136,3671776475,3722304476,3873694692,3823428323,3806585826,3823494113,3789873891,898947040,454958884,1412506652,2812910207,2745542564,2745476260,2728633250,2711790753,2778701217,2795873444,2762056870,2678301602,2593955741,2526451354,2509673106,2374930578,2425261713,2475987345,2358218125,523987847,437722139,3751684378,3671775965,3705395930,3688619226,3722239195,3739081948,3823495142,3823494371,3772900579,3772900067,3756122850,1217779422,454959397,1496589083,2745408644,2728567972,2728764321,2711921571,2644222114,2644351899,2728566941,2728436130,2594151840,2526517914,2476053912,2459145360,2358021520,2391773839,2475987855,2357889422,608399753,404101659,3768657435,3705461209,3654932954,3688684761,3705461980,3688618458,3806520292,3823363299,3772702949,3772834019,3755991520,1101058527,454894376,1580540442,2762120076,2711724966,2762318752,2711789730,2778965158,2896865443,2543558821,2661327002,2543689374,2475594389,2492831380,2425262484,2374798223,2391708302,2442499216,2358021263,709457288,404101404,3768003100,3671775706,3638155737,3722304730,3671973339,3688552920,3823297252,3840205797,3789611747,3840008160,3806454755,916053473,421273635,1748247065,2795672714,2745541541,2778964383,2728501155,2879956904,2930616748,2627970984,2627509145,2543492251,2526582679,2442236818,2408549776,2374732172,2408483724,2442499473,2341244045,692615559,437655580,3751818013,3638155739,3671775704,3671841498,3705330907,3739016669,3840140515,3823428582,3806322657,3840074209,3789742561,814603742,471538977,1765286682,2795804802,2728502438,2745279139,2728567459,2863309731,2913577127,2745608107,2476055710,2543557012,2526649242,2459144592,2442367375,2357890449,2391706507,2425524881,2324401036,692614535,404101150,3784582941,3654866649,3688553177,3688619484,3671776478,3722304987,3856852196,3823362531,3806519778,3772900065,3688948449,899014878,538778659,1648042780,2779094407,2677711013,2711593121,2728698786,2896798369,2880286123,2762451374,2560270500,2475988886,2509806487,2543096210,2459342741,2341244046,2374798221,2358219152,2324334986,725971076,421009695,3719113760,3688487127,3688487641,3705396443,3688683996,3705461468,3823428580,3806454496,3806453986,3806454498,3705529059,1119348192,589175841,1647912476,2796004503,2694684581,2677907360,2695078815,2812781217,2930617514,2712185775,2644221856,2543558046,2493028244,2526450579,2493094038,2358021519,2425064847,2307821457,2341110918,742614400,421141280,3684970018,3654932439,3654933208,3638221275,3671907289,3722173145,3789808100,3806454240,3806519776,3772834272,3705396958,1019340509,539040798,1882662430,2762385823,2644353445,2577178525,2711855260,2796004770,2896931494,2779294380,2661129890,2627771804,2627443869,2593428631,2526647961,2374930322,2425196433,2257161616,2307360646,675043196,454760734,3620095263,3654932183,3654867418,3638155738,3654933466,3671644888,3840205795,3840074467,3823296993,3772899296,3739148255,1254352097,471932704,2084710945,2728699554,2594021539,2593692825,2711855774,2779096484,2863442599,2745542827,2644353700,2661129630,2627443101,2559940250,2593626010,2425526165,2374799248,2257292687,2290713987,641027701,454695196,3653978655,3638221014,3654932439,3654867161,3654932954,3654998489,3840271076,3823362787,3823296740,3789545185,3739082720,1674568162,471867681,2270243617,2711790240,2627575199,2644024476,2694881438,2762186911,2846600618,2678170791,2644484769,2677775004,2644155037,2543294875,2593625751,2476120472,2324270223,2273938060,2290451591,607274355,421402910,3604506910,3621312984,3671644375,3671709913,3688618201,3705461722,3806585826,3840074211,3823230433,3739279073,3789545179,2078007777,522199589,2438540320,2644549537,2644220829,2610600607,2711527325,2610797985,2762386081,2661328547,2593955487,2661063579,2560401054,2543425176,2476119699,2442499989,2341047694,2223409289,2323941254,590234484,438311708,3604779050,3621181656,3621246422,3654932951,3671775960,3688553434,3772834788,3789743075,3756122079,3739279840,3772833502,2430722529,555687724,2590585634,2627575970,2627443098,2560071325,2627247007,2627181729,2594085019,2728501658,2543296159,2593692315,2543623836,2526450837,2459013266,2442433171,2307557773,2223408776,2323875205,556484730,488578589,3604398933,3587626709,3621181140,3621247191,3654867415,3654867675,3823297509,3772965602,3755991777,3772899808,3755991008,2749422814,572595764,2692561694,2610667681,2627377306,2543097498,2424604050,2526121614,2408286097,2660997521,2526452125,2509411989,2543622805,2442433940,2425065104,2425393040,2240252556,2223276932,2290386566,489443198,572268062,3621180796,3604468947,3604404181,3621378263,3638024152,3654932954,3806585828,3789743330,3772769251,3739214562,3705527517,3084901341,522329653,2726840607,2560270754,2627443350,2273874331,1499689083,1936680796,2104387436,2526318471,2459080085,2458291860,2476252056,2374930577,2357890447,2357824397,2290781325,2206434440,2290385794,456089475,505093919,3553811096,3587626708,3637958615,3638221528,3638090197,3654932697,3789808611,3789611231,3739411170,3755925473,3722502367,2749882078,522264872,2794739756,2526716068,2325323414,1483435129,1027755599,792413250,1396651824,2307225701,2357693324,2474541966,2341507733,2290648967,2273872521,2206565509,2206499969,2206434180,2206434434,423063941,471669789,3553877115,3553809365,3604337620,3638090198,3638024921,3654998232,3789743074,3772637409,3722436831,3772701406,3755925213,2513952990,572399150,2761649467,2526847394,1837866137,1078023520,909851195,438117421,689904666,1935821879,2290188156,2424011656,2139391371,2088730491,1886483830,1768713070,2037541993,2206367871,2189525891,524711303,622796060,3570717021,3570586835,3621049300,3671381717,3621181400,3688553174,3789611233,3772899554,3772768222,3756056286,3739147741,2729168863,656286572,2728428370,2594087332,1669568923,1196051025,1078412353,808993342,556347439,1312303908,2188995420,2357163139,1903196548,1466265460,1128415302,1111310657,1649628236,2206302330,2155970688,693206408,790372125,3537160052,3553809364,3621181141,3654998488,3654866646,3705395672,3806520547,3739345634,3755991518,3739278814,3722239197,2844630236,790710940,2778894696,2627575971,1719113887,1902928225,1936943464,1853453424,1146117475,1128152122,2087606606,2323871871,1818783616,792612964,555621925,757342239,1246314038,2155179097,2155904898,979010439,622796065,3553744019,3570586067,3621115092,3570783958,3654998486,3638090458,3823297250,3756057059,3722371298,3739082204,3705462494,2524086484,1211069346,2812516992,2644418465,1802471837,2020828523,2222881145,2139128196,1567125627,1246449237,2087409226,2341176194,1533111679,758399058,606283048,555885347,1010380072,1851935547,2172616315,1281721989,622796077,3520059522,3621049554,3587429330,3587561174,3638155478,3621246936,3789677025,3789611232,3739147745,3739213535,3739016671,2356838597,1784515744,2795937933,2711462310,1920434585,2088530800,1853324157,1566729834,1650283606,1347640418,2204916305,2358349449,1314484351,1010515016,1465010753,1162960221,959984952,1464022071,2155838313,1769506693,689642813,3486700173,3537162959,3587429586,3587561431,3638089173,3637892823,3772834529,3772899550,3722304990,3722436830,3789348060,2676194219,2258149018,2829492886,2711462566,2038466195,1920433016,1078415710,774582584,1026765358,1432050515,2288932178,2308216209,1230270081,1363557952,1886085980,1886483313,1499424363,1144867672,2189325143,2055112582,873930068,3520441470,3537096911,3553809361,3587363797,3621180629,3654735832,3772899555,3756188385,3755991007,3738951390,3638549725,2794945426,2510331028,2795741593,2644353445,2021293197,1113551223,540033859,269619735,791553043,1431388211,2288930898,2308217492,1061907073,1296975679,1430799689,2003921246,1735423353,1297111394,2172546650,2189658246,1529226596,3552936583,3520189393,3570652115,3620983252,3621180888,3638089687,3772899297,3772834272,3756122337,3739082461,3437354461,2728361865,2644352660,2745409946,2610995363,1869640324,993350760,1076305211,774902811,726082578,1144600373,2305577547,2459540635,994206077,809255488,623192880,1295987499,1852598110,1549756268,2172548195,2273937797,2187673448,3553388654,3520123345,3604206033,3637761237,3621181400,3638089430,3806520033,3739279840,3722567646,3739279069,3454000862,2711849870,2627315365,2695013279,2510136740,1752465809,741620306,1682382359,471604268,1266301205,1044331825,2406437445,2510135200,926767480,842348602,386930734,605819154,1716534835,1717790570,2189193066,2274003846,2072274792,3486872404,3537031375,3587560659,3654735572,3638024153,3621378264,3806454499,3739279585,3688685279,3772767707,3521043679,2795870102,2576722612,2694881442,2527305375,1803650436,741757022,1413889587,421076805,1281907749,1380399168,2541181515,2426250403,1027430518,1026767943,1041766736,572134175,976430362,1667522641,2205970025,2274069381,2072084852,3520164951,3553743314,3553875153,3621246421,3604469463,3654735833,3789546209,3789676771,3722305504,3772833757,3504331740,2845941148,2525662380,2745147812,2392235679,1820034184,1751937900,1331128939,1263162712,1246778196,1649100616,2642700119,2342298788,1212504697,1278686534,370485342,1144001298,740168996,1600212529,2189323618,2223803013,2054063229,3568919394,3536900560,3553874897,3554006228,3621180884,3638024152,3806454240,3789610976,3722371040,3705659103,3454066138,2560401316,2541245826,2779030436,2711790500,2392037789,2256964238,2038465156,1515872365,1364219738,1634034008,2643425890,2325258915,1347509883,1179143502,859326795,1094855979,488581684,1599421485,2155572319,2173405061,2137817211,3583596652,3486634960,3570652112,3570783188,3621246677,3621312470,3806519775,3789676256,3705593568,3722239709,3420446175,2291310244,2607303025,2795741347,2627839912,2594218400,1987938198,2021028465,1583705716,1330730584,1751077967,2593161841,2375524769,1364748412,1415405657,1397902670,1229342541,1028673869,1666531378,2240115816,2139784582,2222752125,3497941621,3503279825,3587429074,3621180114,3621180886,3654735575,3756188641,3772833758,3739213022,3738819547,3303005663,2224003744,2858503536,2795674789,2627643048,2560073119,2055572886,1516068712,1414879578,1314018649,1902664012,2694089084,2392432289,1600418429,1280198730,1313688396,1566003791,1600416617,1733383261,2239458413,2089256582,2206828153,3464388988,3503214287,3570585809,3604337106,3604469460,3654801110,3722437345,3772965344,3739082206,3705396959,3118390236,1988728990,3113703524,2829229216,2711725480,2829558179,2442764190,1583904900,1414747997,1532187476,2071820650,2812120706,2392498083,1718252157,1246646364,1279870535,1532318285,1718050140,1836021099,2256566902,2089321861,2156492911,3448006269,3536900046,3587494610,3570651859,3621245908,3654801623,3772965601,3773031137,3755990749,3722304991,3017660890,1820431260,3049027682,2795674780,2711856550,2846337189,2644419240,2223476631,1852666748,2239525485,2240252036,2796001672,2358877603,1785492095,1482648170,1246449748,1246513480,1902335823,2206432888,2290121598,2022409862,2104576853,3566562171,3537030862,3570651858,3604272083,3654800852,3654932440,3806585569,3739148512,3756121821,3755859423,2900286941,1887275927,2914819181,2728499863,2745476516,2879891110,2930618546,2711725226,2576849312,2425260946,2324270478,2880152206,2341969316,1886287231,1886812020,1532845923,1532779097,1936813156,2290648955,2256700293,1888192645,2003388993,3551031675,3486568653,3536900047,3621049041,3638155222,3655064023,3772965857,3755859936,3672039390,3755859421,2816466396,1954121626,2779818111,2711525012,2812255142,2913511590,3099310767,2880353462,2611063469,2492765851,2341507986,2863572627,2392168609,1936750720,2105310332,1953855099,1970762353,2239790972,2358086537,2273675912,1938589831,1919045439,3568399994,3469923281,3536966352,3587626452,3587823830,3587627221,3806520034,3772833759,3739147999,3688882141,2816466651,2138935708,2661784708,2677707153,2829229480,2930354854,3116219056,2863773881,2661590696,2476514973,2374800786,2796202139,2392103841,1936751238,2273476222,2256766344,2391706759,2442235278,2442170256,2257030028,2441840772,1968916565,3585308797,3452883664,3537031889,3587560659,3638023893,3587561430,3789611232,3789546207,3756056029,3671908062,2917195227,2678497943,2560722813,2660732810,2795940007,2947131816,3082269875,2763110329,2677972126,2358680989,2458421896,2762780578,2476186528,1869512075,2307095924,2408418440,2593690509,2543230107,2408550550,2290846865,2458421124,1985629309,3551819390,3486436813,3536966353,3621246163,3604469720,3637958101,3755859936,3705594079,3772768220,3722304992,3202537948,2729351299,2476375431,2644021385,2762188454,2930420135,3014831020,2594549426,2627114394,2240516763,2542438020,2712447905,2510004127,1785888651,2256106094,2526186378,2644153750,2577244064,2375193750,2257161100,2357758344,1952341656,3568728188,3503411407,3553743312,3604468949,3621181144,3637957847,3772768737,3755990751,3755991519,3739147741,3520977883,2677964941,2459472799,2627178118,2795940004,2863376553,2846402728,2594285482,2425590938,2357362055,2559741580,2695340188,2493095324,1853456522,2037413490,2425128321,2660865170,2644747170,2459341458,2256833422,2290386055,1817927824,3585768057,3537031890,3570651858,3553743570,3604469461,3638023894,3789676767,3789479647,3722239712,3705593565,3739016667,2459076002,2409013665,2627177349,2829297058,2745411240,2745344674,2594021284,2038729875,2592501109,2576981403,2627573653,2425788569,1987870855,1836219770,2256566382,2660864394,2711790241,2459539866,2256899728,2223211399,1750949250,3569187962,3553808849,3604337108,3553809106,3654801365,3654932696,3772900065,3756056799,3722239455,3671776733,3789545178,2325518268,2324929433,2677640836,2778898850,2593824930,2678103452,2375326108,1886551429,2710662256,2476056482,2576978831,2358350482,2038201986,1769832571,1902732379,2525922683,2644287387,2409077917,2223475596,2206237062,2121949813,3519381631,3486503120,3553940433,3604272083,3638024153,3638155735,3772899808,3739279585,3755990751,3688618973,3755990748,2543824343,2258412193,2711327879,2711986081,2492897438,2509805461,2173341844,1818979958,2442096748,2374865301,2576846474,2274333077,1970698107,1686012281,1650154066,2357425770,2543030930,2425459606,2189658248,2155773829,2407690096,3503391604,3503279823,3587495119,3587429074,3638023897,3621312728,3789545697,3739148512,3739213277,3705527773,3705528029,2778836703,2275323559,2694814089,2661261474,2408551066,2374931090,1920959881,1784767338,2307026289,2122286215,2341046145,2072281736,1768648049,1584953200,1431788112,2256170078,2374667147,2358088080,2239857798,2071625089,2290715262,3503724398,3536834254,3587494865,3604337620,3621246678,3604468951,3756122592,3755925215,3722370526,3688750556,3671776989,2862720732,2291183533,2661064594,2526845851,2357890194,2206697866,1584233087,1902534234,1902997621,1852269672,1936812400,1786016881,1667195489,1466329190,1415471704,2070764627,2290648706,2257160583,2155906951,2021096575,2290323078,3486821750,3486437072,3520319952,3587561171,3604403666,3621180887,3756122591,3789479645,3722436320,3755793627,3705331421,2913316061,2289935789,2560401816,2425985943,2257094540,2071822723,1297705588,1936549208,1500674166,1077886016,1785094227,1667588708,1061573727,1431258942,1600677468,1817792339,2256698232,2223277443,2122286211,1937079679,2290254975,3486759810,3469791184,3520057809,3604338130,3637957845,3604404439,3755991265,3756056800,3755925472,3688816094,3739082203,2829171936,2373486241,2577309591,2391972244,2189590408,1903655549,1380865893,1919444314,1820555896,1061700941,1717913907,1515870303,758068290,1565934898,1717985376,1515082848,2121888620,2155708545,2139062912,2003860864,2223671685,3469790096,3486503119,3536834767,3587494867,3638024151,3637958616,3755859937,3739214304,3756056798,3722239200,3722238940,2393036510,2360573314,2510134936,2341312914,2122285966,1634563193,1481394002,1835624291,1987934581,1380665946,1615872076,1112691032,993671477,1700811331,1633771106,1263755875,1987143255,2071558009,2139127675,2137750401,2307689358,3453011340,3503345613,3537031376,3553874642,3570784213,3638024407,3756056801,3739214046,3722437088,3705527259,3705527771,2949766875,2429343147,2526648217,2257360272,2038465937,1348496497,1615873090,1869180012,1987607672,1262898278,1447776593,1095059279,1262830659,1667258704,1532648546,1331192156,1919507535,2004120435,2122153592,2070182527,2290912653,3469785988,3452947917,3553743056,3587561172,3621247190,3621312472,3772834272,3772768223,3722305248,3705659099,3722305243,3823033823,2496127715,2560268444,2190054034,2021754770,1314087534,1649954637,1869442667,1937144952,1414816628,1196117845,1296384579,1498304334,1566597720,1448630364,1431459159,1801539407,1936748911,2038069622,1851554176,2290648964,3469787269,3536899790,3587363538,3638024149,3638024151,3671578070,3722437090,3739214048,3739082207,3722304990,3739082205,3739081436,2462769116,2577177500,2022216088,2021821071,1448171367,1684101466,2004118629,1920628857,1533179766,1263687769,1397705544,1616598354,1583638109,1549490009,1397838936,1649624396,1936616809,1987409268,1637253504,2021292658,3520254099,3503345616,3537097170,3638023636,3638024407,3671775962,3722305761,3772834014,3739213793,3688816349,3688750813,3688619227,2479742938,2543360153,1938396311,1988200072,1582518886,1751410018,2071295087,2004975483,1701867891,1398495321,1448499537,1684233558,1718248294,1667326045,1347770204,1497908555,1903061603,2004054130,2731837820,2103796839,3436106433,3486503116,3553940431,3604403411,3671578585,3621182170,3739082208,3755991005,3705528801,3722305758,3638288094,3688553692,2513559260,2576980117,2005438873,2072283779,1498764648,1667127899,2138469230,2256962689,1887141244,1499487844,1583044952,1701275746,1920034407,1600217706,1280530010,1480868938,1852598885,2071097200,3620967548,3434525636,3469660373,3520319695,3587429586,3537032148,3654932438,3654801368,3739148513,3739345889,3722174174,3705396701,3722238427,3705396189,2530598620,2560005524,2089653656,2122878080,1465211498,1515408717,2104913763,2357889154,2122483594,1701737590,1835624551,1919906160,1937142640,1583309418,1330533465,1581991245,1869573738,2054582897,3486885754,3537360851,3486633935,3537097423,3503280849,3587495377,3621245906,3638090202,3722305503,3755859681,3722239711,3688816092,3722304986,3688684508,2564284122,2475790998,2140247187,2055373943,1465869425,1061702989,1481788227,1953195870,2172878462,2088796028,2038069881,1819505780,1701210987,1499028574,1347112791,1767329872,1936551275,2054779502,3486889595,3503214545,3486502607,3536966096,3570520784,3587560916,3654866131,3638090459,3755925728,3772833505,3705462495,3722371037,3705593309,3688618716,2765937372,2492568211,2173669524,2055175542,1566927989,845242199,908138778,1229473606,1431589968,1650416469,1415341415,1162694483,1061044292,1396979512,1347309653,1936021076,1902996079,2038002543,3486632064,3469528784,3503214030,3486502863,3570652113,3537032147,3621181398,3638154966,3789611233,3755991265,3738951133,3755728607,3671973855,3688619228,2816531933,2458881937,2274268049,2105638007,1734833788,1735616874,1008278074,1902406241,1247040865,1145259078,1061175876,1212893502,792942431,672929314,1482051138,2004183129,1785490544,2004251757,3486504601,3469594317,3503345358,3503280079,3520386001,3604469458,3654801622,3638089946,3739213791,3722436832,3705527515,3705462237,3671776220,3722304989,2833308893,2358021262,2324861326,2105639036,1768718209,2004251762,505561967,2507828316,2022472836,1551139200,1953522258,2020965734,895120270,840506145,1516068443,2021750629,1818848111,1987606131,3486438314,3486633934,3537030860,3469660111,3553809106,3621115606,3637958358,3638089686,3739214049,3739213534,3722435804,3722305245,3705395929,3705528030,2950684638,2307624073,2324728713,2172813956,1853195143,2105506931,777482363,2824943422,2459267417,2308744353,2409339014,2053997440,492334993,1681860114,1700947049,2021949295,1886022765,2054714997,3486371771,3486633935,3486502864,3469660112,3587298000,3587430103,3654801110,3638023639,3755991264,3722239710,3772833759,3688685024,3705396187,3671841757,3118521565,2256963974,2441971330,2206369163,1937147271,2155970162,1769635711,1597847379,2189453373,2358813861,2358876301,1532788092,489506188,1869039659,1818913898,1971750521,1869442411,2306242672,3486502608,3486568142,3453014737,3486502350,3570454481,3604140756,3654932182,3638023896,3772834015,3755991005,3755859678,3705330654,3722304474,3688553694,3303136219,2206696839,2374797439,2206566795,1987674499,2155706226,2071690882,1213885045,1346651973,2005240956,2089323900,1079797593,1177954632,1869506642,1970171761,1904050046,1869639021,2792584557,3469660371,3419328464,3503345356,3520253647,3520254162,3587559889,3638024405,3621312727,3755991008,3772768224,3739082462,3722370525,3739147998,3722107870,3571309787,2256961933,2206958718,2206500480,2021556868,2155575671,2071888258,2020897915,1516069229,1111901775,1464686157,1045385802,1549095235,1970498920,2020503409,1836350588,1886482282,3212144753,3486305745,3452816846,3469725388,3520188624,3553874640,3621049298,3638220758,3671906520,3772899552,3739082720,3705462496,3772702686,3671973600,3688684251,3722305244,2290320025,2290253442,2139261577,1970764669,2155642489,2139194243,1953922688,2055241336,1533371242,1481659738,1566136150,1767859041,1936879728,1936419434,1735225458,1869573995,3532352883,3436105167,3452817101,3469659854,3486437327,3536834769,3621246420,3621246933,3654998489,3739082205,3755991262,3688751071,3755859167,3688685277,3705592539,3755924444,2239989670,2155707524,2172881289,1954250365,2189393015,2206500481,2139128195,2122218365,1768648310,1852403053,1550019952,1886020190,1920168816,1936878699,1768582000,1836085100,3601756274,3436105423,3469594319,3486437327,3486371536,3570520271,3621311956,3654801622,3638025178,3705528286,3739345632,3722305246,3722304477,3688684251,3705396445,3772636380,2189328556,2155772800,2172880517,2088861564,2223078010,2206565763,2273738626,2021293697,1987409014,1768650357,1650549350,1903127140,1903457650,1936813934,1818848368,1886417004,3486220399,3469790925,3536900302,3436171218,3486502093,3587429072,3570783187,3654932694,3638089690,3756122593,3739213536,3722305246,3722239454,3722173405,3688685021,3789282524,2122679987,2054716027,2239988095,2122547586,2206432119,2206696837,2223144576,2054979711,2004317810,1802466678,1835690089,1936945009,1886614643,1869705579,1819176045,1919774060,3453395562,3452882637,3537097167,3419196878,3520122573,3537097426,3553875412,3637892051,3671578327,3755925472,3755859423,3739147998,3722304989,3722304991,3705462238,3789347547,2139655865,1987277437,2223078008,2122153857,2239922556,2257094535,2105573763,1971027324,1819044973,1818978925,1970236266,1919971696,1819177328,1819110244,1886350444,1818650733,3469854326,3469660365,3452882638,3469594316,3536900303,3536965841,3654603988,3654866647,3671775192,3705593822,3755793887,3739082718,3722305246,3688750813,3688685277,3856785887,2156433601,1936749951,2222947958,1954120324,2307031165,2273675403,2156102794,1903655809,1835623272,1818452584,1902797928,1970631024,1819047028,1836019566,1819110511,1734567787,3452950433,3469725904,3503214030,3503279310,3503477458,3553743572,3604272598,3654932949,3705330138,3756056797,3772702430,3705462750,3688619740,3688684763,3789283037,2241838808,2173147533,1919907454,2138799477,2004451971,2290515581,2341178765,2256897676,1903523452,1701078119,1684039784,1886087530,2037937266,1751807610,1852467051,1751739759,2137352040,3486438093,3503214544,3553742801,3503542479,3536834512,3537032405,3604403412,3654932438,3671709912,3755991520,3722371038,3705528286,3722173148,3688619227,3369851869,1431658639,2240388733,1886025603,2122218102,2155774334,2307227771,2408616593,2290649742,1937408132,1717988210,1684235623,1970302056,2088401016,1802531704,1885890149,1802136945,2993186664,3469594070,3486437070,3486437327,3503411663,3503280080,3587363283,3604534484,3654801111,3638024407,3756056800,3722436576,3722239454,3739081692,3722173917,2328616156,1432246090,2290852215,1802534534,2054911599,2122153084,2273541246,2459079052,2425392784,2122680715,1953922426,1936682609,2054583666,2105506426,1869706357,1818717038,1785358444,3465372264,3436104907,3469791440,3469726159,3469791696,3520254159,3587363024,3604403412,3654866646,3654932696,3789348573,3755859424,3739081694,3705462237,3688684762,2160187870,1162828635,2324472938,1870234245,1953853543,1953591665,2324200822,2492764296,2493093266,2341638799,2189724036,2189458556,2122021761,2038332799,1869772146,1751542122,1768514662,3469176932,3419196618,3486502605,3519991502,3536768978,3520188881,3604337362,3587560660,3604469463,3671841497,3755859421,3739016670,3705462239,3722304989,3671842267,2679557854,1111902797,2324276320,1903853190,1869638761,1852600689,2340845935,2442301320,2392233876,2358151819,2274135431,2189787265,2206368387,2021490306,1836085362,1734895977,1735026021,3436554850,3452948428,3419196875,3503345359,3503213773,3553939665,3553809363,3621115349,3638089687,3688618970,3756057055,3755991263,3705528542,3756056797,3738951133,3248931805,977223254,2291115360,2004451720,1869440359,1836150894,2239525227,2425326981,2391905940,2374600842,2257028235,2223341696,2172747903,2021555326,1751739251,1701342057,1684629093,3503216009,3469725647,3419131598,3537097422,3486502606,3537097168,3553940432,3654669524,3671709913,3671841755,3772900065,3722502624,3739213789,3739148255,3755793372,3382884052,1061175177,2274730609,2021754247,1768516201,1818979689,2154783850,2341178505,2374600838,2458684555,2206500491,2172814720,2038069628,1970829432,1734634611,1650812774,2002936163,3469463499,3469660110,3436040144,3503214543,3486568399,3553678291,3587495125,3621180883,3671840469,3688486872,3722305504,3722371038,3739147485,3705395934,3739015900,2880678338,1228366273,2358877308,2088864392,1616733041,1550281315,2036489568,2206171779,2324004735,2358152331,2257095305,2105576073,1937208953,1970631798,1650354032,1583702371,2891932253,3452751318,3503214286,3469659599,3452685262,3520254157,3536900306,3570717393,3587626451,3671709909,3654932695,3739213791,3755793887,3722238940,3688619484,3520977883,2579211699,1633786059,2375914878,2072152971,1633446521,1734960480,1683053149,2104917114,2290252667,2324794505,2223671172,1987609221,1869574258,1903325040,1415012203,1600478813,3446822491,3436039631,3436105419,3469593802,3519990733,3537097680,3503345617,3587429072,3621180885,3621378520,3671644374,3739279329,3739147742,3755925213,3705462236,3218725853,3064116903,2391393696,2342555506,2122811528,1567061116,1734762331,1414945889,1987607148,2071557750,2223342465,2122350463,1936947585,1768319093,1768780650,1448629602,1549819227,3533985366,3469528265,3385511116,3469528267,3486502092,3486568656,3536834510,3587429588,3638024150,3654997718,3688487128,3772964832,3722370783,3739016926,3671907805,2966740958,3214719397,2695022231,2443149454,2223473800,1651407483,1667325529,1314611560,1886678869,1886417524,2105310584,1970435710,1937144699,1818584170,1600350827,1465144145,1516001883,3452007512,3452816076,3435974092,3436039372,3520057036,3503279053,3553808850,3554006226,3570783700,3654932695,3705330393,3739345374,3739147998,3705593309,3688815835,2797919710,2712970424,2395838140,2509212856,2189854858,1903721600,1650547807,1465607272,1886213962,1869705585,1937078129,1886154098,1752068977,1785423715,1432116065,1498763856,1498962523,3419576164,3402419148,3452817099,3469791437,3503411151,3520123086,3553874641,3570782932,3587560660,3671643862,3705461978,3722305760,3722370781,3739147741,3705396957,2796802786,2512492222,2897649093,2391128993,2240120714,1954054018,1633771113,1583309410,1633111383,1752133737,1667589475,1919772774,1633707113,1684563553,1397576541,1465275728,1515673688,3469314672,3402353611,3452882123,3469856206,3452948943,3503411662,3520188882,3587560401,3587626453,3654998229,3671841753,3772899294,3722239709,3739147741,3755728350,3114780124,3248077473,3482176403,1973798540,2257159300,1954185600,1650419313,1600152670,1431262816,1650877790,1549885022,1835754585,1532912232,1432313435,1397443922,1414747219,1784436307,3432735863,3419131086,3419328716,3452751054,3452751565,3503280336,3520189394,3587494867,3587691990,3638221785,3654866904,3755991520,3755925471,3755924959,3688815580,3198597323,3198009237,2561847964,2330098895,2223407729,2004254336,1633970794,1583440219,1297309280,1515738191,1314215255,1481724237,1263882838,1179340107,1481985863,1380996440,1969051225,3127585647,3435973838,3402485452,3469528524,3486437584,3536966097,3503345359,3621049042,3654801366,3654801624,3705330393,3722305248,3755859935,3705528031,3655261149,2796857794,2579670710,2563411657,3549805234,2273543301,1970830977,1684827245,1499290973,1431920478,1279938387,1263554897,1246317128,1179404105,1229013573,1549555533,1566136921,2003590747,2117156206,3469725128,3402223052,3452817101,3503279566,3520057551,3520254416,3587560658,3638024150,3638089943,3739147993,3722370012,3705659612,3789479388,3403669216,2545983414,2630391755,3198594235,3214459802,2140508327,2004582279,1668051064,1549622626,1532516699,1330861912,1246448717,1229408070,1162232904,1397376323,1431787855,1583176531,2138072414,1095128657,3469595288,3435842253,3419196877,3503411149,3536966097,3537032147,3587560659,3638155734,3638089942,3705461723,3755990750,3722436316,3722304989,3201686493,2997464234,3315512494,3465467028,2294001817,2610988768,2122154619,1785623677,1482383721,1516066390,1482184536,1263554901,1346913865,1246578760,1380929616,1448498258,1465408087,1987799900,1448171067,3386160215,3435907788,3469528268,3486371277,3503345871,3553940690,3604403412,3621181655,3671709656,3671775962,3755991006,3722371038,3688619228,3217611739,3432759202,3414938006,2244783011,2881913570,2944916626,2105636745,1903458938,1415209067,1398362963,1583109974,1499028311,1482251616,1414747477,1431590746,1465012818,1532712280,1703047780,1298090805,3469177203,3419065291,3503214284,3469659342,3503345872,3587494866,3587495381,3621115350,3621115606,3671842012,3755924958,3739147742,3705527774,3116090582,2997662635,2378671025,2965606103,3381708960,2762848156,2188995768,1886879872,1533111148,1381456983,1566266708,1667061333,1533174626,1448434778,1482250071,1431460182,1667324250,1434875499,1182025527,3516040034,3435974091,3486502605,3519925708,3503345872,3520255186,3604403668,3587692247,3654801623,3688684506,3739147998,3755924957,3319325152,2881265845,2546244039,2797967564,3282155433,3097413272,2245564596,2103750080,1987869825,1634168435,1465410138,1448366683,1583307350,1600151134,1465539931,1398167125,1481857114,1751408734,1283816304,2154515001,3012195640,3419196626,3469725131,3503279820,3520320464,3537032659,3587626708,3621378007,3654998488,3705461466,3688619742,3739279325,2914043607,2947061422,2713364158,3282481593,3281244564,2145295788,3617298906,1855441539,2138734203,1768845689,1465672036,1464816734,1616927065,1566203486,1482447965,1549292885,1599887706,1886086496,1132232818,2422362173,2609004153,3402288329,3419130827,3486633677,3537031889,3587363797,3587560917,3671709653,3654867162,3739082204,3688685278,3386433502,2796334006,3163269031,3381971357,3381516424,2212078504,3417151714,2962477191,1992139960,2088336259,1785953405,1516463979,1482053721,1516198231,1499028057,1415339612,1549357649,1667325019,1919708261,997229430,2104055361,2354014365,3419132083,3435973835,3503345357,3536899537,3570586064,3620983766,3671709911,3671775961,3688553180,3739016670,3065760220,2476456115,3215173037,3013983647,2261753264,3283522271,3231763091,2695280030,3050274507,2054655601,1853062013,1584164720,1515871316,1482448222,1583176538,1465539420,1583437909,1684431200,1987013229,929597307,2003721279,1600946331,3436037792,3469594574,3486503119,3570586062,3587429076,3604403414,3604404184,3705330136,3654998489]);
 
-MIT License
-
-Copyright (c) 2026 BrewingCoder
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
-
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
-
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
-
-*/
-// Experimental read-only v5/v7 reader. MIT credits and notices embedded below.
-const SHAPE_KEYS = new Uint32Array([0xE3E4E5E3,0xE3E3E3E4,0xE1E2E3E3,0xE2E2E1E1,0xE1E2E1E2,0xE1E1E2E1,0xE1E2E4E3,0xE1E1E2E1,0xDEDFE2E2,0xDEDFDFDE,0xE0DFE0E0,0xE1E1E0E1,0xE0DCDDE1,0xDEDFDDE0,0xDFE0E0DF,0xDEDFDFDF,
-0xDEDCDDDE,0xDFDFE0E0,0xE0DEDDDF,0xDEDEDDDF,0xDEDDDDE0,0xDBDCDEDC,0xDBDDDDDB,0xDFDDDDDC,0xDBDDDDDD,0xDCDDDEDE,0xDEDDDDDD,0xDDDDDDDE,0xDEDCDBDD,0xDBDEDFDC,0xDCDCDDDD,0xDADADADC,
-0xE4E4E4E5,0xE5E3E2E4,0xE0E2E4E3,0xE1E2E2E1,0xE2E1E2E0,0xE2E1E1E2,0xE1E1E2E3,0xDFE0E1E1,0xE1E0E1DF,0xE1E4E1DF,0xE1E1E1E2,0xE2E1E1E2,0xDEDFDFE2,0xDEDCDEDF,0xDDDFDFE0,0xDFDEE1E0,
-0xDEDFDDDD,0xDEE1E0E1,0xDEDFDFDB,0xE0DFDEDF,0xDCDEDFDE,0xDDDDDFDD,0xDDDDDEDE,0xDDDEDFDE,0xDCDCDDDE,0xDDDDDFDE,0xDDDDDDDD,0xDCDEDDDC,0xDBDCDBDB,0xDADCDDDB,0xDCDCDBDB,0xDDDBDBDB,
-0xE3E4E4E4,0xE4E4E3E2,0xE0DFE0E1,0xE1E2E4E3,0xE0E1E1E2,0xE3E2E4E1,0xE1E0E1E3,0xE0DFDFE0,0xE2E2E1E0,0xE1E2E2E2,0xE0E1E0E1,0xE2E1E2E2,0xE0DFE1E1,0xE0E1E2E1,0xE0E1E3E2,0xDEE0E4DF,
-0xE1DFDDDE,0xDFDEE0E1,0xDDDEDFDF,0xE0E0E0E1,0xDDDDDEDE,0xDEE0DFDD,0xDFDDDDDE,0xDDDDE0E2,0xDDDDDDDC,0xDCDDDDDD,0xDEDEDDDE,0xDBDFDDDD,0xDBDDDDDD,0xDBDAD9DA,0xDCDADBDB,0xDCDADBDC,
-0xE3E4E4E4,0xE5E3E4E3,0xE3E2DFE0,0xE1E3E2E3,0xE2E2E3E1,0xE2E0E1E1,0xE0E0E3E2,0xE1E2E1E0,0xE1DFDFE1,0xE3E0E1E2,0xE1DFE1E2,0xDFDFE0E2,0xE1E1E1DF,0xC8CEDAE2,0xE2DCD3CA,0xE2D9D2E1,
-0xDFE1E2E5,0xE0DDDCDD,0xDDDFDFDF,0xDEDDDDDE,0xDDDDDBDF,0xDCDCDCDE,0xE0DFDFE0,0xDDDDE0E0,0xDDDDDEDE,0xDBDBDBDD,0xDDDDDFDD,0xDCDCDDDE,0xDDDEDDDA,0xDBDAD9DA,0xDDDDDCDB,0xDDDDDDDE,
-0xE4E4E4E5,0xE4E2E1E4,0xE4E4E1E2,0xE1E2E2E5,0xE1E1E2E2,0xE2E2E2E3,0xE2E1E2E3,0xDFE1E2E2,0xE0DCE1DF,0xE1E2E1E2,0xE0E1E2E2,0xDFE1E0E0,0xDEE0E2E0,0x9CB6C4D6,0x56647082,0x8F675857,
-0xE3E7D4AC,0xE1E1DEE0,0xDDDFE0DE,0xDFDCDDDC,0xDEDEDDDE,0xDEDDDCDE,0xDDDFDFDF,0xDBDBDCDB,0xDDDEDDDD,0xDFDDDEDC,0xDADCDEDF,0xD9D9DBDA,0xDDDCDDDD,0xDDDEDDDB,0xDEDCDDDC,0xDDDDDCDE,
-0xE4E4E4E6,0xE4E2E4E5,0xE4E4E1E3,0xE1E2E2E3,0xE5E4E3E3,0xE4E3E1E3,0xE2E2E2E2,0xDFE1E3E1,0xDCDEE1E1,0xE0E2E1E1,0xE1E1E1E1,0xE2E0DFDE,0xDBDEE0E2,0x82B3BFD0,0x2B313F5A,0x271F2122,
-0xBE8D4F3B,0xDCDFDBC6,0xE3E0E0DE,0xE0DEDEE4,0xDCDDDEDE,0xDFDFDDDE,0xDBDCDDDE,0xDBDCDEDB,0xDDDDDEDD,0xDEE0DFDC,0xD9DCDEDF,0xDDD9DADA,0xDCDBDCDD,0xDDDCDADC,0xDCDBDDDD,0xDDDDD9DA,
-0xE5E4E3E5,0xE5E4E4E3,0xE3E4E2E5,0xE3E0E2E2,0xE0E3E5E4,0xE3E3E2E0,0xE3E4E3E1,0xDEDFE0E2,0xDDDFE0E0,0xE1E1E1DC,0xE1E0E0E0,0xDEDEE0E0,0xBFCDD0D7,0x283D5C90,0x23232324,0x1E222525,
-0x4A2E211E,0x6E939D74,0x88686364,0xD2D2CFB1,0xDEE0E1DD,0xDDDFDDDB,0xDCDCDDDE,0xDDDEDEDE,0xDCDADCDD,0xDDDCDEDE,0xDBDBDCDD,0xDDDBDDDC,0xDCDDDDDC,0xDEDDDDDC,0xDADBDCDD,0xDBDEDAD9,
-0xE2E3E2E4,0xE4E2E2E1,0xE3E3E0E4,0xE3E3E2E2,0xDFE2E5E2,0xE2E3E2E1,0xE3E3E4E2,0xE1E2E2E2,0xE1E1E1E0,0xE2E2DDDC,0xDFE0E0DF,0xD8E1E0DE,0x4776ABC7,0x21252633,0x211F1D1F,0x1E211E1E,
-0x25201D19,0x2B322F2A,0x2B292825,0x674A3D32,0xD7B2A88E,0xDDDDDEE0,0xDEDDDDDE,0xDEDEDEDF,0xDDDBDCDE,0xDDDDDDDE,0xDDDCDBDB,0xDDDCDEDE,0xDCDDDEDF,0xDDDEDEDE,0xDBDCDCDC,0xDBDCDDDC,
-0xE1E3E3E4,0xE3E4E6E3,0xE3E2E1E2,0xE2E2E2E4,0xE2E2E2E0,0xE2E5E3E1,0xE1E2E2E3,0xDFE1E2E2,0xE3E2E1E0,0xE1E1DBDF,0xDDDFE1DF,0xCBD5DBDA,0x2730559D,0x1E222227,0x19181B1C,0x1C1A1918,
-0x1D1C1B1C,0x21201E1C,0x23212122,0x27242326,0x64574B31,0xDFE5DCA6,0xE0DEDDDE,0xDDDDDDDF,0xDDDCDDDE,0xDCDBDEDC,0xDEDCDDDD,0xDEDCDEDF,0xDCDCDBDD,0xDCDADBDD,0xDBDBDBDC,0xDCDCDEDC,
-0xE4E3E4E5,0xE4E2E3E5,0xE2E2E3E2,0xE3E2E0E1,0xE2E1E3E2,0xE0E3E3E1,0xE0E2E3E2,0xDFDEDEDE,0xE0E1E3E2,0xE2DCDCE2,0xE4E1E3E2,0x70AED2E1,0x2A292832,0x20212326,0x18191C1D,0x19151515,
-0x1C1B1D1D,0x1C1C1E22,0x201F1B1E,0x2223201C,0x2D2B2626,0xD3AA673C,0xDBDAD8D9,0xDDDEDFDE,0xDCDFDDDD,0xDBDBDCDB,0xDEDDDDDD,0xDDDEDDDE,0xDADDDBDB,0xDBDCDCDA,0xDCDCDCDB,0xDDDDDCDD,
-0xE5E3E5E4,0xE3E2E2E5,0xE2E4E3E1,0xE2E3E2E0,0xE2E2E4E3,0xE0E1E5E3,0xE2E2E2E1,0xE0E1E2E0,0xE0DFE2E2,0xE0D9E0E1,0x93C5D6DB,0x2E3D566D,0x282C2E2A,0x25242528,0x1D1E2121,0x1E1C1B1B,
-0x231F1E1D,0x20202024,0x1D1D1F1F,0x1C1D1C1C,0x2E24221E,0x7C513A35,0xDBD7D0AB,0xDDDEDEDB,0xDCDDDDDD,0xDDDEDDDA,0xDBDCDDDD,0xDEDDDDDC,0xDDDCDDDE,0xDCDEDCDC,0xDEDBDCDB,0xDCDCDBDE,
-0xE5E3E4E5,0xE4E4E3E6,0xE0E2E2E2,0xE2DFE2E1,0xE3E2E1E2,0xE0E1E3E3,0xE3E2E2E1,0xE2E1E3E2,0xE1DFE1E3,0xDEDDE0E1,0x34548FD4,0x282A2D2A,0x2C272B2D,0x3131342F,0x2221282F,0x25222021,
-0x30292520,0x2924252E,0x1F212428,0x1D1C1B1C,0x23201C19,0x4D382F2C,0xDDDDB55F,0xDDDDDDDC,0xDDDEE0DD,0xDDDFDEDC,0xDCDDDEDF,0xDCDCDCDD,0xDEDCDCDC,0xDDDEDDDC,0xDCDCDCDC,0xDCDDDCDD,
-0xE4E5E6E5,0xE1E4E4E3,0xE2E2E4E2,0xE2E2E3E3,0xE3E1E2E4,0xDFE0E2E2,0xE2E3E5E2,0xE1E0E0E2,0xDFDEDEE0,0x93CEDFE1,0x29232A45,0x2F2B292B,0x3A30292D,0x39444443,0x292F393B,0x2D2A2929,
-0x3F36302E,0x2D2F353B,0x2627292C,0x1C1D1E23,0x1E1F1B1B,0x452F2722,0xDFA87865,0xDEDDDEE0,0xDEDDDEDF,0xDCDDE0DE,0xDDDCDDDC,0xDDDCDBDC,0xDEDEDEDE,0xDCDCDCDD,0xDDDDDCDA,0xDCDDDDDD,
-0xE2E3E5E5,0xE5E5E5E3,0xE5E4E5E4,0xE3E5E3E1,0xE2E2E3E3,0xE3E1E0E1,0xE2E2E3E5,0xDEE1DFE1,0xE1E1E0DE,0x2579C0DA,0x2B291F1A,0x2F2E2B2A,0x4D453C31,0x4D4E5458,0x3B424647,0x413A3F3B,
-0x4F513D41,0x333A3D41,0x252A2F30,0x23232222,0x1C1B1E21,0x2826221F,0x8F504C33,0xDDDCDCD6,0xDCDCDDDD,0xDBDDDEDE,0xDDDDDEDB,0xDFDEDCDD,0xDBDDDDDD,0xDCDBDBDA,0xDCDBDBDD,0xDCDCDDDE,
-0xE4E5E6E6,0xE6E3E6E5,0xE2E3E4E6,0xE4E5E2E3,0xE2E2E1E2,0xE3E2E0E1,0xE1E1E2E1,0xE0E2E1E1,0xD6DAE2E1,0x1F234DB0,0x27232A23,0x3A2E2C2D,0x6267614A,0x57626765,0x52535256,0x524E4C4A,
-0x56655C4C,0x3A40444A,0x2A2C2C31,0x27232428,0x1F21292A,0x27211B1F,0x31352A2A,0xDBE1CD6D,0xDEDDDCDD,0xDCDEDEDE,0xDFDEDEDD,0xDCDEDFDD,0xDCDCDDDD,0xDDDEDEDC,0xDDDCDCDC,0xDCDADBDB,
-0xE5E5E5E6,0xE7E5E6E6,0xE3E3E2E6,0xE3E5E3E3,0xE1E2E2E3,0xE2E0E2E2,0xE2E2E2E1,0xE3E3E2E2,0xA1D7DDDF,0x241C1B3E,0x29212128,0x58433128,0x7A857B66,0x5E6C7573,0x625F6A60,0x64635860,
-0x5F636F66,0x424E5A5F,0x2B2F383D,0x26272729,0x272A2726,0x281F1F22,0x3A2B272C,0xE7BA5342,0xDDDFDFDE,0xDDDEDDDE,0xDFDEDEDD,0xDDDDDEDD,0xDCDEDEDD,0xDCDEDDDF,0xDBDCDDDA,0xDBDADBDC,
-0xE5E3E7E6,0xE5E6E5E5,0xE3E2E0E1,0xE2E4E2E1,0xE4E1E1E3,0xE3E1E1E4,0xE3E3E2E3,0xDDE1E2E2,0x2E98E7DE,0x25231E20,0x28221F23,0x79684831,0x7F85817E,0x6A6E747D,0x6E6C746B,0x7A80726E,
-0x6F72787C,0x4E5C6F6F,0x2C374246,0x272B2E28,0x2B2B2424,0x20272928,0x2A292723,0xCA422D31,0xDDDFDFE8,0xDCDEDEDD,0xDDDCDEDE,0xDDDEDCDD,0xDDDCDDDD,0xDBDDDCDC,0xDDDDDCDA,0xDCDADCDD,
-0xE5E5E7E5,0xE2E1E2E2,0xE3E2E2E1,0xE2E4E3E2,0xE5E2E1E1,0xE4E3E1E3,0xE3E2E2E3,0xE2DFE1E2,0x202C92EA,0x211F1F20,0x33272025,0x76715A41,0x6E6C7573,0x69687371,0x6E6F6864,0x8E8F816A,
-0x80858A89,0x5965707A,0x39474B54,0x2E2F2F2B,0x2A24242B,0x2B312B2A,0x28252220,0x4122292A,0xDBDAE4BF,0xDCDEDEDE,0xDEDDDEDD,0xDCD9DDDF,0xDDDDDFDF,0xDDDCDBDC,0xDEDFDCDB,0xDBDBDADC,
-0xE2E2E6E6,0xE2E2E3E2,0xE3E3E3E2,0xE2E3E4E2,0xE4E4E4E1,0xE1E1E1E2,0xE0E3E2E2,0xE1E3E2E0,0x1C202889,0x231A1E1B,0x49342326,0x7B79705C,0x91868383,0x8C8F9493,0x70737D88,0x837E706F,
-0x8D919588,0x73747B85,0x42475364,0x342D2E3A,0x272D3231,0x383A322D,0x24232029,0x1B2B2C28,0xD9DFCB43,0xDDDDDEDD,0xDDDEDEDD,0xDCDBDCDD,0xD9DBDDDD,0xDCDDDEDE,0xDBDEDCDB,0xDBDCDBDB,
-0xE3E4E4E3,0xE3E4E4E3,0xE3E5E5E5,0xDFE2E0E2,0xE6E4E5E4,0xE4E4E3E3,0xE2E2E3E4,0x80DFE3E1,0x1F232027,0x26201F1D,0x66432A24,0x9492887E,0x97968F97,0x909A9A98,0x77828E8C,0x7E7B837A,
-0x888A8581,0x7983878A,0x48535A68,0x3E393F42,0x363D383C,0x443A3130,0x1E1F2C37,0x2A2C2521,0xDCCE4D1A,0xDCDDDEDD,0xDDDCDEDC,0xDBDBDDDD,0xDCDBDDDE,0xDCDEDBDD,0xDBDDDFDC,0xDEDDDDDC,
-0xE5E6E3E3,0xE3E5E6E5,0xE3E1E6E6,0xE2E4E4E1,0xE5E6E5E4,0xE4E4E2E1,0xE2E2E2E3,0x2578D9E6,0x1F21221B,0x1F222323,0x7B654028,0x9E9C9281,0x9E9C9EA0,0x9599979E,0x98A09E9A,0x848F8081,
-0x7C78808B,0x7E8A8983,0x626C7077,0x41445056,0x3A3F4B49,0x4A33353D,0x1B283D4D,0x2725211F,0xC54E1F26,0xDEDDDEE3,0xDDDCDDDD,0xDCDBDEDE,0xDEDEDDDD,0xDDDDDDDC,0xDBDCDCDC,0xDEDCDDDD,
-0xE5E4E6E5,0xE2E1E6E6,0xE3E2E2E4,0xE2E1E6E5,0xE1E4E4E4,0xE2E4E3E2,0xE6E3E2DF,0x181C66D2,0x1E1E261F,0x251A1B20,0x8A846035,0xA4A3A291,0x9FA7A5A2,0xAEAB9C97,0xA5A3A8AA,0x8F898DA3,
-0x8F84878A,0x918F908D,0x6A76838B,0x4B575F63,0x47524844,0x3E333F3B,0x2234444C,0x22211C18,0xAD3D2121,0xDDDDDDDA,0xDEDDDEDD,0xDDDCDCDE,0xDCDCDEDC,0xDCDBDBDD,0xDCDCDCDC,0xDDDCDDDD,
-0xE4E5E2E5,0xE5E5E4E3,0xE3E3E3E2,0xE2E3E4E6,0xE0E2E3E3,0xE2E3E2E3,0xDDE5E2E0,0x1E1C2064,0x1D202224,0x31201A1A,0x9A8F7A51,0xAAADABA6,0xACAAACAC,0xB0B1AAA9,0xADB0AEAE,0x888FA8AB,
-0x9B948F90,0x9A9A9A9E,0x7F848D97,0x4F606F72,0x56453E49,0x3B43424E,0x313F4D4C,0x241F1921,0x94281F1F,0xDCDEDCD7,0xDCDDDCDB,0xDDDEDEDC,0xDCDCDDDD,0xDDDBDBDC,0xDBDDDCDD,0xDCDEDCDB,
-0xE4E4E2E4,0xE2E4E5E5,0xE4E4E4E2,0xE4E4E3E4,0xE2E1E3E3,0xE2E3E2E4,0x77D8E3E1,0x211C1821,0x1824231F,0x492D1E1A,0xA6988E73,0xACAEAFAE,0xB0B0AEAF,0xB7BCB8B2,0xB1B0B1B2,0x94A5ABAE,
-0x9F9D9B94,0x9B9B9FA0,0x8B8D979A,0x65797580,0x4A435D5E,0x43485A62,0x3C52584F,0x20181E2A,0x381F1F21,0xDDDEE4B0,0xD9DBDBDD,0xDBDADCDB,0xDDDDDDDC,0xDBDCDBDC,0xDEDEDEDC,0xDDDDDCDC,
-0xE3E3E5E7,0xE3E2E3E4,0xE5E7E4E4,0xE2E4E5E4,0xE3E1E4E2,0xDDE0E2E3,0x26A6E1E1,0x201E1A15,0x1C1E2D23,0x683E231F,0xAFA29992,0xAEB0B1B1,0xB4B3B1B0,0xC1C3C2BA,0xAFB2B6BE,0xA7ABAFAB,
-0xA39F9DA0,0x9EA4A5A6,0x979B9F9F,0x84867F93,0x5472787A,0x45535B49,0x48545A57,0x191C2736,0x21201E1C,0xDCE2C142,0xDADDDCDC,0xD9D9DADA,0xDBD9DADB,0xDCDEDBDA,0xDCDDDEDE,0xDADBDEDA,
-0xE5E5E6E7,0xE5E4E4E6,0xE2E5E4E4,0xE1E1E3E2,0xE5E1DEE2,0xE2E1E3E2,0x1146C1E0,0x20231F19,0x1F1D2629,0x88582F1E,0xAFAEA29D,0xAFAFB2B1,0xBAB4B5B1,0xC4C5CCC8,0xB6B8BEC2,0xAFABB2B4,
-0xA5A1A1AB,0xA4A7A9A3,0xA2A4A5A2,0x8D8A8E9C,0x70797F8B,0x52545562,0x505A675F,0x1F212F40,0x201C1B19,0xDFD85A23,0xDDDEDEDD,0xDBDEDEDD,0xDBDCDCDD,0xDCDDDCDC,0xDBDCDCDC,0xDBDDDDDB,
-0xE7E7E5E5,0xE3E6E4E4,0xE2E2E3E1,0xDFE1E3E3,0xE2E1E1E1,0xE4E2E0E1,0x12155BD9,0x23201D1D,0x1C1C222C,0x9D834D2A,0xB2B4AC9F,0xB0B2B2B1,0xC5B8B5B3,0xC5CCD3CF,0xC4C5C1BF,0xB2AEB3BB,
-0xA6A1ACB1,0xA5A9A7A4,0xA5A6A6A2,0x999497A4,0x787A8290,0x55637679,0x5D67655F,0x21213449,0x1B1D1E1F,0xE2942A21,0xD9DBDCDD,0xDDDADCDB,0xDCDDDCDB,0xDBDCDDDD,0xDEDBDBDD,0xDCDCDEDE,
-0xE3E4E5E6,0xE1E5E3E1,0xE3E3E3E2,0xE1E1E2E3,0xE4E3E3E3,0xECE2E0E4,0x15132EBF,0x201A1D1C,0x281C2026,0xA099713E,0xB3B2B2A9,0xB2B2B4B4,0xC7B9B5B3,0xCAC9C9CC,0xC4C4BFC4,0xB6B2B7BE,
-0xA6A6ADB2,0xA7A9A9A8,0xAAA7A6A6,0x9D9E9EA5,0x81848C9B,0x64797A82,0x63707268,0x1F284354,0x1F201D23,0xC744201D,0xDBDCDEE0,0xDBDBDCDC,0xDDDBDADA,0xDDDCDCDA,0xDDDCDCDC,0xDDDBDDDC,
-0xE3E2E3E5,0xE2E3E2E3,0xE3E5E6E4,0xE3E1E2E3,0xE3E3E4E4,0xE3E3DFE2,0x19182080,0x201A1B18,0x35241D24,0xA4A49262,0xB2B2B1AF,0xB1B3B3B1,0xBFB9B5B3,0xC6C5C7C4,0xC1BDC0C6,0xB4B5B6BC,
-0xAAADAEB2,0xACA9A9AA,0xAAA9AAAD,0xA0A3A1A6,0x838C949D,0x7D85888A,0x747A7D77,0x2135526A,0x1E202022,0x9425211B,0xDCDCDDE1,0xDBDBDCDC,0xDADADBDB,0xDDDCDCD9,0xDEDEDCDC,0xDDDCDDDF,
-0xE2E4E2E3,0xE3E3E5E4,0xE2E4E6E4,0xE2E0E3E2,0xE2E2E3E3,0xD1DFE1E1,0x161D2371,0x22161B14,0x4F2E1F21,0xAAA6A388,0xB1B1B1B0,0xB1B3B1B1,0xBEB7B2B1,0xC3C3C9C4,0xBDBCC1C5,0xB5B8B8BB,
-0xAAADB0B3,0xABA6A6A6,0xA6A9ACAD,0xA0A3A4A6,0x8C8F9A9E,0x8B8E8E8D,0x797E7E82,0x283E5E72,0x1F1F2221,0x7D1C1B1C,0xDBDADCDE,0xDDDCDFDE,0xDBDADADB,0xDBDDDEDB,0xDEDEDCDA,0xDDDCDADB,
-0xE3E5E4E4,0xE3E3E3E3,0xE3E3E6E5,0xE3E1E2E2,0xE4E4E2E3,0xC7E0E2E2,0x171D2060,0x24171916,0x69412825,0xACA7A599,0xB0B0B2B1,0xB1B2B0AF,0xB9B5B3B0,0xBFC6C8C0,0xB8BDC0BF,0xB8B8B8B6,
-0xAAABB0B4,0xA7A7A5A8,0xA8AAABA9,0xA1A2A0A1,0x94989CA0,0x8D909294,0x8088888B,0x3357717A,0x1D202323,0x441B1B1C,0xDDDBDFCD,0xDADFDEDF,0xDCDDDCDC,0xDDDDDEDD,0xDEDDDCDC,0xDCDEDDDB,
-0xE3E4E5E4,0xE3E5E5E5,0xE2E4E5E3,0xE2E1E2E4,0xE4E4E2E3,0x8BD7E0E2,0x171C2031,0x271D1B17,0x8755362A,0xA9A7A7A1,0xAFAEADAD,0xAEAEAEAE,0xB4B2B1B2,0xC3C6C2B9,0xB6BBBEBE,0xB4B3B2B3,
-0xA9ADB0B3,0xA7A7A7A8,0xA7A8A9AA,0x9F9E9EA1,0x9A9D9EA0,0x8E939597,0x898D8E8F,0x4670797D,0x1E202728,0x1D1C181B,0xDDDBDE7A,0xDADDDEDD,0xDDDDDBDA,0xDEDEDDDC,0xDEDDDDDD,0xDDDBDCDD,
-0xE3E3E4E6,0xE4E4E4E4,0xE1E1E2E5,0xE2E2E4E3,0xDFE2E3E3,0x72C3DDE0,0x181D2139,0x281F1E1B,0x92684330,0xA7A5A7A6,0xAEAFAFAD,0xABA9ACAF,0xB0B0B0AD,0xBEBFB8B3,0xB5B5B7BA,0xB3B2B2B4,
-0xA7ACAFB1,0xA6A7A7A6,0xA6A9A9A7,0x9E9EA1A2,0x9C9D9C9F,0x8E929297,0x8A8F918E,0x5B777A80,0x2025282D,0x1B18171D,0xDDDBCD5C,0xDBDBDCDD,0xDDDEDCDB,0xDEDCDDDB,0xDEDDDADD,0xDBDADCDC,
-0xE5E6E6E6,0xE7E3E3E3,0xE2E1E2E3,0xE2E1E1E3,0xE2E2E2E2,0x85CDDEE1,0x1920242F,0x28221F1F,0x9E7C5638,0xA9A9A8A9,0xAFADAFAE,0xA9ABABAF,0xABABACA8,0xB6B5B0AC,0xB5B1B3B7,0xAFAEAEB4,
-0xA9ABAEAF,0xA7A6A2A5,0xA2A6A6A4,0x9E9EA1A0,0x9A9B999D,0x8D929597,0x8C93948E,0x6D7C7F86,0x1E21233B,0x13191720,0xDDDBC54A,0xDDDBDADC,0xDBDBDADB,0xDDD9DADC,0xDCDCDDDC,0xDCDADEDD,
-0xE7E4E5E5,0xE3E5E6E5,0xE3E3E2E2,0xE2E2E4E3,0xE4E5E2E3,0x41B5E0E2,0x1A202622,0x2B241F1C,0xA58F6743,0xA7A6A9AA,0xACAAABAA,0xA6A8A9AB,0xA4A6A5A6,0xB5B5B2A4,0xB2B1B5B6,0xA9AAAEB1,
-0xA8AAAAAC,0xA7A4A5A5,0xA2A2A5A5,0x9B9D9A9E,0x989B9A9D,0x8E909395,0x8F929391,0x7B83838A,0x1E1F274F,0x1717191F,0xDCDA8D23,0xDBDADBDE,0xDDDBDADB,0xDAD9DADC,0xDCDADBDA,0xDEDCDCDB,
-0xE3E3E2E4,0xE3E5E6E6,0xE3E4E2E3,0xE1E1E1E3,0xE4E4E4E3,0x3B90D5DD,0x1C1D2127,0x2F262119,0xA69C7B4E,0xA8A5A8A7,0xABA8A8A8,0xA7A7A7A7,0xAFA9A4A5,0xAFB3B2AE,0xACAEB1AF,0xA8A9AAAC,
-0xA4A7A9A7,0xA5A5A2A3,0x9EA0A0A2,0x9B999A9C,0x9496989A,0x90939392,0x90939391,0x7E85878B,0x1B1D3668,0x18151820,0xDDCF5318,0xDBD9DADB,0xDCDDDBDA,0xDCDADBDA,0xDEDBDADA,0xDDDFDEDC,
-0xE4E4E4E3,0xE3E5E2E4,0xE5E5E4E4,0xE1E1E1E5,0xE0E1E2E2,0x3E92D7E1,0x1C1D1F25,0x382A241B,0xA7A2895E,0xA8A4A6A6,0xA8A7AAA7,0xA4A2A7A9,0xA4A4A4A4,0xA8AAAAA6,0xAAACADAA,0xA2A6A8A8,
-0x9DA4A39F,0xA4A19F9F,0x9D9E9FA1,0x97969C9A,0x8F929798,0x93929090,0x92939695,0x82888A8C,0x1A204874,0x16131721,0xDCAC311A,0xDADAD9DA,0xDBDBDBDB,0xDCDCDADB,0xDDDCDBDB,0xDEDEDEDD,
-0xE5E6E5E5,0xE3E2E4E5,0xE5E5E5E4,0xE1E1DFE2,0xE2E2E2E0,0x3192E0E0,0x191C1D24,0x412A251D,0xA8A59269,0xA4A4A3A5,0xA6A3A5A6,0xA3A3A7A7,0xA4A4A3A3,0xA6A6A6A4,0xA9A6A9A9,0xA6A7A8A7,
-0xA0A3A4A5,0xA09EA0A0,0x9DA09EA0,0x9897989D,0x8E909296,0x90908F8F,0x90929290,0x878B8B8E,0x1A28537E,0x16131A20,0xDB8B2C18,0xDDDBD9DC,0xDADADADB,0xDBDBDCDB,0xD9DADCDA,0xDCDBDAD9,
-0xE4E7E5E5,0xE4E3E2E4,0xE2E3E3E4,0xE1E3E2DF,0xE1E3E3E4,0x317ED3E0,0x1B1D1C21,0x4B2E251F,0xAAA99673,0xA2A3A4A5,0xA3A1A3A4,0xA2A4A6A5,0xA4A3A2A0,0xA7A3A1A2,0xA7A6A9A8,0xA5A2A4A7,
-0x9FA3A6A5,0x9C9DA2A2,0x9A9D9B9C,0x97969494,0x8E8F8F94,0x8F90908F,0x9190908E,0x8B8D8E8E,0x19336082,0x18151C1E,0xDC8B241B,0xDAD9DBDE,0xDBDBD9D6,0xDCDAD9D8,0xDADADCDB,0xDDDDDBDC,
-0xE6E3E3E4,0xE3E4E2E3,0xE2E3E3E2,0xE3E5E3E1,0xE1E4E2E3,0x3594D7E0,0x1B1E1F24,0x5431241C,0xA7A99A7F,0xA3A5A7A4,0xA3A4A4A4,0xA2A3A3A2,0xA1A2A4A1,0xA59F9DA1,0xA6A5A4A4,0xA4A1A4A6,
-0x9FA3A3A2,0x9A9C9F9D,0x9696969A,0x95969292,0x8D8E9092,0x908E8E91,0x93949191,0x8C8F8D8D,0x1F3B6B87,0x1A171C1B,0xDF9E291A,0xDADADADD,0xDCDBDADA,0xDBDBDCDA,0xDDDCDCDB,0xDEDDDCDC,
-0xE3E5E7E6,0xE3E5E4E3,0xE0E1E4E3,0xE0E1E2E3,0xDFE1E2E2,0x4895D6DE,0x1B1E2125,0x5934231B,0xA3A39C84,0xA2A2A4A4,0xA2A5A3A1,0xA1A4A3A3,0x9D9BA0A2,0x9D9D9B9B,0xA2A2A09D,0xA2A0A1A2,
-0x9A9F9DA0,0x96979A9A,0x93959598,0x92939490,0x8C8C8D90,0x8E8F928F,0x9394938F,0x8C8A898E,0x24437189,0x18161A1B,0xE0A1261B,0xDCDCD9D9,0xD9D9D9DA,0xDBDCDCD9,0xDCDCDCDC,0xDBDBD9DA,
-0xE2E2E3E4,0xE3E3E4E3,0xE0DEE0E5,0xE0E0E0E3,0xDFDFE1E0,0x41A0D1DF,0x1B1D2328,0x5E35221A,0xA4A29B8C,0xA1A1A3A6,0xA4A5A3A0,0xA1A2A0A2,0xA5A3A4A6,0xACAAA8A3,0x979BA0A5,0x9EA0A09A,
-0x979D9E9E,0x938E9295,0x94959694,0x908E9194,0x8D8C8B8F,0x8E8E928E,0x91959490,0x8C8C8C8F,0x2A497588,0x1816191C,0xE0972A1C,0xDADAD9DA,0xD8D9D9D9,0xDDDDDCDA,0xDADDDDDB,0xDBDAD9D8,
-0xE3E2E2E4,0xE4E4E3E5,0xE1E0E2E3,0xE4E1DFE0,0xE2E1E3E3,0x3699DDE1,0x191C2023,0x68342219,0xA6A2948A,0xA3A5A3A5,0xA5A3A19F,0xA2A19FA3,0xABA8A7A8,0xAEADA9AC,0x9CA3A7A8,0x9C9C9B99,
-0x979A9C9B,0x96989797,0x91919392,0x8F8F8D90,0x8D8B898C,0x8F8E8B8C,0x91959591,0x8B8C8C8D,0x29487987,0x1A16181C,0xDFA0331D,0xD8D9D9DB,0xDADAD9D8,0xDADBDADA,0xDCDADCDB,0xDEDCDDDD,
-0xE4E3E4E3,0xE3E4E3E6,0xE2DFDFE1,0xE4E2E1E1,0xE1E2E1E1,0x308DDDDE,0x1C1B1D21,0x6938231A,0xA6A49882,0xA2A1A4A6,0xA3A1A2A3,0xA2A2A2A3,0xAAAAA3A3,0xADA9A8A7,0xA3A6A7AB,0x93959C9E,
-0x979B9994,0x96999B9A,0x92939190,0x9193918F,0x8C8A8D91,0x8E8E8B8B,0x90929291,0x8A8B8B8C,0x29487587,0x1816181E,0xE194271D,0xD9D8D6D9,0xDBDADAD9,0xDBDBDDDC,0xDADADCDE,0xDDDDDDDB,
-0xE5E2E4E4,0xE3E3E1E3,0xE2E2E1E2,0xE0E1E2E1,0xDBE0E2E1,0x3595E0DE,0x201D1C23,0x623B231C,0xA5A59D87,0x9F9AA0A5,0xA19FA0A1,0xA2A4A3A2,0xACA9A2A1,0xABADADAB,0xA4A7A9AE,0x989AA0A4,
-0x93949796,0x95989B97,0x97949192,0x92969795,0x8B8C8C8E,0x8D8C8B8D,0x8C8F9190,0x8A8A898A,0x2B457084,0x1918191F,0xDDAD2C20,0xDBD9D8D7,0xDBD9DAD9,0xDCDBDCDB,0xDBDCD9DC,0xDCDCDADC,
-0xE3E4E3E4,0xE2E1E2E0,0xE2E1E0E2,0xE2E1E2E2,0xDCDDE2E3,0x42B7E5E0,0x231E1C21,0x6239261C,0xA6A7A497,0xA09D9FA5,0x9F9D9FA0,0xA0A3A39F,0xA7A7A2A1,0xAEADACAA,0xA1A8ABAF,0x9D9B9FA0,
-0x979B9D9E,0x94989794,0x96969393,0x94999896,0x8C8C8D8F,0x908B8D8F,0x898E8F91,0x8B8A8486,0x2C436580,0x191A1B20,0xDBA42E22,0xD9D9D7D7,0xD9D9DAD8,0xD8DAD9DB,0xDADCDBD9,0xDDDBDAD9,
-0xE1E3E1E4,0xE2E1E1E0,0xE2E2E1E0,0xE0E0E1E0,0xDCDBDEDE,0x3CC1E6DD,0x20211C1E,0x7037261E,0xA4A6A99F,0x9D9DA1A5,0x999C9F9D,0xA1A3A09C,0xA6A7A5A2,0xACABAAA6,0xA5A8AAAC,0x9E9D9EA2,
-0x9CA09D9C,0x9C9B9C9D,0x9A949497,0x96999699,0x8D8E8F92,0x908D8F91,0x86898D90,0x89878786,0x283C577C,0x1B1B191E,0xD7C6451F,0xD9D9D6D7,0xD9D8D9DA,0xD8D9D9DA,0xD9D9DBDA,0xDAD8DAD8,
-0xE4E4E3E3,0xE4E2E2E3,0xE3E2E1E1,0xE0E1DFE0,0xDEDEDFDF,0x4AC3E4E1,0x1C211F20,0x7C422A21,0xA2A4A6A2,0x9A9DA0A3,0x9A989C99,0xA1A3A29E,0xA5A5A5A4,0xAAACAAA7,0xA3A5A8AB,0x9D9DA2A4,
-0x9E9D9D9E,0x9C9B999D,0x9895969A,0x9A97979A,0x90929795,0x8D8C8F90,0x868B8D8F,0x88898583,0x26354E75,0x1B1A191C,0xD9CB4A1F,0xD8DAD8D6,0xD9D9D7D7,0xD9D8D8D9,0xD9D9D9DA,0xD9DAD9D9,
-0xE4E5E2E4,0xE3E3E2E3,0xE3E2E0E4,0xE1DFDEE1,0xDEDDDFE0,0x63CFE1E2,0x1C202121,0x87512B21,0xA1A2A2A0,0x9C9D9D9F,0x9D989C9C,0xA0A0A09E,0xA4A3A09F,0xA9ABADAA,0x9FA1A4A7,0x9D9FA2A1,
-0x9F9B9A9C,0x9D9A9A9D,0x9797999B,0x9A979697,0x93969998,0x8A898C8F,0x87898A8C,0x88858487,0x24324573,0x191E191E,0xD6D8691E,0xD7D8D9D8,0xDAD8D8D7,0xDAD9D8D9,0xDBDBD8D9,0xDCDCDBDA,
-0xE2E3E3E2,0xE4E2E1E3,0xE3E1DDE1,0xDEE0DEE1,0xE1DFDEDB,0x7BDBE1E1,0x1F202225,0x91592C20,0x9DA09FA1,0x9D9B9B9D,0x9B9A9A9F,0xA19E9F9D,0x9B9D9DA1,0xA4A6AAA1,0x9EA0A6A3,0x9A9C9E9F,
-0x9E9C9B9B,0x989C9E9E,0x97999698,0x93969693,0x91959795,0x8B898D8E,0x84868889,0x8A848786,0x232E4374,0x1A201B1C,0xD6DC902A,0xD7D6D8D8,0xD7D7D5D6,0xD9D9D9D7,0xDADADAD8,0xDBDADBDA,
-0xE0E0E3E4,0xE1E2E3E3,0xDFE1DFDF,0xDEE0E1E0,0xE0E0DEDE,0x90E1E1E1,0x211F1F2C,0x9A693322,0x9C9DA0A2,0x9C9B999A,0x9897969D,0x9C989B9F,0x9C979CA1,0x9A9E989B,0xA2A1A19A,0x97979E9F,
-0x9A989A9B,0x979C9E9C,0x96969495,0x92919092,0x91949293,0x898A898D,0x84868688,0x8A838585,0x212B487A,0x1D1F1E1D,0xD6D6C355,0xD5D6D6D5,0xD7D6D6D4,0xD7D7D8D7,0xD9D8D9D7,0xD9D8DADB,
-0xE3E2E3E5,0xE0E2E2E2,0xDFDFE2E1,0xE0E1E1E0,0xDFDFDFE0,0xA3E0DCDE,0x22211E34,0xA07D3B1E,0x9B9BA0A1,0x9C9A989A,0x9794969A,0x90848592,0x96918E8E,0x8F8B8791,0x9E9B9991,0x9696999D,
-0x95929695,0x979C9A95,0x91949594,0x908B8E90,0x90908F90,0x85878A8C,0x84848384,0x88848686,0x1D2C4F7E,0x221C1E1E,0xD7D6D57C,0xD6D7D4D3,0xD6D6D7D5,0xD7D9D8D7,0xD8D7D7D8,0xD9D9D9DA,
-0xE2E3E3E4,0xE1E2E4E2,0xE0DFE3E3,0xDEDFE2E2,0xDCDDDCDD,0xB7DFDBDD,0x1F221E35,0xA288491F,0x989AA1A2,0x9C9B9A96,0x8788919B,0x5963707B,0x736F675C,0x7D6E676C,0x96948F87,0x92929595,
-0x92868E94,0x93989B98,0x8D8E9091,0x8C8A8D8F,0x8C898B8D,0x888A8C8D,0x83838488,0x88848382,0x1B2F5F83,0x1E1B1F1F,0xD3D2DA98,0xD5D6D6D4,0xD8D6D7D7,0xD8DADAD8,0xD8D8D9D5,0xD9D9D8D9,
-0xE1E3E3E3,0xE1E0E0DF,0xDEE2E2E2,0xDFDEDFE1,0xDDE0E0DF,0xA3E7DEDE,0x1F212128,0xA694582C,0x969AA0A4,0x8A999E96,0x586B6C79,0x3D424E4F,0x2F3B4442,0x533F3730,0x89857865,0x8C878B8C,
-0x937E838E,0x8B909295,0x88888787,0x87888A89,0x83858485,0x83848481,0x83838384,0x83838482,0x19377185,0x1C1D1C1D,0xD3D3DC7B,0xD3D2D3D5,0xD6D5D3D4,0xD8D8D9D6,0xD8D7DAD9,0xD9DAD8D8,
-0xE1E2E3E2,0xE0DDE0E1,0xDDDFE0DF,0xE0DEDADE,0xDFDEDEDD,0x95D7E0DE,0x221E1E2E,0xA49B6D3B,0x969CA1A2,0x6D8B9C99,0x40415560,0x363B3A3B,0x1A1D242D,0x291F1C1A,0x73624C37,0x88817F7C,
-0x907B7B88,0x7F84858B,0x7C7F7F7B,0x70717576,0x696C6B6E,0x79726C69,0x8382807F,0x82818383,0x1F467587,0x251F1D1C,0xD4D4D15D,0xD4D2D4D3,0xD7D4D3D4,0xDAD4D6D5,0xD7D6D7D8,0xDBDADAD6,
-0xE1E0E0E1,0xE0E1E0E2,0xE0DFDFDE,0xDFE0DEDE,0xDEDEDDDD,0xA2ABCFDF,0x271E236C,0xA2A08352,0x9A9EA1A4,0x6383999B,0x474A4A51,0x40474441,0x3038423E,0x2129302F,0x4E382B24,0x82796B5C,
-0x8C7F7483,0x71707984,0x57656F74,0x43424046,0x423D4141,0x6253544C,0x8381807A,0x80818080,0x29517D88,0x2F1C1F1D,0xD2D4C774,0xD3D2D3D4,0xD7D6D6D5,0xD9DAD9D8,0xD9D8D6D6,0xDCDBD9D8,
-0xE2E2E4E3,0xDEE1E2E2,0xDFDFE1DE,0xDEE0DDDE,0xDDDCDCDD,0xA98D9CDC,0x2F214A9C,0xA5A29168,0x9C9DA0A3,0x6677989F,0x716C6161,0x73736968,0x6E797470,0x44505D63,0x433E3C3A,0x7C6E594E,
-0x8A83787F,0x6C686F80,0x2F3E5064,0x211E1E25,0x2D24201F,0x4A493E36,0x80756C59,0x80807F82,0x3A5A8387,0x251F1D21,0xD3D1D493,0xD4D2D1D3,0xD7D5D4D4,0xD4D5D6D6,0xD9DAD9D6,0xD8D8DADA,
-0xE3E2E2E2,0xDFE0E1E3,0xDDDEE0E2,0xDEDDDDDC,0xDCDCDEDE,0x967280D4,0x482F73A2,0xA7A39A80,0x9D9E9FA1,0x6B6F899D,0x7873656B,0x847E7979,0x7F808184,0x5D68707B,0x4A4B4E55,0x7C6B564A,
-0x8B8B8382,0x5B616D7F,0x2D344052,0x24232528,0x21222323,0x3C392D28,0x6E624B3B,0x817F7E7B,0x4C658685,0x251F1D2D,0xD1CFD882,0xD7D4D4D2,0xD5D3D3D2,0xD5D5D6D6,0xD8D9D8D6,0xD7D7D7D8,
-0xE1E1E1E1,0xE1E0E0E0,0xDEDEDDE1,0xDEDFDEDF,0xDEDCDDDF,0x8C7A80C5,0x6A5D8CA0,0xA6A6A08D,0xA19DA1A6,0x72778199,0x7C7C7370,0x6E777B7D,0x5D62666A,0x625D5456,0x50535C62,0x836C5A51,
-0x8C918E89,0x4E59707F,0x3C3B3C48,0x57524A41,0x45515D5D,0x39383538,0x57433437,0x807F7B69,0x69788785,0x291B1D3D,0xCFD2D28D,0xD2D4D2CF,0xD5D3D4D2,0xD5D5D7D7,0xD8D8D5D5,0xD8D5D6D7,
-0xE0E0E2E1,0xE0E1E0DE,0xDDDDDDDE,0xDDDFE0DE,0xE1DCDCDC,0x9F837BAB,0x86989E9A,0xA8A6A296,0xA19DA2A6,0x79808693,0x72777B78,0x4047515E,0x2E2B3138,0x3D33322E,0x555B5B53,0x886E5552,
-0x89949591,0x49546E81,0x51463E40,0x706B635C,0x70717371,0x595F666B,0x443D4B58,0x827E7357,0x7A7E8786,0x34171D54,0xD1D5AC7E,0xD2D3D0CF,0xD3D2D3D1,0xD5D2D3D5,0xD7D6D4D5,0xD9D6D7D8,
-0xE0E1E0E3,0xDFE2E2E1,0xDFDFDFDF,0xDEDBDEDE,0xD8DFDCDD,0xA6977B92,0x95A09C94,0xA6A3A199,0x9D9DA1A5,0x787A7C8D,0x425F7177,0x20304343,0x10121217,0x2F2E2413,0x55514033,0x886E5052,
-0x89949A94,0x3F4B6A81,0x4D4E473F,0x55484549,0x7771695E,0x67707579,0x4D505962,0x817E6E5A,0x82838886,0x5B262564,0xD3C58287,0xD1D1D3D1,0xD4D3D3D3,0xD7D3D1D4,0xD7D6D5D8,0xD8D8D7D7,
-0xE0E1DFE1,0xE0E0E1E0,0xDFE1E0E1,0xDEDDDEDD,0xCCE1DDDD,0xA29F7F89,0x9D9D9E94,0xA3A3A19A,0x9BA0A0A3,0x6F707284,0x3B355468,0x40271D3B,0x2E30141B,0x2B472412,0x44393735,0x896C524B,
-0x92999C9B,0x3B42617D,0x303C4240,0x25252B30,0x4D3F332B,0x6E6C675E,0x5C5F676C,0x817E7463,0x87898985,0x82653F68,0xD3CC686E,0xD1D0D1D1,0xD6D3D1D1,0xD8D3D4D5,0xD7D6D7D8,0xD8D8D6D6,
-0xE2E2E2E1,0xDEE0E1E0,0xDDE1DFDE,0xDEE0DEDD,0xCDDFDEDE,0xA1A38B8E,0x9C99A6A5,0xA0A2A39F,0x959DA5A4,0x68748191,0x2C343A52,0x64471E17,0x1C1C1C2C,0x4B7A3915,0x3E3F3D31,0x8F6F5245,
-0x959D9FA0,0x373D5978,0x3235383A,0x1710182E,0x241C1112,0x66503E33,0x6663676A,0x827C6F6A,0x878A8B86,0x7B846768,0xCFD57354,0xD2D2D0CF,0xD5D5D4D3,0xD9D6D6D4,0xD8D7D7D9,0xD7D9D8D8,
-0xE2E1E2E3,0xDEE0E0E1,0xDBDCDEDF,0xE0DFDDDB,0xD1DEDCDF,0xA6A59796,0x9995AAB4,0xA0A0A0A2,0x96A39E9F,0x6B818584,0x2C36505E,0x54463E33,0x19191F45,0x4C685C25,0x52473840,0x97775A4B,
-0x909DA4A3,0x3D3D5876,0x3D333C47,0x3E181950,0x221A131F,0x3A33251A,0x63646051,0x837C6E69,0x878B8B85,0x7B818174,0xD1D17457,0xD3D1D1D2,0xD3D3D4D1,0xD7D7D5D5,0xD6D7D6D7,0xD9D6D7D9,
-0xE1DFE2E1,0xE1E1E0E3,0xDDDDDFE0,0xE0E0DFDD,0xD0DFDBDC,0xA9A19D9C,0x968A8CAC,0xA39FA1A4,0x8E969E9F,0x6C7B8488,0x686C736C,0x4F576A6B,0x4B4A5558,0x4A505354,0x624B4748,0x9D846757,
-0x8B9CA4A4,0x48455A79,0x4C373546,0x1615285E,0x44301312,0x2C1E1524,0x5F614E31,0x827E6D62,0x848C8A85,0x7A6E847D,0xD4B96362,0xD2D0D1D0,0xD3D3D3D1,0xD3D5D4D4,0xD7D6D5D4,0xD8D7D7D8,
-0xE2E1E1E0,0xE1E0DFE0,0xDDDEDFE0,0xDCDFDEDF,0xCDE0DDDA,0x989C9FA4,0x97785582,0xA5A4A3A4,0xA1A2A3A4,0x8E93999D,0x86868A8E,0x79808284,0x5A5A606D,0x5150575A,0x61656158,0x9D8F7A62,
-0x8A98A2A3,0x50515E7B,0x46484D4E,0x3338494B,0x41422D2B,0x1D1F2A34,0x5F553C2D,0x807B6C5F,0x818B8785,0x7F6C807B,0xD599586C,0xCFD1D3D0,0xD4D3D3D0,0xD4D5D3D4,0xD7D7D6D5,0xD7D8D7D6,
-0xE2E2E1DF,0xE1E1DEE0,0xDCDEDEE0,0xDDDCDEDD,0xCBDFDDDF,0x88929EA4,0x9B684971,0xA6A3A0A3,0x9CA1A7A8,0x9AA0A1A0,0x767D8796,0x78767271,0x5E656E74,0x4F515658,0x685F544F,0x9A908271,
-0x8D97A1A1,0x5158687C,0x545D6059,0x53524D4E,0x4946474D,0x3D50514D,0x63554032,0x85857468,0x7F8A8586,0x847C817D,0xD07E5A75,0xD0CFCED1,0xD5D3D2D2,0xD7D6D2D2,0xD7D6D5D6,0xD9D6D6D7,
-0xDFE2E3E1,0xE0E0DFDE,0xDEDFDCDE,0xDED9DBDB,0xC4DFDDDF,0x848F9AA0,0xAA614D70,0xA6A29CA5,0x9C9EA6A8,0x98979D9F,0x7A858D96,0x5A5D5F68,0x5455595A,0x4E525559,0x7168594C,0xA094897C,
-0x8E999EA1,0x5F64727D,0x4C4E484A,0x4E4D4B4C,0x5D57524F,0x5F646B69,0x6751545D,0x857B6C6D,0x7C878686,0x83898679,0xCE7E617C,0xD0CECECF,0xD4D2D0D1,0xD6D5D1D2,0xD6D7D6D4,0xD9D7D6D6,
-0xDDDFE2E1,0xE0E2E1E0,0xDEDDDDDE,0xDCDBDEDF,0xB9DEDBDC,0x7689989E,0xB9975864,0xA8A29CA0,0xA1A1A5A8,0xA8A7A1A3,0x91999F9E,0x5E687884,0x5453575D,0x5B535354,0x7B7D796A,0xA79D8E82,
-0x8E9A9FA3,0x666A727D,0x4A4E505C,0x4C494647,0x5B55524D,0x66675D5C,0x6D6F756B,0x86807A76,0x7C888585,0x8089786F,0xCD84667D,0xD2D0CFCE,0xD5D4D2D2,0xD4D3D2D3,0xD7D7D3D4,0xD9D7D8D7,
-0xE0E2E2E1,0xE0E3E2E1,0xDFDFDEDD,0xDDDDDDDF,0xB3DDD9DA,0x6C81939C,0xB5BC7862,0xA6A29C9C,0xA1A3A5A6,0xA9A7A8A5,0x9D9EA2A8,0x84878F97,0x6E6D737C,0x857C726D,0x85878884,0xA6A79988,
-0x8C999DA3,0x6A6C727F,0x585F6A6A,0x4A4B5054,0x4A4C4948,0x7163574F,0x83837E78,0x88807B7E,0x788B8686,0x7D714B55,0xD4956B7B,0xD2D2CECE,0xD4D3D2D2,0xD6D4D3D3,0xD9D7D5D4,0xD9D9D7D8,
-0xE2E3E2E1,0xDEDEE0E0,0xDFE1DEDD,0xDFDDDDDF,0xACDEDDDD,0x707D8B97,0xADBC9C6D,0xA2A19A97,0xA3A4A5A4,0xABA7A6A6,0xAEADB0B2,0xA1A1A4AA,0x999799A0,0x908E8B92,0x8A898D8E,0xABABA28E,
-0x8B979DA4,0x706E757F,0x70767774,0x5B5D5F63,0x5B5C5A59,0x73716C64,0x8888877B,0x86828385,0x708B8885,0x77694A41,0xD3A8717B,0xCFD0D0CD,0xD2D0CFCF,0xD7D4D2D1,0xD8D9D7D6,0xD9DBD9D7,
-0xE0E2E3E1,0xDFDDDFE0,0xDADEDFDE,0xDFDDDDDD,0xA7DFDDDC,0x7479879A,0xA5B0A87F,0xA19E9694,0xA79F9BA6,0xADA8A8A6,0xB8BBBAAF,0xABAEB4B6,0x9BA1AAAD,0x9494969B,0x8B909392,0xAAAEA693,
-0x8E9598A1,0x73707880,0x7D7C7C7C,0x7475767B,0x75777271,0x85807F7C,0x8C8D8B89,0x87858A88,0x738C8887,0x72624F3F,0xD4B1767A,0xCED2D3D1,0xD2D1D2D0,0xD5D6D5D4,0xD5D9D8D6,0xD5D6D8D5,
-0xE2E2E2E2,0xE0E0DFDF,0xDEDEDEDF,0xDBDFDFDD,0xA7DFDEDB,0x7F7D919C,0x9EA79C84,0x9F9A9191,0xA8A29DA8,0xAEA9AAA6,0xB9BDBAB0,0xAAB1B8B9,0x9EA4A6A8,0x939C9E9D,0x8D8C9592,0xA6AAA89B,
-0x8E949BA1,0x73707A86,0x87827E7E,0x86838588,0x8E8E8C87,0x91918D8E,0x91908F90,0x86878B8C,0x918B8884,0x755B4855,0xD5B3787D,0xCDCED2D0,0xD2D2D2D1,0xD5D5D4D3,0xD8D7D6D5,0xD5D5D7D6,
-0xE1E0E0E0,0xE1DFE2DF,0xDFE0DDDD,0xDADCDEDE,0xADE0DDDB,0x9FA6A297,0x98A1877D,0x9E978F8A,0xA6A6A8A7,0xAFA9A9A8,0xB7B7B4B3,0xA4B1B7B9,0x9F9E9C9E,0x8C969D9D,0x92888A88,0xA4ACAFA2,
-0x93979BA0,0x6F6E7D8B,0x89837D74,0x8F8D8C88,0x9A98938D,0x97969C9B,0x8F8F9096,0x888B8C91,0x92888784,0x765A4C7D,0xD3B4767E,0xCFCECDCD,0xD2D1D2D1,0xD7D7D4D3,0xD6D7D7D8,0xD8D6D5D5,
-0xDFDDDFE0,0xDCDEE0DF,0xE0DFDFDC,0xDDDDDDE0,0xBEE2D9DC,0xA2AE9883,0x939A7D87,0x9D989089,0xA4A3A6A6,0xAEAAA9A7,0xB3B2ABAC,0x9AA5AEB2,0x9C96959A,0x858B929B,0x978A8684,0xA1ACABA1,
-0x959B9F9F,0x6A727F8B,0x8679726E,0x96928B8A,0x9D9A9596,0x999D9FA0,0x8D929496,0x86898B8C,0x8C888988,0x745E5E98,0xD4B6787C,0xD0D1D0CF,0xD3D1D1D0,0xD6D7D4D5,0xD7D6D6D8,0xD8D6D4D7,
-0xE0DFE1E1,0xDFDFDEDF,0xDFDFE1DF,0xDEDEDDDD,0xD1DDDBDB,0x9F9E808D,0x9298939F,0x9C978E86,0xA6A6A8A4,0xAAABA8A9,0xA9A8A8A8,0x9AA1A7AA,0x9093949A,0x8C827D87,0x98928E8C,0xA0A7A09C,
-0x94999D9C,0x6E79808A,0x79707672,0x908C8581,0x9E999492,0x9DA3A3A2,0x92969292,0x86848B8E,0x88848487,0x6C5B6090,0xD5BA7A79,0xD2D2D2D2,0xD4D3D2D2,0xD3D1D2D2,0xD6D7D6D5,0xD8D7D6D6,
-0xE1E1E0DF,0xE1DEDEDF,0xDDDCDEE0,0xDCDEDEDD,0xDEDCDDDB,0x929285A2,0x8F96A1A1,0x9C978B85,0xA8A3A5A2,0xA3A3A6A8,0xA3A2A2A2,0x9A9D9FA4,0x79848C93,0x9A866D75,0x99999D9B,0x9C9D9795,
-0x90969899,0x767C8087,0x6D727D7A,0x8680786E,0x9E99918A,0xA1A2A2A1,0x9299999A,0x86858E90,0x84838387,0x685D5D82,0xD4BD7C7A,0xD3D2D1D1,0xD6D5D1D4,0xD3D2D2D2,0xD9D7D7D5,0xD9D9D8D8,
-0xE0E1E2E1,0xDFE0E0DF,0xDDDCDDDF,0xDADADDDD,0xE1DFDEDA,0x8A9C97BC,0x8A939B99,0x9F998E84,0xA5A2A1A2,0x9A9AA0A2,0x9FA09D9C,0x8D94999C,0x70727D85,0xA1916C70,0x93959FA2,0x9999938F,
-0x8C919292,0x797C7E82,0x697D807B,0x7169645B,0x968E857B,0x9D9C9F9B,0x8F979C9D,0x84878B8C,0x83808186,0x7E7A6275,0xD1C5807F,0xCFCFD0D0,0xD3D4D3D1,0xD6D4D3D3,0xD8D7D7D9,0xD8D9D9D7,
-0xE0E1E1E0,0xDEE0E0E1,0xDFDFDEDF,0xDBDBDBDD,0xDFDFDEDC,0x979FADD7,0x869CA2A1,0xA19B9487,0xA1A59FA1,0x9496989E,0x95989795,0x818A9094,0x6C6B6E76,0x918F706C,0x8D8D9195,0x99978E8A,
-0x878F9195,0x7576777B,0x647E8179,0x625B5A52,0x8C83766A,0x97939292,0x90919396,0x82838888,0x807E7F85,0x8F826F70,0xD0D18374,0xD0CFCECF,0xD5D4D4CF,0xD5D3D2D2,0xD8D7D6D9,0xD7D8D8D8,
-0xE1DFE0E1,0xDEDEE0E0,0xDEDFDDDD,0xDCDDDDDD,0xDCDDDEDD,0xA5A1AEDF,0x879EAEA7,0xA09F9989,0x9E9FA0A2,0x8F8F929A,0x8D8E9292,0x727F8589,0x6A61636A,0x89826D71,0x7E7F8487,0x8B898781,
-0x7B848288,0x696B6D71,0x5E787770,0x55575A50,0x867A6C5E,0x8D8A8B8B,0x8C8D9190,0x85818486,0x7B7A7D81,0x88898A7E,0xD0D6976E,0xD2CFCECE,0xD5D4D3D1,0xD6D5D3D4,0xD7D7D6D6,0xD6D7D4D7,
-0xDFE1E1E0,0xDFDEDEDF,0xDDDEDDDE,0xDBDDDDDC,0xDADADEDD,0xAAA1A6DC,0x8890AFAD,0x9E9C9F92,0x969C9B9B,0x8C8A8C92,0x8387898A,0x5E6D7A7F,0x71665E5A,0x716D7075,0x6E676468,0x73716970,
-0x6A747471,0x635F6261,0x57666866,0x545E6258,0x7B6D5C53,0x88888682,0x86898987,0x80808787,0x78777C7F,0x88838E86,0xCFD4AD76,0xCFCECED0,0xD1D3D1D0,0xD5D5D6D3,0xD6D6D5D2,0xD7D6D5D7,
-0xDFE1E1DF,0xE1DEDEDD,0xDDDFDEE0,0xDFDCDCDB,0xDCDADEDD,0xADA5ACDD,0x887DA5AD,0x989CA198,0x90999B97,0x8688878C,0x7B7D8183,0x4D596A74,0x736D6558,0x59727876,0x403F3C40,0x6A666053,
-0x63656264,0x3F46545F,0x554F473E,0x5F68665C,0x6C594F53,0x86827B78,0x84848583,0x7E7F8483,0x73757D7F,0x8882847F,0xCFD3BB82,0xCED0CFD0,0xD1CFD1D1,0xD6D5D5D2,0xD8D6D4D5,0xD6D6D8D7,
-0xDFDFE0E1,0xDFE0E0E0,0xDFDEDFE0,0xDBDEDDDE,0xDEDDDDDB,0xA8A1BCE0,0x8D7886A1,0x999E9F97,0x8E929994,0x82827F88,0x71777A7D,0x524E5765,0x7268655A,0x6C837A78,0x3F48454D,0x66654933,
-0x5A5A585F,0x2D2F3442,0x5D564532,0x66666060,0x5A4E5460,0x7E79736C,0x807D8081,0x7F7F8280,0x77707D80,0x848A8985,0xCED0CB90,0xCFCFD0CF,0xD2CFD0CF,0xD5D4D3D3,0xD8D7D7D7,0xD8D6D7D8,
-0xDFDDDFE1,0xDEDFE1E0,0xDFE0E0DE,0xDDDCDCE0,0xDDDCDBDC,0x8EA2D6DE,0x8CB37D82,0x959D9E98,0x8B8D9992,0x7E7F838E,0x616D7479,0x584C4752,0x6D696763,0x767D7975,0x524B4A5A,0x6050404C,
-0x42525158,0x3B3A3935,0x65605243,0x61615E62,0x4B536263,0x76716657,0x7B797779,0x7F807F7B,0x7F6B7B81,0x898C8B8E,0xCDD0C58C,0xD0D0CFCD,0xD2D2D0D0,0xD3D3D2D2,0xD4D5D7D5,0xD8D7D8D7,
-0xDFE0E0E1,0xDEDFE0DE,0xDDDFE1E0,0xDCDDDBDB,0xDCDDDDDB,0xAFD1DEDB,0x90CCD5AB,0x96999799,0x868C9590,0x79808591,0x50606C71,0x60504442,0x6F696C6C,0x76787C78,0x4B464C66,0x564B5151,
-0x4145474F,0x4B454443,0x63605950,0x5B5A5C62,0x4F58615C,0x72695C4F,0x77747373,0x7E7D7E78,0x7B647A7F,0x888C8D8D,0xCED0BB84,0xCDCFCDCD,0xD3D1D0D0,0xD5D5D6D4,0xD7D7D8D6,0xD7D8D7D8,
-0xE0E0E1E0,0xE0DFDFDF,0xDDDDDEE0,0xDCDFDEDB,0xDDDDDEDB,0xE3DEDDDF,0x94C7E2E3,0x989A989C,0x82899292,0x78818792,0x4E53626E,0x62584F4D,0x6F6D6E6B,0x73767C78,0x54546374,0x474B4F55,
-0x4D454243,0x594E4F4E,0x5D606258,0x5658585C,0x55525557,0x6B614F4F,0x7370716F,0x797A7976,0x6E5C7980,0x88888784,0xCED0C085,0xD2D0CECE,0xD5D2D2D2,0xD8D7D7D5,0xD8D7D7D7,0xDAD7D5D6,
-0xDDDFE1E2,0xDEDFE0E0,0xDEDDDDDF,0xDDDDDDDE,0xDEDDDDDD,0xDEDDDADC,0x92CADFDC,0x999C9B9C,0x78889198,0x78828A8F,0x56515767,0x6461595A,0x77746C65,0x727A7879,0x5B627776,0x4B525859,
-0x534F4B48,0x605B5552,0x5E64665D,0x5C5B5759,0x53515458,0x6253454C,0x736E6D69,0x76757574,0x61968180,0x787A7A72,0xD1D2D093,0xD0D0CFD0,0xD2D3D1D2,0xD8D7D5D4,0xD8D7D8D7,0xDADADADA,
-0xDDDDE0E1,0xE0E0E0DE,0xDEDFDFE1,0xDBDEDEDD,0xDBDDDEDD,0xDBDBDCDB,0x93CDDFDA,0x97989899,0x73899497,0x76818688,0x5E535266,0x68646562,0x7B75746F,0x77817F7B,0x65707173,0x535B5859,
-0x56565951,0x64635D56,0x666A6366,0x6361605D,0x5055575C,0x5948454B,0x716E6A63,0x77737072,0xA2D4897C,0x7D656467,0xCCCED2C1,0xCFCFD0CC,0xD3D4D3CF,0xD6D6D4D3,0xDAD7D7D9,0xD7D6DADA,
-0xDEDDDDE0,0xDFDFDFDD,0xDCDDE1E1,0xDDDDE0DE,0xD8DBDEDE,0xDBDADCDC,0x95D1DEDC,0x99999895,0x77889199,0x7B848A83,0x59555568,0x635E5A5B,0x7F76736E,0x86868481,0x707B7D7C,0x59605E64,
-0x5E5B5958,0x65676862,0x72716667,0x5F61626A,0x4C53565A,0x5844444A,0x6E6C6A65,0x7B726F70,0xD7D3947C,0xCCB6B3C4,0xCECED0D5,0xD1D3D0CF,0xD5D3D4D2,0xD2D2D3D4,0xD9D9D7D6,0xD9D7D7D8,
-0xDEDEE0E1,0xDEE1E3E1,0xDDDBDEDE,0xDCDBDDDD,0xDDDCD9DB,0xDCDBDBDD,0x96D5DEDC,0x98969594,0x7C8D9598,0x7E888C80,0x57555A6A,0x5A534D4D,0x7D766F63,0x8C8A8882,0x7E82878A,0x656E7476,
-0x6D696867,0x726F7170,0x73767370,0x5E5F626A,0x4F4E5459,0x5E4B454D,0x6F6F6E6A,0x7A767271,0xCFD5A77A,0xD2D7D7D3,0xCFD1CFCF,0xD2D3D2CF,0xD0CFD2D1,0xD5D4D5D1,0xD7D7D3D2,0xD8D8D9DA,
-0xDDDDDFDF,0xDFDDDEE1,0xDDDCDEDF,0xDBDEDDDC,0xDDDDDDDA,0xDBDCDBDC,0x98D7DEDA,0x93919296,0x7F919493,0x7A828477,0x575F6471,0x3F484D4D,0x58524B43,0x746B675E,0x81837E7E,0x7C807F7C,
-0x797A7A79,0x6C737474,0x65666B6B,0x59595C5E,0x504B4F57,0x69575050,0x736D6D6B,0x7A79726E,0xCFD5B67B,0xD0CECFD1,0xCFCFCECF,0xD2D1D1D0,0xD4D1D2D0,0xD5D5D5D4,0xD9D8D4D3,0xD8D8DADB,
-0xDFDEE0E0,0xE0E0DEE1,0xDCDCDEDF,0xDDDEDFDD,0xDCDEDDDD,0xDBDBDADC,0xA4DCDADC,0x94919293,0x818F9094,0x7A7F7D76,0x5D656C75,0x32615F57,0x3621191A,0x49484746,0x55545450,0x625F5B55,
-0x545C6567,0x454D4F53,0x3F3E4044,0x53443738,0x504E5055,0x73655654,0x716D6A6F,0x7979736F,0xCFD1C880,0xCECCCED0,0xD0CECDCE,0xCFCFCFCF,0xD4D3D3D1,0xD2D2D3D3,0xD7D6D7D6,0xD8D9D6D6,
-0xE1E0E0E1,0xDFDFE0E1,0xDEDBDDDD,0xDFDBDEDF,0xDADDDFDF,0xDBDBDCDC,0xA7E0DDDD,0x928F8F91,0x878E9391,0x7D817C77,0x6767767C,0x6773696A,0x3C191A3A,0x71646A61,0x4A545561,0x44434446,
-0x3F404244,0x484B493E,0x2F43575F,0x281C1622,0x58564E42,0x77756859,0x6A6C6C70,0x7776746D,0xCFCFD699,0xCECDCECD,0xD0D0CECE,0xD0CFCFCF,0xD1D4D3D1,0xD6D7D6D2,0xD9D7D8D6,0xD8D8D8DA,
-0xDEDFDFDF,0xDDDFE0E0,0xDCDDDCDB,0xDCDCDDDD,0xDADADBDC,0xDDDDDDDD,0xA8E0DCDD,0x8C8C8C8E,0x8A92918E,0x7D81807C,0x696C7F81,0x77767472,0x1E22436F,0x957A6C5C,0x788C7C84,0x5C748180,
-0x74706252,0x78757D66,0x355A738E,0x32191B21,0x5A5D5E5B,0x78817765,0x6C696B6F,0x76787673,0xCFCED3AA,0xCFD1CFCE,0xD2D2CECC,0xCECECFCF,0xD3D2D2D2,0xD7D5D6D6,0xD8D6D6D6,0xD8D8D7D6,
-0xDEDFE0E1,0xDEDFDEDE,0xDDDFDCDC,0xDDDDDEDD,0xDCDBDAD9,0xDCDDDEDE,0xAFDFDFDE,0x898B8C89,0x8A908B89,0x81828284,0x6E758387,0x7D7F7C73,0x2E57707B,0xA861373E,0x92957159,0x899CA4A1,
-0x8F9B9886,0x7A6D8380,0x1D586F91,0x643F2612,0x65626469,0x78847F6F,0x706A6C6D,0x7A787675,0xCFCDCFBB,0xCFD1CFCF,0xCFCFCFD0,0xCECECFD0,0xD5D1D2D0,0xD5D3D6D7,0xD9D7D6D6,0xD8D7D5D7,
-0xDFDFE0E0,0xDDDCDEDE,0xE0E0DFDF,0xDBDCDDE0,0xDCDBDBDB,0xDADBDBDD,0xB9E0DCDD,0x86868986,0x918D8682,0x8382858B,0x73768587,0x80817E72,0x697A7F7F,0x5F3D3753,0x8280683D,0x8C98A4A5,
-0x8C99988D,0x5B5C7D7C,0x1D2D458C,0x6F67482B,0x6C6A6C6A,0x75868679,0x6F6D6D6B,0x89767870,0xCFCFCED0,0xCFD0CECE,0xCDD0D2D1,0xCFCFCDCE,0xD4D0CFD1,0xD6D2D2D4,0xD9D9D6D6,0xD8D7D6D8,
-0xE0E0E0DF,0xDFDFDFDD,0xDFDDDEDE,0xDCDADBDE,0xDDDDDBDA,0xDBDADCDE,0xC4E1DBDB,0x83878587,0x8D8C887F,0x8385898B,0x76798183,0x807D7772,0x7B7B7E82,0x485A6A75,0x50444745,0x77858C7C,
-0x7C888D7C,0x405C6759,0x46362948,0x6F6E6852,0x756E6F71,0x717D7F7E,0x6F706D6D,0xA673756D,0xCECED0D3,0xCBCECFD0,0xD0D0CECC,0xD1D2CECF,0xD1D2D0D2,0xD5D5D1D1,0xD8D7D8D5,0xD7D8D8D7,
-0xDFDFDFE0,0xE0DFDFE0,0xDEDDDEDE,0xDDDEDDDD,0xDEDEDEDE,0xDDDADBDE,0xD4DDDCDB,0x8686818D,0x838B847E,0x83848680,0x787E8284,0x807B7977,0x7B7E8182,0x7874747B,0x5A5D616D,0x4246464F,
-0x574D564D,0x3E4F524A,0x5C555143,0x75736D68,0x786E6F71,0x6D747C7C,0x70716F6A,0xBF757071,0xCFCCCDD1,0xCDCDCDCE,0xCECFCECC,0xD1D1D0D0,0xD3D3D2D0,0xD7D4D3D2,0xD8DAD7D6,0xDADCD8D8,
-0xE0E1E0E0,0xDEDDDFE0,0xDCDCDEE0,0xE0DEDFDE,0xDADDDEE0,0xDBDCDADB,0xDDDDDEDC,0x88838299,0x88827E82,0x7F828A89,0x75777B7D,0x807C7E79,0x7F818383,0x74767E80,0x7A807E78,0x5B65636A,
-0x5850555A,0x5D595756,0x695F6361,0x73727070,0x736B6A6A,0x676D7072,0x6F6F6F6B,0xD28B6D73,0xCCCECDCF,0xCDCDCECD,0xCECECECE,0xCFCECFCF,0xD2CFD0D1,0xD7D7D5D4,0xD7D7D7D5,0xD9DAD9D9,
-0xDEDDDDDD,0xDFDFE0DE,0xDBDDDFDF,0xDFDDDCDF,0xDBDCDEDD,0xDCDEDADB,0xDFDEDBDC,0x858387A6,0x807D7C84,0x81838989,0x747B7E7D,0x827F7C77,0x83848681,0x7F808183,0x7E7E7B7D,0x696B6E76,
-0x6E696D6D,0x5C636D70,0x706A625E,0x72737370,0x73726C6B,0x696A6B70,0x6D706F6C,0xD6AE7072,0xCCCECECF,0xCECDCECF,0xCFCECFCF,0xCFCDCED0,0xD4D1D0CF,0xD7D8D5D4,0xD9D7D8D6,0xD8D7DBDA,
-0xDCDDDFDE,0xDEE1E2E0,0xDDDDDEDE,0xDDDDDBDD,0xDBDCDADB,0xDCDBDCDD,0xE0DDDCDC,0x827E80AC,0x807E7B80,0x81838685,0x7C817F7C,0x84817A7A,0x83858583,0x87867F82,0x787A7E81,0x76757476,
-0x696B7675,0x62616266,0x716F6A64,0x71747572,0x73716F6E,0x6C696C70,0x7070706C,0xCFCB806F,0xCED0CECD,0xD2D0D0CE,0xCCCFCFD2,0xCFCFCCCD,0xD5D3D2D0,0xD4D5D3D3,0xD9D9D8D6,0xD8D8D7DA,
-0xDFE1E1E1,0xDEDFDEE0,0xDDDDDEDE,0xDDDCDDDE,0xDDDBDBDD,0xDBDCDDDD,0xE1DBDCDC,0x7E8586B3,0x7A787A7B,0x8583817F,0x7E838182,0x83837B77,0x83878585,0x84827E80,0x7A7C807F,0x77777672,
-0x6B6F7576,0x6D6A6869,0x73736F71,0x70737473,0x6F71716B,0x6C6E6C6D,0x726D6D6C,0xCDD6A26A,0xCDCECECD,0xD2D3D1CF,0xCBCCCDCE,0xD1D0CECD,0xD2D3D2D2,0xD3D3D5D4,0xD8D5D3D3,0xDAD7D6D7,
-0xDFDEDFE0,0xDFDDDDDF,0xDEDEDEDE,0xDDDDDDDD,0xDDDDDDDF,0xDCDCDDDE,0xE1DCDADB,0x7F888EB9,0x7673727D,0x84817A78,0x7E7D7F81,0x8582817C,0x86888787,0x7D808183,0x757B7D7C,0x6C6C6C6D,
-0x6C6B6A6D,0x756F6B6A,0x72707170,0x6C6E7170,0x6C6D6B64,0x706F6C6C,0x6C66686D,0xCED1C676,0xCECED0CD,0xCDCECECE,0xCECDCECC,0xD2D0D0CF,0xD2D1D0D1,0xD9D4D4D4,0xD9D8D6D7,0xDADAD7D8,
-0xDCDEDFDE,0xDFDCDDDF,0xDEDDDFDE,0xDDDDDEDE,0xDBDDDEDD,0xDBDCDEDD,0xE5E1E1DF,0x808890C1,0x7370757F,0x847F7E76,0x74798284,0x8982807D,0x8785888B,0x8083848A,0x71777B81,0x6D696368,
-0x6C636268,0x716A6468,0x75757170,0x6C6C7474,0x6D6F6F6E,0x6C6D6C6F,0x6763676B,0xCDCFD7A1,0xCECFD0D0,0xD0CECDCE,0xD0CFCCCE,0xD0D2D2D2,0xD3D1D2D4,0xD6D4D5D6,0xD9D9D9D5,0xDCDAD9DA,
-0xDFE0E0DD,0xE0DEDEDE,0xDCDCDFDE,0xDBDBDEDC,0xDBDCDCDB,0xE1DBDEDD,0x859FBED8,0x8187998D,0x726F767E,0x7F7B7D75,0x77798283,0x88867E7D,0x8B8B8D8D,0x8685868C,0x7175767C,0x65646467,
-0x64606868,0x706B696A,0x79787472,0x686A767A,0x6E6A676B,0x68696D6F,0x7F656768,0xCFCED2CD,0xD0CECFD0,0xD3D1CFD1,0xD0D3D0CF,0xD2CFCFD0,0xD2D2D4D5,0xD6D6D4D4,0xD9D9D7D6,0xDAD9D8D8,
-0xDFDFE1E0,0xDDDEDFDE,0xDCDDDFDE,0xDDDBDADC,0xDBDBDCDB,0xC8DBDBDD,0x5555608F,0x85899E7D,0x706A7783,0x7E7E7A76,0x807E817E,0x8985807B,0x8F909291,0x88888A8E,0x737A8084,0x66666B72,
-0x64636567,0x75706C68,0x7C7A7878,0x6B707378,0x70686665,0x6B6A6D71,0xB2686768,0xCECDCDD6,0xCFCECECE,0xCFCECFCF,0xD0D1D1CF,0xD0CFCFD0,0xD5D2D1D3,0xD6D8D4D4,0xD9D7D6D7,0xD8D7D8D7,
-0xDFE0E0E0,0xDDDFDFE0,0xDDDCDDDE,0xDEDDDBDC,0xDDDBDDDD,0x8ACBDCDC,0x555E574A,0x888BA177,0x6B707E86,0x7A7B766F,0x7E7D7C7C,0x87837C7E,0x9292918C,0x90908E90,0x7E85898B,0x74767D7A,
-0x736F6E71,0x7A767572,0x7D7F7A7A,0x6F717475,0x6C676B6E,0x6A6A686C,0xCE8D6268,0xCCCECCCB,0xCED0D0D0,0xCECFD1CF,0xCED0D1D0,0xD1D2D0CF,0xD5D2D0D0,0xD6D6D4D4,0xD9D8D6D6,0xD9D9D8D8,
-0xE1DCDEDD,0xDFDDDDE0,0xDEDDDBDE,0xDCDCDDDD,0xDBDCDCDA,0x80C1D9DE,0x454F5B5B,0x8A8CA46A,0x6F798285,0x74757067,0x74717171,0x8A887D76,0x94949088,0x94999592,0x8B92928F,0x82848984,
-0x82807C7C,0x7E7B7B81,0x797E7D7F,0x6F727572,0x6866696A,0x69696466,0xCEC77064,0xCBCCCCCA,0xCFCFCECD,0xD1CECECE,0xD2CECFD2,0xD1D1D1D1,0xD6D5D2D2,0xD5D5D4D4,0xD6D7D6D7,0xDADBDAD9,
-0xDFDDDDDD,0xDEDCDDDE,0xDCDCDDDF,0xDDDDDDDD,0xDADBDDDB,0x9FB6CEDE,0x42464A4D,0x8A89A460,0x717A7E86,0x6F706C69,0x6E6C7171,0x8B86796F,0x91928F88,0x8E969794,0x8C8E8A8B,0x878C8D87,
-0x82858081,0x83828283,0x787D7E82,0x6D707072,0x67686969,0x676A6565,0xCCD5AA62,0xCDCFCFCC,0xCBCCCDCB,0xD0D0CECF,0xD0CECCCD,0xD3D4D0D1,0xD3D2D3D3,0xD7D5D5D5,0xD8D8D7D7,0xDBDBDBDA,
-0xDFE0E1DF,0xDFDFE0DF,0xDCDDE0DE,0xDFE0E0DD,0xDEDBDDDD,0xC1A6C3DD,0x3A3F3E56,0x888FA560,0x77798188,0x6F6D6567,0x6D71706E,0x857C716B,0x908F8D85,0x8E919694,0x8D89888A,0x8687848B,
-0x84858080,0x8181807F,0x787E7C7E,0x68696B73,0x65686B69,0x64696665,0xD0CED589,0xCECFCFCF,0xCBCBCECE,0xD2D3D2CE,0xCFCFCECE,0xD2D3D1D0,0xD3D4D3D0,0xD9D5D4D4,0xDAD9D8D9,0xDADBDBDB,
-0xE0E1E2E1,0xDDE0E1E0,0xDEDFDFDD,0xDEDEDFDF,0xDFDCDBDC,0xC9A2B6D4,0x3F403F89,0x8795A271,0x78818587,0x69696A69,0x6C6B6D69,0x806F646A,0x8B8B8C89,0x8D898886,0x928C8C8B,0x8384868B,
-0x81828580,0x797A797C,0x75787878,0x67646C73,0x62656766,0x77626163,0xCECBCFCB,0xCECECFCE,0xCCCDCFD0,0xD0CECFCF,0xCFD0CFCF,0xD3D0D3D3,0xD5D4D4D5,0xD7D6D5D3,0xDADBD6D5,0xDBD9D7D8,
-0xDDDDDFE0,0xDDDEDFDE,0xDEDEDCDD,0xDCDBDADE,0xDEDCDADC,0xABB3A9C2,0x493761C1,0x8C999C7C,0x7C818A88,0x605D6371,0x5C676A63,0x79625D60,0x837F8283,0x8A857F7F,0x8C8E8C8B,0x86888A89,
-0x7D808A89,0x73777679,0x75757476,0x625E6770,0x5E656163,0xAC5F625D,0xCDCCCDD6,0xD0CECECE,0xCECECDCF,0xCDCBCBCE,0xD1D2D0CD,0xD2D0D0D2,0xD4D4D2D1,0xD5D6D5D3,0xDAD9D8D5,0xD9D9D8D7,
-0xDEDFDFDF,0xDFDCDDDF,0xDDDCDBDC,0xDBDBDDDC,0xD1DDDBDB,0x99BBA5B3,0x616198CB,0x8D9D957E,0x7B828B8B,0x615C6A79,0x67696560,0x64515A5D,0x7D767C7A,0x88827B7B,0x8A918C89,0x848A8784,
-0x76788285,0x6F6F7072,0x71726F70,0x54575F6B,0x5F655E5D,0xCD72565B,0xCCCDCDCF,0xCCCECECB,0xCECDCCCA,0xD1CECBCD,0xD2D3D3D0,0xD0D0CFD1,0xD5D3D2D0,0xD7D6D5D5,0xD7D9D9D8,0xDAD8D8D6,
-0xDEE0DFE1,0xDEDEDDDE,0xDFDEDEDD,0xDCDCDDDC,0xBFD9DBDD,0xB6A2B6A7,0x8E89C5A0,0x8BA08F72,0x7E878888,0x5D67747C,0x67665F5B,0x54565C61,0x76787A6C,0x7B797676,0x84858381,0x7E807F7F,
-0x73737981,0x69666875,0x696D736A,0x56585562,0x5C605D5B,0xD2A45656,0xCECCCCC9,0xC9CACCCC,0xCECCCCCB,0xCFCFCCCC,0xCFD0D0D0,0xD2CFCFCE,0xD5D3D4D4,0xD8D7D7D6,0xD9DAD6D6,0xDBD9D8D8,
-0xE0E2DFE0,0xDDDEDEDF,0xDEDCDEDE,0xDADCDDDD,0xB0D4DFDE,0xBF9CB9A5,0xA0A2C697,0x919F808E,0x84878488,0x626E7A7B,0x63615E59,0x4E5B6168,0x70746F55,0x70707274,0x7D7C7D78,0x7572767E,
-0x73767B7B,0x6C65646A,0x5F636A6B,0x57545351,0x5A5C5A5B,0xCDC17458,0xCDCDCACC,0xCCCCCDCC,0xCCCDCCCC,0xD1CFCECC,0xD0CFCBCD,0xD3D2D1D2,0xD3D5D4D2,0xD4D5D5D4,0xD9D9D8D7,0xDCDADAD9,
-0xDEE1E1DE,0xDEDEDEDE,0xDCDEDDDD,0xDBDEDCDB,0xA6C4DDDE,0xA1B4A4B8,0x8ECD96BC,0x958F8CB8,0x8286888A,0x71787C80,0x62615C5F,0x575B6468,0x706D574A,0x6F717171,0x73757771,0x706C6D72,
-0x686E7371,0x6A6B6763,0x555C5B61,0x59555250,0x59585A5B,0xCBD29764,0xCACCCBCC,0xCDCDCECB,0xCED0D0CD,0xD0D1CFCF,0xD1D0D0CE,0xD3D3D2D1,0xD4D5D2D4,0xD5D5D4D4,0xDAD8D6D6,0xDCDCDCDA,
-0xDDDDE0E0,0xDDDEDEDD,0xDEDEDDDD,0xDCDBDEDD,0xA6B3D2E2,0x95C196BE,0xACB69DC5,0x8E85BBA1,0x8585878A,0x74787F82,0x61615E69,0x5E5F6262,0x61574D57,0x686F7069,0x63656563,0x726D6866,
-0x61606469,0x64686661,0x534D535D,0x57565550,0x5A575858,0xCEC98A70,0xCACBCBCB,0xCDCECCCB,0xCED1CDCE,0xCDCFD1CF,0xD0D1D1CE,0xD1D1D1D2,0xD5D5D3D1,0xD5D6D5D5,0xD9DAD8D5,0xDADBDBD9,
-0xE0E1DFDE,0xDDDCDEDD,0xDEDEDDDD,0xDFDBDDDE,0xB9A7C5DC,0xC199BAA1,0xCF8DCB93,0x75A5C68C,0x86898484,0x747A8180,0x625F6671,0x5F60645E,0x554F5660,0x6266655E,0x5C615E5E,0x6D6B6459,
-0x5B5E6268,0x555F5E5B,0x534B4D52,0x54535453,0x6A5C5653,0xCC9B6477,0xCBCBCCCE,0xCBCED0CC,0xCDCCCCCE,0xCDCCCECD,0xD0CFD0D0,0xD1D1D3D2,0xD5D4D3D3,0xD5D7D5D6,0xD8DADBD9,0xD9D8D7D8,
-0xDFDFE1E0,0xDFDEDFDF,0xDFDEDDDF,0xDBDEDBDC,0xBEA6B8CB,0xBE9DBF95,0x98B2B29C,0x8AE27CCF,0x84868271,0x77767E80,0x61646A6A,0x5E61615B,0x4D535E60,0x5A58544F,0x4E555557,0x5851514D,
-0x4B555256,0x464B4D4B,0x58554F47,0x52505558,0x755D5659,0xBA6B2B6F,0xCCCCCCCE,0xCACDCECC,0xCECCCDCC,0xCFCED0D0,0xD2D1D1D1,0xD0D0CECF,0xD7D4D2D2,0xD9D7D7D6,0xD9D7D8D8,0xDCDADAD9,
-0xDDDDDEE0,0xDFDDDFDF,0xDCDDDEDF,0xD9DEDBDD,0xA6B4A9C2,0x99C2A6B6,0x98CA8EC9,0xD395BAB2,0x87838485,0x75787E81,0x646C6C6D,0x595D5D5D,0x55595F5E,0x4C4A4F53,0x4B505151,0x4A494A48,
-0x464C4749,0x49414245,0x5C5C574D,0x5D595A59,0x776C5E5B,0x7E313D6E,0xCECFCDC8,0xCAC9CDCC,0xCDCDCECD,0xD0CFCDCE,0xD1CFD0CF,0xD1D2D1D0,0xD5D5D4D2,0xD8D7D7D6,0xD8D8D8D7,0xDEDEDED9,
-0xDDDEDBDC,0xDCDFE0DC,0xE1DEDDDC,0xCADFDEE0,0x97C09FB6,0x9CC897CB,0xBEA6ACBB,0xBF98C39A,0x7F9590A7,0x777B7F87,0x636C7078,0x5C5D5D62,0x5B58595B,0x4F535758,0x4A4B4C4D,0x49474746,
-0x45464448,0x534A4543,0x5557594F,0x5E5D5B53,0x7F70655E,0x41465651,0xCECDD298,0xCCCACACD,0xCBCCCDCD,0xD0D1CFCD,0xD2D1D1D1,0xD2D2D3D3,0xD5D5D4D3,0xD8D9D9D6,0xD8D8D8D6,0xDCDCDBDB,
-0xDFDFDEDE,0xDDDFDEDC,0xDDDDDDDD,0xBED5DBDD,0xB2A9ACAA,0xC59EB4AE,0xCE8ED494,0x88BBB099,0x9BA086E0,0x7E7D827B,0x6A6E747D,0x585B6169,0x5A5D5656,0x58585758,0x4B505155,0x50484649,
-0x4A4D4848,0x524F5050,0x56565452,0x57585A57,0x767B6B5C,0x5651563B,0xC9D4B457,0xCCCBCACC,0xCECCCCCC,0xCFCDCDCD,0xD0D0D0CF,0xD3D4D4D2,0xD6D6D4D4,0xD7D6D8D7,0xDAD9D7D8,0xDADADADA,
-0xDFDFDFDE,0xDDDEDFDE,0xDBDBDCDC,0xBFC8DBDB,0xCC9BBFA2,0xCB8BD196,0x85CCABA3,0xABC682E2,0xAF87DC92,0x7D817789,0x71747A7A,0x545A606B,0x53595353,0x5E5C5756,0x59595B57,0x58595D60,
-0x54535555,0x5554575A,0x57525252,0x5B5B5558,0x65827264,0x4D5F4B35,0xCEC77173,0xCBCACBCB,0xD0CECECC,0xCECECCCE,0xD0D0D0D0,0xD5D4D3D2,0xD5D4D5D5,0xD7D5D5D6,0xD7D5D6D6,0xDADBDCDC,
-0xDFDEDDDE,0xDEDEDDDE,0xDCDDDDDE,0xB9BBC4D6,0xB2ACB3AB,0x8DC7A3B1,0xB0C38ED7,0xC990C8A0,0xA4ADB79C,0x82796CB8,0x70778080,0x5B616B6C,0x52575C57,0x5D5B5554,0x635D5655,0x5B626362,
-0x56555C5A,0x58595757,0x55525956,0x6361595A,0x5586766B,0x46744737,0xD1928362,0xCCCCCDCB,0xCFCFCECD,0xD1CDCDCC,0xD0D0D0D0,0xD1D2D4D2,0xD6D6D5D4,0xD5D7D6D7,0xD9D7D8D7,0xDBDCDBDA,
-0xDEDEDEDE,0xDFDEDDDD,0xC5D8E1E0,0xABBCA0B5,0x97C499C7,0xA6C598CC,0xC3A1B7A9,0xB89EC698,0x85D898B4,0x7D64ADC0,0x767C7C81,0x61676E73,0x5758625A,0x5654525B,0x5E5F5A56,0x5F605E5E,
-0x575A5D5B,0x53565655,0x5853585A,0x6864605E,0x4C857B70,0x806B4A39,0xB38A7538,0xCBCCCCD2,0xCECFCDCB,0xD0CFCECC,0xD1D3D3D0,0xD2D2D5D3,0xD5D6D6D4,0xD7D9D7D7,0xD9DAD9D8,0xDCDCDADA,
-0xDBDBDEDE,0xDEE0DFDD,0xADB0C6D7,0xAFA896AE,0xA1BAA6BE,0xC3A6B1B9,0xC393D194,0x7FDE9DAC,0xD79B99DA,0x6E97CA83,0x7F7A7E7B,0x696E7179,0x575C6164,0x574F545E,0x60605959,0x5D5A5E5E,
-0x585C5C5D,0x5C585555,0x5F5C595A,0x706B6560,0x437C8072,0x9062503D,0x9B823E79,0xCACACCC9,0xCBCBCBCB,0xCFD1CECD,0xD2D2D2D1,0xD5D2D3D5,0xD5D5D5D5,0xDAD9D7D5,0xD9D8D8DA,0xDEDDDDDC,
-0xDBDCDEDE,0xC9D8DFDE,0xA6ACABB6,0xBC8BA7A7,0xC994C99D,0xC98DD888,0x83D9A3A8,0xCBAD98E2,0xB093D087,0x76BDA4B8,0x7C797B83,0x6A737C7D,0x5A63676B,0x58565859,0x5A5F5957,0x59595A59,
-0x545C5E5C,0x5C595251,0x63615C5B,0x726C6C65,0x3B708376,0x7D695641,0x8C4F689D,0xCBCBD0B3,0xCCCCCCCB,0xD0D0CECD,0xD2D0CDD1,0xD4D2D1D0,0xD7D3D3D6,0xDAD9D8D7,0xDADADAD9,0xDBDADADC,
-0xDEDCDDDE,0xB6BBC9DC,0x939BB8B3,0xBFA3A5AD,0xB3A5BD9F,0x86CF9DB0,0xC3B692DF,0xC0A0CA93,0xA0A6B59E,0xB5CF7ECB,0x7A778E71,0x6E737B7D,0x5E6C6F70,0x5A5A5C54,0x585C5D5E,0x5E5D5B5A,
-0x575A5B5C,0x5E615855,0x64666160,0x766F6A6D,0x3768877B,0x776E5C3F,0x5F6C809B,0xCCCDC6A0,0xCECDCFCE,0xCFCFD0CF,0xD4D2D1CE,0xD5D3D2D4,0xD6D6D4D6,0xD6D6D7D8,0xDCDAD9D8,0xD9DAD9D9]);
-const rol32=(n,s)=>(n<<s)|(n>>>(32-s));
-function mix1(w,a,b,c,d){
- w[c]^=rol32(w[b]+w[a],7);w[d]^=rol32(w[c]+w[a],9);
- w[b]^=rol32(w[c]+w[d],13);w[a]^=rol32(w[b]+w[d],18);
+// JavaScript port of the MIT cipher credited in embedded notices.
+// v7 -> v5: validate full mesh layout and omit only v7 subset UV density floats.
+const fail = m => {throw Error(m)};
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);
+const join=arr=>{let b=new Uint8Array(arr.reduce((n,x)=>n+x.length,0)),p=0;for(let a of arr){b.set(a,p);p+=a.length}return b};
+const word=n=>{let b=new Uint8Array(4);view(b).setUint32(0,n,true);return b};
+const rol=(x,b)=>(x<<b)|(x>>>(32-b));
+function cipher(data,seed,block){
+ const key=KEY.slice(seed*16,seed*16+16),t=new Uint32Array(16),out=new Uint8Array(data.length);
+ const s1=(a,b,c,d)=>{t[c]^=rol(t[b]+t[a],7);t[d]^=rol(t[c]+t[a],9);t[b]^=rol(t[c]+t[d],13);t[a]^=rol(t[b]+t[d],18)};
+ const s2=(a,b,c,d)=>{t[c]^=rol(t[b]+t[a],7);t[d]^=rol(t[b]+t[c],9);t[a]^=rol(t[c]+t[d],13);t[b]^=rol(t[d]+t[a],18)};
+ for(let p=0;p<data.length;p+=64,block++){
+  key[8]=block>>>0;key[9]=Math.floor(block/4294967296);t.set(key);
+  for(let j=0;j<10;j++){s1(0,12,4,8);s1(5,1,9,13);s1(10,6,14,2);s1(15,11,3,7);s2(3,0,1,2);s2(4,5,6,7);s1(10,9,11,8);s2(14,15,12,13)}
+  for(let j=0;j<16;j++){let v=(key[j]+t[j])>>>0;for(let k=0;k<4&&p+j*4+k<data.length;k++)out[p+j*4+k]=data[p+j*4+k]^((v>>>(k*8))&255)}
+ }
+ return out;
 }
-function mix2(w,a,b,c,d){
- w[c]^=rol32(w[b]+w[a],7);w[d]^=rol32(w[b]+w[c],9);
- w[a]^=rol32(w[c]+w[d],13);w[b]^=rol32(w[d]+w[a],18);
+function decode(raw){
+ if(raw.length<8||raw[1]!==0||raw[3]!==0||![5,7].includes(raw[0]))fail('Cabeçalho shapes não suportado');
+ let p=4,block=0,seed=raw[2];
+ const read=n=>{if(!Number.isSafeInteger(n)||n<0||p+n>raw.length)fail('Entidade truncada');let a=cipher(raw.subarray(p,p+n),seed,block);p+=n;block+=Math.ceil(n/64);return a};
+ const int=()=>view(read(4)).getUint32(0,true),count=int(),entities=[];
+ if(count>100000||count>(raw.length-8)/8)fail('Contagem de entidades inválida');
+ for(let i=0;i<count;i++){let type=int(),n=int();entities.push({type,bytes:read(n)})}
+ if(p!==raw.length)fail('Bytes extras no final do shapes');
+ return {version:raw[0],seed,entities};
 }
-function decipherChunk(input,seed,block){
- const k=SHAPE_KEYS.slice(seed*16,seed*16+16), w=new Uint32Array(16),out=new Uint8Array(input.length);
- for(let p=0;p<input.length;p+=64,block++){
-  k[8]=block>>>0;k[9]=Math.floor(block/4294967296);w.set(k);
-  for(let j=0;j<10;j++){
-   mix1(w,0,12,4,8);mix1(w,5,1,9,13);mix1(w,10,6,14,2);mix1(w,15,11,3,7);
-   mix2(w,3,0,1,2);mix2(w,4,5,6,7);mix1(w,10,9,11,8);mix2(w,14,15,12,13);
-  }
-  for(let j=0;j<16;j++){const z=(w[j]+k[j])>>>0;for(let q=0;q<4&&p+j*4+q<input.length;q++)out[p+j*4+q]=input[p+j*4+q]^(z>>>(8*q)&255)}
- }return out;
+function encode(version,seed,entities){
+ let blocks=0,parts=[Uint8Array.of(version,0,seed,0)];
+ function emit(b){parts.push(cipher(b,seed,blocks));blocks+=Math.ceil(b.length/64)}
+ emit(word(entities.length));for(let e of entities){emit(word(e.type));emit(word(e.bytes.length));emit(e.bytes)}
+ return join(parts);
 }
-const align4=n=>Math.ceil(n/4)*4;
-const MAX_DECODE=64*MiB;
-function parseMeshPrefix(d,version,entity){
- const v=view(d),p=entity.fieldsOffset;
- assert(p+32<=d.length,'Cabeçalho da malha truncado');
- const bounds=[0,4,8,12].map(n=>v.getFloat32(p+n,true));
- const corners=v.getUint32(p+16,true),subsets=v.getUint32(p+20,true),vertices=v.getUint32(p+24,true),options=v.getUint32(p+28,true);
- Object.assign(entity,{vertices,corners,triangles:corners/3,subsets,options:'0x'+options.toString(16).toUpperCase(),bounds});
- assert(bounds.every(Number.isFinite)&&bounds[3]>=0&&corners%3===0,'Cabeçalho de malha inconsistente');
- assert(!(options&~0x3ff),'Flags não mapeadas: '+entity.options);
- const uv=[2,4,8,16].filter(bit=>options&bit).length;
- const stride=16+(version>=6?4*uv:0),start=p+32,indices=start+subsets*stride,indexSize=vertices>65536?4:2,positions=align4(indices+corners*indexSize);
- assert(positions+vertices*12<=d.length,'Índices ou posições fora da entidade');
+function layout(b,v){
+ let p=0,d=view(b);
+ const skip=n=>{if(!Number.isSafeInteger(n)||n<0||p+n>b.length)fail('Malha truncada');p+=n};
+ const u=()=>{let x=p;skip(4);return d.getUint32(x,true)};
+ const align=()=>skip((4-p%4)%4);
+ const nameLen=u();if(nameLen>65535)fail('Nome inválido');skip(nameLen);align();let id=u();skip(16);
+ const corners=u(),subsets=u(),vertices=u(),opts=u(),head=p;
+ if(corners%3||corners>30000000||vertices>5000000||subsets>65535||(opts&~0x010003ff))fail('Contagem ou flags não suportadas');
+ const uv=[2,4,8,16].filter(bit=>opts&bit).length,keep=[];
  for(let i=0;i<subsets;i++){
-  const off=start+i*stride,firstVertex=v.getUint32(off,true),vertexCount=v.getUint32(off+4,true),firstIndex=v.getUint32(off+8,true),indexCount=v.getUint32(off+12,true);
-  assert(firstVertex+vertexCount<=vertices&&firstIndex+indexCount<=corners,'Subset fora dos limites');
-  if(version>=6)for(let j=0;j<uv;j++)assert(Number.isFinite(v.getFloat32(off+16+4*j,true)),'Densidade UV não finita');
+  let start=p,firstVertex=u(),numVertices=u(),firstIndex=u(),numIndices=u();
+  if(firstVertex+numVertices>vertices||firstIndex+numIndices>corners)fail('Subset fora dos limites');
+  keep.push(b.subarray(start,p));if(v===7)skip(4*uv);
  }
- for(let i=0;i<corners;i++){const off=indices+i*indexSize;assert((indexSize===2?v.getUint16(off,true):v.getUint32(off,true))<vertices,'Índice de vértice fora do limite')}
- const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
- for(let i=0;i<vertices*3;i++){const n=v.getFloat32(positions+4*i,true),axis=i%3;assert(Number.isFinite(n),'Posição não finita');if(n<min[axis])min[axis]=n;if(n>max[axis])max[axis]=n}
- entity.indexWidth=indexSize*8;entity.indexOffset=indices;entity.positionOffset=positions;entity.positionBounds=vertices?{min,max}:null;
- entity.firstVertex=vertices?[0,4,8].map(n=>v.getFloat32(positions+n,true)):null;
- entity.meshVerified=true;entity.meshNote='Índices, subsets e posições conferidos; atributos restantes não interpretados.';
+ const tail=p,wide=vertices>65536,idxSize=wide?4:2;
+ for(let i=0;i<corners;i++){let at=p;skip(idxSize);let idx=wide?d.getUint32(at,true):d.getUint16(at,true);if(idx>=vertices)fail('Índice inválido')}
+ align();
+ let stride=12+(opts&1?12:0)+(opts&128?16:0)+8*uv+(opts&32?16:0)+(opts&64?(opts&256?1:20):0)+(opts&512?4:0);
+ skip(vertices*stride);let attachments=u();if(attachments>100000)fail('Anexos demais');
+ for(let i=0;i<attachments;i++){let flags=u();if(flags&4)skip(12);skip(u())}
+ if(p!==b.length)fail('Layout não interpretado integralmente');
+ return {id,vertices,corners,subsets,uv,head,tail,keep,removed:v===7?4*uv*subsets:0};
 }
-async function decodeEntities(zip,e,bin){
- if(!bin.headerKnown)return {status:'Cabeçalho não suportado',entities:[],framingVerified:false};
- if(e.usize>MAX_DECODE)return {status:'Limite móvel de 64 MB por arquivo excedido',entities:[],framingVerified:false};
- const entities=[];let p=4,block=0;
- try{
-  const bytes=await zip.inspect(e,Infinity,true);
-  const readCipher=n=>{assert(Number.isSafeInteger(n)&&n>=0&&p+n<=bytes.length,'Bloco fora do arquivo no offset '+p);const chunk=decipherChunk(bytes.subarray(p,p+n),bin.seed,block);p+=n;block+=Math.ceil(n/64);return chunk};
-  const count=view(readCipher(4)).getInt32(0,true);
-  assert(count>=0&&count<=30000&&count<=Math.floor((bytes.length-8)/8),'Quantidade de entidades inválida ou superior ao limite');
-  for(let i=0;i<count;i++){
-   const offset=p,type=view(readCipher(4)).getInt32(0,true),len=view(readCipher(4)).getInt32(0,true);
-   assert(type>0&&len>=0,'Tipo/tamanho de entidade inválido');
-   const d=readCipher(len),entity={ordinal:i+1,offset,type,bytes:len,meshVerified:false};
-   entities.push(entity);
-   if([1,2,3].includes(type)){
-    try{
-     assert(d.length>=8,'Entidade curta');
-     const nl=view(d).getInt32(0,true),end=align4(4+nl);
-     assert(nl>=0&&nl<=4096&&end+4<=d.length,'Nome/ID fora do limite');
-     entity.name=new TextDecoder().decode(d.subarray(4,4+nl));
-     entity.id=u32(d,end);entity.fieldsOffset=end+4;
-     if(type===1)parseMeshPrefix(d,bin.mark,entity);else entity.meshNote='Tipo não interpretado além de nome e ID.';
-    }catch(ex){entity.meshNote=String(ex.message||ex)}
-   }else entity.meshNote='Tipo desconhecido, payload não interpretado.';
-   if(i%25===0)await yieldUI();
-  }
-  assert(p===bytes.length,'Bytes residuais após a última entidade: '+(bytes.length-p));
-  return {status:'Estrutura completa',framingVerified:true,count,entities,consumed:p};
- }catch(ex){return {status:'Leitura incompleta: '+String(ex.message||ex),framingVerified:false,entities,consumed:p}}
-}
-function reconcileEntities(bin){
- if(!bin.decoded?.framingVerified)return;
- const idList=bin.decoded.entities.filter(x=>Number.isInteger(x.id)).map(x=>x.id),ids=new Set(idList);
- const xml=new Set(bin.xmlLinks.flatMap(x=>x.uniqueShapeIds));
- Object.assign(bin.decoded,{xmlLinked:bin.xmlLinks.length>0,xmlUnique:xml.size,matched:[...xml].filter(x=>ids.has(x)).length,missingIds:[...xml].filter(x=>!ids.has(x)),extraIds:[...ids].filter(x=>!xml.has(x)),duplicateIds:idList.length-ids.size});
-}
-function decodeSummary(s){
- const d=s.decoded;if(!d)return 'Não analisado';
- if(!d.framingVerified)return d.status;
- const m=d.entities.filter(e=>e.meshVerified);
- return d.count+' entidades · '+m.length+' malhas verificadas · '+(d.xmlLinked?d.matched+'/'+d.xmlUnique+' IDs XML':'sem XML vinculado');
+function convertShape(raw){
+ let src=decode(raw),stats={entities:src.entities.length,meshes:0,vertices:0,triangles:0,removed:0,other:0};
+ let entities=src.entities.map(e=>{
+  if(e.type!==1){fail('Entidade não-malha '+e.type+' não validada para destino')}
+  let l=layout(e.bytes,src.version);stats.meshes++;stats.vertices+=l.vertices;stats.triangles+=l.corners/3;stats.removed+=l.removed;
+  if(src.version===5)return e;
+  let bytes=join([e.bytes.subarray(0,l.head),...l.keep,e.bytes.subarray(l.tail)]);
+  let n=layout(bytes,5);
+  if(n.id!==l.id||n.vertices!==l.vertices||n.corners!==l.corners||!same(bytes.subarray(n.tail),e.bytes.subarray(l.tail))||!same(bytes.subarray(0,n.head),e.bytes.subarray(0,l.head))||!n.keep.every((x,i)=>same(x,l.keep[i])))fail('Dados de geometria divergentes');
+  return {type:e.type,bytes};
+ });
+ let output=src.version===5?raw:encode(5,src.seed,entities),verify=decode(output);
+ if(verify.version!==5||verify.seed!==src.seed||verify.entities.length!==entities.length||!verify.entities.every((e,i)=>e.type===entities[i].type&&same(e.bytes,entities[i].bytes)))fail('Falha ao validar reabertura');
+ return {output,version:src.version,...stats};
 }
 
-// Streaming inspector: no ciphertext is interpreted as mesh data.
-async function analyzeShapes(zip,e){
- const rd=zip.stream(e).getReader(),freq=new Uint32Array(256),first=new Uint8Array(Math.min(128,e.usize));
- let n=0,c=0xffffffff;
- // SHA-256 is optional; avoid retaining large binaries in mobile memory.
- const shaParts=e.usize<=32*MiB&&globalThis.crypto?.subtle?[]:null;
- try{
-  while(true){const {done,value}=await rd.read();if(done)break;
-   assert(n+value.length<=e.usize,'Comprimento binário divergente: '+e.name);
-   if(n<first.length)first.set(value.subarray(0,first.length-n),n);
-   for(let i=Math.max(0,4-n);i<value.length;i++)freq[value[i]]++;
-   c=crcUpdate(c,value);n+=value.length;if(shaParts)shaParts.push(value);
+const utf8=new TextDecoder('utf-8',{fatal:true}),enc=new TextEncoder();
+const crcTable=Uint32Array.from({length:256},(_,n)=>{for(let i=0;i<8;i++)n=(n>>>1)^((n&1)?0xedb88320:0);return n>>>0});
+function crc32(b){let c=0xffffffff;for(let x of b)c=(c>>>8)^crcTable[(c^x)&255];return (c^0xffffffff)>>>0}
+async function inflate(b,size){let reader=new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader(),chunks=[],total=0;try{while(true){let {done,value}=await reader.read();if(done)break;total+=value.length;if(total>size)fail('ZIP expandiu além do tamanho declarado');chunks.push(value)}}finally{await reader.cancel().catch(()=>{})}if(total!==size)fail('Tamanho ZIP divergente');return join(chunks)}
+function readZip(raw){
+ const d=view(raw),u16=p=>d.getUint16(p,true),u32=p=>d.getUint32(p,true);
+ let end=-1;for(let i=raw.length-22;i>=Math.max(0,raw.length-65557);i--)if(u32(i)===0x06054b50&&i+22+u16(i+20)===raw.length){end=i;break}
+ if(end<0||u16(end+4)||u16(end+6)||u16(end+8)!==u16(end+10))fail('ZIP inválido ou dividido');
+ let count=u16(end+10),p=u32(end+16),cdEnd=p+u32(end+12),entries=[],seen=new Set(),total=0;
+ if(count>5000||cdEnd!==end||p>end)fail('ZIP64 ou diretório inválido');
+ let cdStart=p;
+ for(let i=0;i<count;i++){
+  if(p+46>cdEnd||u32(p)!==0x02014b50)fail('Diretório ZIP inválido');
+  let flags=u16(p+8),method=u16(p+10),crc=u32(p+16),compressed=u32(p+20),size=u32(p+24),nl=u16(p+28),el=u16(p+30),cl=u16(p+32),offset=u32(p+42);
+  if(p+46+nl+el+cl>cdEnd||flags&1||![0,8].includes(method)||size>128*1024*1024||u16(p+34))fail('Entrada ZIP não suportada');
+  const nameBytes=raw.subarray(p+46,p+46+nl);let name=utf8.decode(nameBytes);
+  if(!name||name.startsWith('/')||name.includes('\\')||name.includes(':')||name.includes('\0')||name.split('/').some((x,i,a)=>x==='..'||x==='.'||(!x&&i!==a.length-1))||seen.has(name.toLowerCase()))fail('Caminho inseguro ou duplicado: '+name);
+  seen.add(name.toLowerCase());total+=size;if(total>350*1024*1024)fail('Limite de 350 MiB descompactados');
+  if(offset+30>cdStart||u32(offset)!==0x04034b50||u16(offset+6)!==flags||u16(offset+8)!==method)fail('Cabeçalho local inválido');
+  let localName=raw.subarray(offset+30,offset+30+u16(offset+26)),start=offset+30+u16(offset+26)+u16(offset+28);
+  if(!same(localName,nameBytes)||start+compressed>cdStart||(method===0&&compressed!==size))fail('Entrada ZIP inconsistente');
+  let data=raw.subarray(start,start+compressed);
+  entries.push({name,method,crc,size,data,offset,start,end:start+compressed});p+=46+nl+el+cl;
+ }
+ if(p!==cdEnd)fail('Diretório ZIP incompleto');
+ let ordered=entries.slice().sort((a,b)=>a.offset-b.offset);for(let i=1;i<ordered.length;i++)if(ordered[i].offset<ordered[i-1].end)fail('Entradas sobrepostas');
+ return entries;
+}
+async function unpack(e){let b=e.method===0?e.data:await inflate(e.data,e.size);if(b.length!==e.size||crc32(b)!==e.crc)fail('CRC inválido: '+e.name);return b}
+function replace(e,b){return {...e,method:0,crc:crc32(b),size:b.length,data:b}}
+function writeZip(entries){
+ let parts=[],central=[],offset=0,cdSize=0;
+ const hdr=n=>{let b=new Uint8Array(n);return [b,view(b)]};
+ for(let e of entries){let name=enc.encode(e.name),[l,d]=hdr(30);d.setUint32(0,0x04034b50,true);d.setUint16(4,20,true);d.setUint16(6,2048,true);d.setUint16(8,e.method,true);d.setUint32(14,e.crc,true);d.setUint32(18,e.data.length,true);d.setUint32(22,e.size,true);d.setUint16(26,name.length,true);parts.push(l,name,e.data);
+ let [c,v]=hdr(46);v.setUint32(0,0x02014b50,true);v.setUint16(4,20,true);v.setUint16(6,20,true);v.setUint16(8,2048,true);v.setUint16(10,e.method,true);v.setUint32(16,e.crc,true);v.setUint32(20,e.data.length,true);v.setUint32(24,e.size,true);v.setUint16(28,name.length,true);v.setUint32(42,offset,true);central.push(c,name);cdSize+=46+name.length;offset+=30+name.length+e.data.length}
+ let [end,d]=hdr(22);d.setUint32(0,0x06054b50,true);d.setUint16(8,entries.length,true);d.setUint16(10,entries.length,true);d.setUint32(12,cdSize,true);d.setUint32(16,offset,true);return new Blob([...parts,...central,end],{type:'application/zip'});
+}
+
+const $=id=>document.getElementById(id);
+let inputFile=null,result=null,report=null,busy=false;
+const mb=n=>(n/1048576).toFixed(1)+' MiB';
+function progress(p,msg){$('bar').value=p;$('status').textContent=msg}
+const pause=()=>new Promise(r=>setTimeout(r,0));
+function dl(blob,name){let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),60000)}
+function xmlRead(b){
+ let head=new TextDecoder('ascii').decode(b.subarray(0,200)),charset=/encoding\s*=\s*["']([^"']+)/i.exec(head)?.[1]||'utf-8';
+ if(!/^(utf-8|utf8|iso-8859-1|windows-1252)$/i.test(charset))fail('Codificação XML não suportada: '+charset);
+ let s=new TextDecoder(charset,{fatal:true}).decode(b);if(/<!DOCTYPE|<!ENTITY/i.test(s))fail('DTD XML não permitido');
+ let doc=new DOMParser().parseFromString(s,'application/xml');if(doc.querySelector('parsererror'))fail('XML inválido');return doc;
+}
+function xmlBytes(doc){let s=new XMLSerializer().serializeToString(doc);s=s.replace(/^<\?xml[^?]*\?>\s*/i,'');return enc.encode('<?xml version="1.0" encoding="UTF-8"?>\n'+s)}
+function resolveRelative(base,ref){let parts=base.split('/');parts.pop();for(let x of ref.replaceAll('\\','/').split('/')){if(x==='..'){if(!parts.length)return null;parts.pop()}else if(x&&x!=='.')parts.push(x)}return parts.join('/')}
+function audit(doc,name,names,stats){
+ for(let el of doc.getElementsByTagName('*')){
+  const vals=['filename','file','xmlFilename','externalShapesFile','externalSoundFile','image','customShaderId'].map(a=>el.getAttribute(a)).filter(Boolean);
+  if(['filename','iconFilename','image'].includes(el.localName)&&el.children.length===0)vals.push(el.textContent.trim());
+  for(let ref of vals){if(!/\.(xml|i3d|shapes|dds|png|jpg|ogg|wav|gls|lua|ast)$/i.test(ref))continue;
+   if(ref.startsWith('$')){stats.external.add(ref);continue}
+   let relative=resolveRelative(name,ref),root=resolveRelative('x',ref),options=[relative,root].filter(Boolean);
+   if(!options.some(x=>names.has(x)))stats.missing.add(name+': '+ref+(options.some(x=>stats.lower.has(x.toLowerCase()))?' (maiúsculas/minúsculas divergentes)':''));
   }
- }finally{rd.releaseLock()}
- const actual=(c^0xffffffff)>>>0;
- assert(n===e.usize&&actual===e.crc,'CRC ou comprimento inválido: '+e.name);
- const payload=Math.max(0,n-4);let entropy=0;
- if(payload)for(const count of freq)if(count){const p=count/payload;entropy-=p*Math.log2(p)}
- let sha256=null;if(shaParts)try{const buf=await new Blob(shaParts).arrayBuffer();sha256=hex(new Uint8Array(await crypto.subtle.digest('SHA-256',buf))).replaceAll(' ','').toLowerCase()}catch(_){}
- const mark=n>=4?first[0]:null,known=n>=4&&[5,7].includes(mark)&&first[1]===0&&first[3]===0;
- return {name:e.name,bytes:n,mark,head:hex(first.subarray(0,32)),header:hex(first.subarray(0,4)),headerBytes:Array.from(first.subarray(0,4)),seed:known?first[2]:null,headerKnown:known,payloadBytes:payload,entropy:payload?entropy:null,crc:actual.toString(16).padStart(8,'0').toUpperCase(),crcVerified:true,sha256,frequency:Array.from(freq),xmlLinks:[],fullGeometryDecoded:false};
-}
-function associateShapes(res){
- for(const i of res.i3ds){
-  if(i.shape==='sem arquivo externo')continue;
-  const v=resolveRef(res.zip,i.name,i.shape);
-  if(v.kind!=='ok'&&v.kind!=='case')continue;
-  const bin=res.shapes.find(s=>s.name===v.target);if(!bin)continue;
-  const doc=res.docs.get(i.name),ids=new Set();let refs=0;
-  for(const el of doc.getElementsByTagName('*'))if(el.hasAttribute('shapeId')){const id=el.getAttribute('shapeId');if(/^\d+$/.test(id)&&Number(id)<=4294967295){ids.add(Number(id));refs++}}
-  bin.xmlLinks.push({i3d:i.name,referenceKind:v.kind,exporter:i.exporter,shapeIdReferences:refs,uniqueShapeIds:[...ids].sort((a,b)=>a-b)});
  }
 }
-const xmlIds=s=>s.xmlLinks.length?new Set(s.xmlLinks.flatMap(x=>x.uniqueShapeIds)).size:null;
-const entropyText=s=>s.entropy===null?'—':s.entropy.toFixed(5);
-const byteHex=v=>v==null?'—':v.toString(16).padStart(2,'0').toUpperCase();
-function parseXml(text){assert(!/<!DOCTYPE/i.test(text),'DOCTYPE não permitido para análise local.');const d=new DOMParser().parseFromString(text,'application/xml');assert(!d.querySelector('parsererror')&&d.documentElement,'XML inválido.');return d}
-function serializeXml(d){let s=new XMLSerializer().serializeToString(d);s=s.replace(/^\uFEFF?\s*<\?xml[^?]*\?>\s*/i,'').replace(/^<\?xml[^?]*\?>\s*/i,'');return '<?xml version="1.0" encoding="UTF-8"?>\n'+s}
-function norm(base,raw){const a=base?base.split('/').filter(Boolean):[];for(const seg of raw.replace(/\\/g,'/').split('/')){if(!seg||seg==='.')continue;if(seg==='..'){if(!a.length)return null;a.pop()}else a.push(seg)}return a.join('/')}
-function dirname(n){return n.includes('/')?n.slice(0,n.lastIndexOf('/')):''}
-function relative(base,target){const a=base?base.split('/'):[],b=target.split('/');while(a.length&&b.length&&a[0]===b[0]){a.shift();b.shift()}return [...a.map(()=> '..'),...b].join('/')}
-const fileExt=/\.(?:i3d(?:\.shapes)?|xml|dds|png|jpe?g|tga|bmp|ogg|wav|gls|lua|mp3|shader|gdm|grle|txt)$/i;
-const attrNames=new Set(['filename','xmlfilename','externalshapesfile','externalsoundfile','imagefilename','iconfilename','texturefilename','file','src']);
-const textNames=new Set(['filename','image','iconfilename','imagefilename','texturefilename','externalsoundfile']);
-function refs(doc){const list=[];for(const el of doc.getElementsByTagName('*')){for(const a of Array.from(el.attributes)){const v=a.value.trim();if(attrNames.has(a.name.toLowerCase())&&fileExt.test(v))list.push({el,key:a.name,value:v,kind:'attr'})}if(!el.children.length&&textNames.has(el.tagName.toLowerCase())){const v=el.textContent.trim();if(fileExt.test(v))list.push({el,value:v,kind:'text'})}}return list}
-function resolveRef(zip,owner,raw){
- if(raw.startsWith('$')||raw.startsWith('%'))return {kind:'external'};
- if(/^(?:[a-z]:|\/|\\|https?:)/i.test(raw))return {kind:'absolute'};
- const bases=owner.toLowerCase().endsWith('.i3d')?[dirname(owner)]:Array.from(new Set(['',dirname(owner)]));
- const candidates=bases.map(base=>({base,path:norm(base,raw)})).filter(x=>x.path);
- if(!candidates.length)return {kind:'unsafe'};
- const exact=candidates.filter(x=>zip.map.has(x.path)&&!zip.map.get(x.path).dir);
- const distinct=a=>[...new Set(a.map(x=>x.target||x.path))];
- if(distinct(exact).length>1)return {kind:'ambiguous'};
- if(exact.length){const e=exact[0];return raw.includes('\\')?{kind:'case',target:e.path,replacement:relative(e.base,e.path)}:{kind:'ok',target:e.path}}
- function possible(changeExt){let a=[];for(const e of candidates){let candidate=e.path;if(changeExt){if(!/\.(png|dds)$/i.test(candidate))continue;candidate=candidate.replace(/\.(png|dds)$/i,(_m,x)=>x.toLowerCase()==='png'?'.dds':'.png')}for(const target of zip.fold.get(candidate.toLowerCase())||[])if(!zip.map.get(target).dir)a.push({...e,target})}return a}
- const c=possible(false);if(distinct(c).length>1)return {kind:'ambiguous'};if(c.length)return {kind:'case',target:c[0].target,replacement:relative(c[0].base,c[0].target)};
- const e=possible(true);if(distinct(e).length>1)return {kind:'ambiguous'};if(e.length)return {kind:'extension',target:e[0].target,replacement:relative(e[0].base,e[0].target)};
- return {kind:'missing'};
-}
-function setRef(r,v){if(r.kind==='attr')r.el.setAttribute(r.key,v);else r.el.textContent=v}
-function diagnostic(level,file,msg){return {level,file,msg}}
-async function scan(zip,label,onProgress){
- const res={zip,label,issues:[],docs:new Map(),shapes:[],i3ds:[],dds:[],edits:[],version:null,descriptor:null,external:0,missing:0,caseFix:0,extFix:0,invalid:0,scripts:0};
- const files=zip.entries.filter(e=>!e.dir);const desc=zip.map.get('modDesc.xml');res.descriptor=desc||null;
- if(!desc)res.issues.push(diagnostic('critical','modDesc.xml','Descritor ausente na raiz do ZIP (não será exportado).'));
- for(const [key,names] of zip.fold)if(names.length>1)res.issues.push(diagnostic('warning',key,'Nomes diferentes apenas por caixa: '+names.join(', ')));
- for(let i=0;i<files.length;i++){
-  const e=files[i],n=e.name.toLowerCase();
-  try{
-   if(n.endsWith('.i3d.shapes')){
-    const bin=await analyzeShapes(zip,e);bin.decoded=await decodeEntities(zip,e,bin);res.shapes.push(bin);if(!bin.decoded.framingVerified)res.issues.push(diagnostic("warning",e.name,bin.decoded.status));if(bin.mark===null)res.issues.push(diagnostic('critical',e.name,'Cabeçalho de formas truncado.'));else if(!bin.headerKnown)res.issues.push(diagnostic('warning',e.name,'Cabeçalho fora dos casos v5/v7 conhecidos; sem interpretação da semente.'));
-   }else if(n.endsWith('.dds')){
-    const b=await zip.inspect(e,148,false);let format='inválido';if(b.length>=128&&String.fromCharCode(...b.slice(0,4))==='DDS '&&u32(b,4)===124&&u32(b,76)===32){const four=String.fromCharCode(...b.slice(84,88));format=(u32(b,80)&4)?four:'sem FourCC';if(four==='DX10'&&b.length>=148)format+=' / DXGI '+u32(b,128);res.dds.push({name:e.name,format,width:u32(b,16),height:u32(b,12)});if(four==='DX10')res.issues.push(diagnostic('warning',e.name,'DDS com cabeçalho DX10; suporte no FS19 mobile não verificado.'))}else{res.dds.push({name:e.name,format,width:0,height:0});res.issues.push(diagnostic('warning',e.name,'Cabeçalho DDS inválido ou truncado.'))}
-   }else if(n.endsWith('.xml')||n.endsWith('.i3d')){
-    const doc=parseXml(await zip.text(e));res.docs.set(e.name,doc);
-    if(e===desc){assert(doc.documentElement.tagName==='modDesc','Raiz modDesc incorreta.');res.version=doc.documentElement.getAttribute('descVersion')}
-    if(n.endsWith('.i3d')){
-     const exp=doc.getElementsByTagName('Export')[0];const shape=doc.getElementsByTagName('Shapes')[0];const shader=Array.from(doc.getElementsByTagName('Material')).filter(m=>m.hasAttribute('customShaderId')).length;
-     res.i3ds.push({name:e.name,exporter:exp?.getAttribute('version')||'não informado',shape:shape?.getAttribute('externalShapesFile')||'sem arquivo externo',shader});
-     if(shader)res.issues.push(diagnostic('info',e.name,shader+' materiais com shader personalizado; compatibilidade não testada.'));
-    }
-    for(const r of refs(doc)){
-     const v=resolveRef(zip,e.name,r.value);
-     if(v.kind==='ok')continue;
-     if(v.kind==='external'){res.external++;continue;}
-     if(v.kind==='case'||v.kind==='extension'){if(v.kind==='case')res.caseFix++;else res.extFix++;res.edits.push({owner:e.name,kind:v.kind,from:r.value,to:v.replacement});res.issues.push(diagnostic('fix',e.name,r.value+' → '+v.replacement+(v.kind==='extension'?' (extensão diferente, opcional)':'')))}
-     else {res.missing++;res.issues.push(diagnostic(v.kind==='unsafe'||v.kind==='absolute'?'critical':'warning',e.name,(v.kind==='ambiguous'?'Caminho ambíguo: ':v.kind==='absolute'?'Caminho absoluto: ':v.kind==='unsafe'?'Caminho inseguro: ':'Arquivo local não encontrado: ')+r.value))}
-    }
-   }else if(n.endsWith('.lua')){res.scripts++;res.issues.push(diagnostic('warning',e.name,'Script Lua preservado, não executado nem convertido.'))}
-  }catch(error){res.invalid++;res.issues.push(diagnostic('critical',e.name,String(error.message||error)))}
-  if(i%8===0||i===files.length-1){onProgress?.(i+1,files.length);await yieldUI()}
+function fixCase(doc,name,names){
+ const changes=[],lower=new Map([...names].map(n=>[n.toLowerCase(),n]));
+ function corrected(ref){
+  if(!ref||ref.startsWith('$')||ref.includes('\\')||ref.split('/').some(x=>x==='..'||x==='.'||!x)||!/\.(xml|i3d|shapes|dds|png|jpg|ogg|wav|gls|lua|ast)$/i.test(ref))return ref;
+  const relative=resolveRelative(name,ref),root=ref,opts=[relative,root].filter(Boolean);
+  if(opts.some(x=>names.has(x)))return ref;
+  const hits=[...new Set(opts.map(x=>lower.get(x.toLowerCase())).filter(Boolean))];
+  if(hits.length!==1)return ref;
+  const actual=hits[0],prefix=name.includes('/')?name.slice(0,name.lastIndexOf('/')+1):'';
+  const next=relative?.toLowerCase()===actual.toLowerCase()&&actual.startsWith(prefix)?actual.slice(prefix.length):actual;
+  if(next.toLowerCase()!==ref.toLowerCase())return ref;
+  changes.push(ref+' → '+next);return next;
  }
- if(res.external)res.issues.push(diagnostic('info','Recursos do jogo',res.external+' referências externas ($data, $dataS etc.) não verificáveis no ZIP. Não serão alteradas.'));
- if(desc&&!/^\d+$/.test(res.version||''))res.issues.push(diagnostic('critical','modDesc.xml','descVersion inválido ou não encontrado.'));
- if(!res.shapes.length)res.issues.push(diagnostic('info','Geometria','Nenhum .i3d.shapes encontrado.'));
- associateShapes(res);for(const s of res.shapes){reconcileEntities(s);const pending=s.decoded?.entities?.filter(e=>!e.meshVerified)||[];if(s.decoded?.framingVerified&&pending.length)res.issues.push(diagnostic("warning",s.name,pending.length+" entidades sem verificação de malha: "+pending.slice(0,8).map(e=>"ID "+(e.id??"?")+" ("+(e.meshNote||"não interpretada")+")").join("; ")));if(s.decoded?.missingIds?.length)res.issues.push(diagnostic("critical",s.name,"IDs XML ausentes no binário: "+s.decoded.missingIds.join(", ")));}
- return res;
-}
-function markers(r){return r?[...new Set(r.shapes.map(x=>x.mark).filter(x=>x!==null))].sort((a,b)=>a-b):[]}
-function markerText(r){const m=markers(r);return m.length?m.map(v=>'0x'+v.toString(16).padStart(2,'0').toUpperCase()).join(', '):'—'}
-function comparison(a,b){
- const notes=[];if(b&&Number(a.version)>Number(b.version)&&a.version&&b.version)notes.push(diagnostic('warning','modDesc.xml','descVersion '+a.version+' é maior que '+b.version+' da referência. Alterar somente o descritor não converte o mod.'));
- const am=markers(a),bm=markers(b);if(b&&am.length&&bm.length&&am.some(x=>!bm.includes(x)))notes.push(diagnostic('critical','Geometria binária','Origem '+markerText(a)+' ≠ referência '+markerText(b)+'. Diferença no marcador observado. A leitura pode funcionar, mas a conversão de geometria não está implementada.'));
- else if(am.includes(7))notes.push(diagnostic('warning','Geometria binária','Marcador 0x07 observado no Valtra FS22. Pode não ser aceito pelo FS19; geometria será preservada.'));
- if(b){const av=[...new Set(a.i3ds.map(x=>x.exporter))],bv=[...new Set(b.i3ds.map(x=>x.exporter))];if(av.some(x=>!bv.includes(x)))notes.push(diagnostic('warning','GIANTS Editor','Exportadores I3D diferentes: '+av.join(', ')+' / '+bv.join(', ')+'.'))}
- return notes;
-}
-// Build a conventional ZIP using original compressed byte slices for all unchanged
-// entries. Changed XMLs are stored uncompressed. No binary shape data is touched.
-function mkHeader(len){const b=new Uint8Array(len),d=view(b);return {b,w16:(o,v)=>d.setUint16(o,v,true),w32:(o,v)=>d.setUint32(o,v>>>0,true)}}
-function buildZip(zip,changes){
- const chunks=[],central=[];let offset=0,cdLen=0;
- for(const e of zip.entries){const modified=changes.get(e.name);const bytes=modified||zip.blob.slice(e.start,e.end);const method=modified?0:e.method;const csize=modified?modified.length:e.csize,usize=modified?modified.length:e.usize,crc=modified?crc32(modified):e.crc;const nb=enc.encode(e.name);const l=mkHeader(30);
- l.w32(0,0x04034b50);l.w16(4,20);l.w16(6,2048);l.w16(8,method);l.w16(10,e.time);l.w16(12,e.date);l.w32(14,crc);l.w32(18,csize);l.w32(22,usize);l.w16(26,nb.length);chunks.push(l.b,nb,bytes);
- const c=mkHeader(46);c.w32(0,0x02014b50);c.w16(4,20);c.w16(6,20);c.w16(8,2048);c.w16(10,method);c.w16(12,e.time);c.w16(14,e.date);c.w32(16,crc);c.w32(20,csize);c.w32(24,usize);c.w16(28,nb.length);c.w32(38,e.dir?16:0);c.w32(42,offset);central.push(c.b,nb);cdLen+=46+nb.length;offset+=30+nb.length+csize;}
- assert(offset+cdLen+22<=LIMIT,'ZIP de saída ultrapassa 512 MB.');
- const end=mkHeader(22);end.w32(0,0x06054b50);end.w16(8,zip.entries.length);end.w16(10,zip.entries.length);end.w32(12,cdLen);end.w32(16,offset);
- return new Blob([...chunks,...central,end.b],{type:'application/zip'});
-}
-async function prepareExport(a,b,options,progress){
- assert(a.descriptor&&a.docs.has('modDesc.xml')&&a.version&&/^\d+$/.test(a.version),'Não é possível exportar sem modDesc.xml válido na raiz.');
- const changes=new Map(),log=[];
- for(const [name,doc] of a.docs){
-  const cloned=doc.cloneNode(true);let dirty=false;
-  for(const r of refs(cloned)){const c=resolveRef(a.zip,name,r.value);if((c.kind==='case'&&options.fixCase)||(c.kind==='extension'&&options.fixExt)){const old=r.value;const v=resolveRef(a.zip,name,c.replacement);assert(v.kind==='ok'&&v.target===c.target,'Correção não verificável: '+name+' / '+old);setRef(r,c.replacement);log.push(name+': '+old+' → '+c.replacement);dirty=true}}
-  if(name==='modDesc.xml'&&options.desc){assert(b?.version&&/^\d+$/.test(b.version),'Referência sem descVersion válido.');if(a.version!==b.version){cloned.documentElement.setAttribute('descVersion',b.version);log.push('modDesc.xml: descVersion '+a.version+' → '+b.version+' (experimental)');dirty=true}}
-  if(dirty){const bytes=enc.encode(serializeXml(cloned));parseXml(xmlDecoder.decode(bytes));changes.set(name,bytes)}
+ for(let el of doc.getElementsByTagName('*')){
+  for(let a of ['filename','file','xmlFilename','externalShapesFile','externalSoundFile','image']){
+   let old=el.getAttribute(a),next=corrected(old);if(old!==next)el.setAttribute(a,next)
+  }
+  if(['filename','iconFilename','image'].includes(el.localName)&&el.children.length===0){
+   let old=el.textContent.trim(),next=corrected(old);if(old!==next)el.textContent=next
+  }
  }
- const blob=buildZip(a.zip,changes);progress?.(0,1,'Conferindo estrutura do ZIP...');
- const result=await Zip.open(blob);assert(result.entries.length===a.zip.entries.length,'Número de entradas divergente.');
- for(const e of a.zip.entries){
-  const n=result.map.get(e.name);assert(n,'Arquivo perdido: '+e.name);
-  if(!changes.has(e.name))assert(n.crc===e.crc&&n.usize===e.usize&&n.csize===e.csize&&n.method===e.method,'Arquivo original alterado: '+e.name);
-  if(e.name.toLowerCase().endsWith('.i3d.shapes'))assert(!changes.has(e.name),'Malha alterada indevidamente.');
- }
- await result.verifyAll((i,n)=>progress?.(i,n,'Validando CRC '+i+'/'+n));
- for(const [name,bytes] of changes){const e=result.map.get(name),out=await result.inspect(e,Infinity,true);assert(same(bytes,out),'XML exportado diferente: '+name);parseXml(xmlDecoder.decode(out))}
- return {blob,log,changed:changes.size,validated:result.entries.length};
+ return changes;
 }
-let state=null,busy=false,lastExport=null;
-const levels={critical:'Bloqueio',warning:'Atenção',fix:'Correção',info:'Info'};
-function td(tr,value,code=false){const el=document.createElement('td');if(code){const c=document.createElement('code');c.textContent=value;el.append(c)}else el.textContent=value;tr.append(el);return el}
-function tableRow(table,values){const tr=document.createElement('tr');for(const v of values)td(tr,String(v??'—'));table.append(tr);return tr}
-function status(msg,type=''){const s=$('status');s.textContent=msg;s.className=type}
-function setBusy(v){busy=v;$('source').disabled=v;$('reference').disabled=v;$('reset').disabled=v;$('analyze').disabled=v||!$('source').files.length;$('export').disabled=v||!state?.a.descriptor||!state?.a.docs.has('modDesc.xml')||!/^\d+$/.test(state?.a.version||'');$('report').disabled=v||!state;for(const id of ['fixCase','fixExt'])$(id).disabled=v;$('desc').disabled=v||!state?.b?.version||!/^\d+$/.test(state.b.version)}
-function cleanState(){++peekGeneration;binaryChoices=[];state=null;lastExport=null;for(const id of ['overview','exportPanel'])$(id).hidden=true;$('progress').hidden=true;$('exportProgress').hidden=true;$('exportStatus').textContent='';setBusy(false)}
-function updateFiles(){cleanState();$('desc').checked=false;$('fixExt').checked=false;for(const id of ['source','reference']){const f=$(id).files[0];$(id+'Name').textContent=f?f.name+' · '+size(f.size):''}status($('source').files.length?'Arquivos selecionados. Toque em Analisar.':'Escolha pelo menos o mod de origem.')}
-$('source').addEventListener('change',updateFiles);$('reference').addEventListener('change',updateFiles);
-$('reset').addEventListener('click',()=>{for(const id of ['source','reference'])$(id).value='';$('fixCase').checked=true;$('fixExt').checked=false;$('desc').checked=false;updateFiles()});
-function renderIssues(){
- const f=$('severity').value,q=$('query').value.toLowerCase(),items=state?.issues||[],filtered=items.filter(x=>(f==='all'||x.level===f)&&(!q||(x.file+' '+x.msg).toLowerCase().includes(q)));
- $('issues').replaceChildren();for(const x of filtered.slice(0,600)){const tr=document.createElement('tr'),cell=td(tr,'');const badge=document.createElement('span');badge.className='pill '+x.level;badge.textContent=levels[x.level];cell.append(badge);td(tr,x.file,true);td(tr,x.msg);$('issues').append(tr)}
- if(!filtered.length)tableRow($('issues'),['—','—','Nenhum resultado.']);$('issueCount').textContent=filtered.length+' ocorrências'+(filtered.length>600?' (600 exibidas; o relatório contém todas)':'');
-}
-$('severity').addEventListener('change',renderIssues);$('query').addEventListener('input',renderIssues);
-let binaryChoices=[],peekGeneration=0;
-function renderBinary(){
- $('shapes').replaceChildren();$('binaryFile').replaceChildren();binaryChoices=[];
- for(const r of [state.a,state.b].filter(Boolean))for(const x of r.shapes){
-  tableRow($('shapes'),[r.label+' / '+x.name,x.bytes,x.header,x.crc+' ✓ / '+entropyText(x),decodeSummary(x)]);
-  const o=document.createElement('option');o.value=String(binaryChoices.length);o.textContent=r.label+' / '+x.name;binaryChoices.push({r,x});$('binaryFile').append(o);
- }
- if(!binaryChoices.length)tableRow($('shapes'),['Sem arquivos validados','—','—','—','—']);
- for(const id of ['binaryFile','peek','binaryJson','offset'])$(id).disabled=!binaryChoices.length;
- showBinary();
-}
-function showBinary(){
- ++peekGeneration;$('binaryFields').replaceChildren();$('dump').textContent='';$('histogram').textContent='';$('offset').value='0';
- $('entitySearch').value='';renderEntities();const item=binaryChoices[Number($('binaryFile').value)];if(!item)return;const {x}=item;
- for(const [k,v] of [['Cabeçalho bruto (0–3)',x.header],['Offset 0: versão observada',byteHex(x.mark)],['Offsets 1 e 3: valores brutos',x.headerBytes.length===4?byteHex(x.headerBytes[1])+' / '+byteHex(x.headerBytes[3]):'—'],['Offset 2: semente (interpretação comunitária)',byteHex(x.seed)],['Payload a partir do offset 4',x.payloadBytes+' bytes'],['Entropia de Shannon (0 a 8 bits/byte)',entropyText(x)],['CRC-32 calculado e conferido',x.crc+' ✓'],['SHA-256',x.sha256||'Não calculado (HTTPS/Web Crypto ou limite de 32 MB)'],['Decodificação de entidades',decodeSummary(x)],['IDs XML ausentes',x.decoded?.missingIds?.join(', ')||'—'],['IDs binários sem referência XML',x.decoded?.extraIds?.join(', ')||'—'],['Conversão de geometria','NÃO implementada'],['Vínculos ao XML I3D',x.xmlLinks.map(l=>l.i3d+' | '+l.shapeIdReferences+' referências / '+l.uniqueShapeIds.length+' IDs únicos | GE '+l.exporter+' | '+l.referenceKind).join('; ')||'Sem vínculo resolvido'],['IDs do XML (não do binário)',x.xmlLinks.map(l=>l.i3d+': '+l.uniqueShapeIds.join(', ')).join('; ')||'—']])tableRow($('binaryFields'),[k,v]);
- $('histogram').textContent=Array.from({length:16},(_,row)=>Array.from({length:16},(_,col)=>{const i=row*16+col;return byteHex(i)+':'+x.frequency[i]}).join('  ')).join('\n');
- $('dump').textContent='Toque em Ler 128 bytes para consultar o binário real.';
-}
-function renderEntities(){
- const item=binaryChoices[Number($('binaryFile').value)],d=item?.x.decoded,q=$('entitySearch').value.trim().toLowerCase();
- $('entityRows').replaceChildren();$('entityStatus').textContent=item?decodeSummary(item.x):'Nenhum arquivo';
- const rows=(d?.entities||[]).filter(e=>!q||String(e.id??'').includes(q)||(e.name||'').toLowerCase().includes(q));
- for(const e of rows.slice(0,400))tableRow($('entityRows'),[(e.id??'—')+' / '+(e.name||'—'),e.type+' / '+e.bytes+' B',e.meshVerified?e.vertices+' / '+e.triangles:'—',e.meshVerified?'✓ Índices e posições':e.meshNote||'Não verificada']);
- if(!rows.length)tableRow($('entityRows'),['—','—','—','Nenhuma entidade']);
- $('entityCount').textContent=rows.length+' entidades'+(rows.length>400?' (400 exibidas; JSON contém todas)':'');
-}
-$('entitySearch').addEventListener('input',renderEntities);
-$('binaryFile').addEventListener('change',showBinary);
-$('peek').addEventListener('click',async()=>{
- const item=binaryChoices[Number($('binaryFile').value)];if(!item)return;
- const gen=++peekGeneration,{r,x}=item;const raw=$('offset').value.trim().replace(/^0x/i,'');
- if(!/^[0-9a-f]{1,8}$/i.test(raw)){$('dump').textContent='Offset hexadecimal inválido.';return}
- const start=parseInt(raw,16);if(start>=x.bytes){$('dump').textContent='Offset fora do arquivo.';return}
- $('dump').textContent='Lendo...';
- // Stream to the selected offset, keeping at most 128 bytes.
- try{const rd=r.zip.stream(r.zip.map.get(x.name)).getReader(),out=new Uint8Array(Math.min(128,x.bytes-start));let n=0,kept=0;
-  try{while(kept<out.length){const {done,value}=await rd.read();if(done)break;const from=Math.max(0,start-n);if(from<value.length){const part=value.subarray(from,from+out.length-kept);out.set(part,kept);kept+=part.length}n+=value.length;if(gen!==peekGeneration)break}}finally{await rd.cancel();rd.releaseLock()}
-  if(gen!==peekGeneration)return;assert(kept===out.length,'Binário truncado');const rows=[];
-  for(let i=0;i<out.length;i+=16){const a=out.subarray(i,i+16);rows.push((start+i).toString(16).padStart(8,'0')+'  '+hex(a).padEnd(47,' ')+'  '+Array.from(a,v=>v>=32&&v<127?String.fromCharCode(v):'.').join(''))}
-  $('dump').textContent=rows.join('\n');
- }catch(e){if(gen===peekGeneration)$('dump').textContent=String(e.message||e)}
-});
-$('binaryJson').addEventListener('click',()=>{if(!state)return;const data={version:'2.2',entityDecodingExperimental:true,fullGeometryDecoded:false,geometryConverted:false,archives:[state.a,state.b].filter(Boolean).map(r=>({label:r.label,descVersion:r.version,files:r.shapes}))};download(new Blob([JSON.stringify(data,null,2)],{type:'application/json'}),'FS_Mod_Converter_2_2_binario.json')});
-function render(){
- const {a,b,issues}=state;
- $('metrics').replaceChildren();for(const [label,num] of [['Arquivos de origem',a.zip.entries.filter(e=>!e.dir).length],['Arquivos shapes',a.shapes.length],['Correções possíveis',a.caseFix+a.extFix]]){const el=document.createElement('div');el.className='metric';const span=document.createElement('span');span.textContent=label;const bold=document.createElement('b');bold.textContent=num;el.append(span,bold);$('metrics').append(el)}
- $('compare').replaceChildren();const exp=x=>x?[...new Set(x.i3ds.map(i=>i.exporter))].join(', ')||'—':'—';
- for(const [key,av,bv] of [['descVersion',a.version,b?.version],['Versões observadas .shapes',markerText(a),markerText(b)],['Shapes com CRC validado',a.shapes.length,b?.shapes.length],['Entidades decifradas',a.shapes.reduce((n,s)=>n+(s.decoded?.framingVerified?s.decoded.count:0),0),b?.shapes.reduce((n,s)=>n+(s.decoded?.framingVerified?s.decoded.count:0),0)],['Malhas com leitura parcial verificada',a.shapes.reduce((n,s)=>n+(s.decoded?.framingVerified?s.decoded.entities.filter(e=>e.meshVerified).length:0),0),b?.shapes.reduce((n,s)=>n+(s.decoded?.framingVerified?s.decoded.entities.filter(e=>e.meshVerified).length:0),0)],['Bytes shapes',a.shapes.reduce((n,x)=>n+x.bytes,0),b?.shapes.reduce((n,x)=>n+x.bytes,0)],['Exportador GIANTS',exp(a),exp(b)],['I3D',a.i3ds.length,b?.i3ds.length],['DDS',a.dds.length,b?.dds.length],['Referências externas',a.external,b?.external],['Refs. sem solução automática',a.missing,b?.missing]])tableRow($('compare'),[key,av,bv]);
- renderBinary();
- $('assets').textContent=[a,b].filter(Boolean).map(r=>r.label+'\n'+r.i3ds.map(x=>x.name+' | GE '+x.exporter+' | shapes: '+x.shape+' | shaders: '+x.shader).join('\n')+'\n'+r.dds.map(x=>x.name+' | '+x.width+'×'+x.height+' | '+x.format).join('\n')).join('\n\n');
- $('exportNotice').textContent='Geometria permanecerá inalterada. '+(issues.some(x=>x.level==='critical')?'Há bloqueios ou diferenças na análise: o ZIP pode continuar invisível ou não funcionar. ':'')+'Teste em um save separado e mantenha o original.';
- $('overview').hidden=false;$('exportPanel').hidden=false;renderIssues();setBusy(false);
-}
-$('analyze').addEventListener('click',async()=>{
- cleanState();setBusy(true);$('progress').hidden=false;$('progress').value=0;
+
+async function run(convert){
+ if(busy||!inputFile)return;
+ busy=true;result=null;report=null;$('analyze').disabled=$('convert').disabled=$('file').disabled=true;$('download').disabled=$('report').disabled=true;$('details').textContent='';$('outcome').hidden=true;
+ let r={app:'FS Mod Converter 3.0 — Alisson',arquivo:inputFile.name,modo:convert?'conversão experimental':'análise',shapes:[],xml:[],pendencias:[],referenciasExternas:[],referenciasLocaisNaoResolvidas:[],formasConvertidas:0,malhas:0,vertices:0,triangulos:0,validacaoJogo:false};
  try{
-  status('Lendo diretório ZIP de origem...');const az=await Zip.open($('source').files[0]);const rf=$('reference').files[0];const bz=rf?await Zip.open(rf):null;
-  const a=await scan(az,'Origem',(i,n)=>{status('Analisando origem: '+i+'/'+n);$('progress').value=(i/n)*(bz?50:100)});
-  const b=bz?await scan(bz,'Referência',(i,n)=>{status('Analisando referência: '+i+'/'+n);$('progress').value=50+50*i/n}):null;
-  state={a,b,issues:[...comparison(a,b),...a.issues,...(b?b.issues.map(x=>({...x,file:'[Referência] '+x.file})):[])]};render();status('Análise concluída. '+state.issues.length+' ocorrências encontradas.','ok');$('progress').value=100;
- }catch(e){cleanState();status(String(e.message||e),'error')}finally{setBusy(false)}
-});
-function download(blob,name){const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)}
-$('export').addEventListener('click',async()=>{
- if(!state||busy)return;setBusy(true);$('exportProgress').hidden=false;$('exportProgress').value=0;$('exportStatus').textContent='Preparando XMLs e copiando arquivos originais...';
- try{const {a,b}=state;const options={fixCase:$('fixCase').checked,fixExt:$('fixExt').checked,desc:$('desc').checked};const r=await prepareExport(a,b,options,(i,n,m)=>{$('exportProgress').value=i/n*100;$('exportStatus').textContent=m});lastExport={...r,blob:undefined};let name=$('source').files[0].name.replace(/\.zip$/i,'').replace(/[^a-zA-Z0-9_\-]/g,'_');download(r.blob,name+'_FS19_EXPERIMENTAL.zip');$('exportStatus').textContent='ZIP gerado: '+r.changed+' XMLs modificados; '+r.validated+' entradas verificadas por CRC. Shapes preservados. '+(r.changed===0?'Nenhuma alteração selecionada se aplicou.':'');$('exportProgress').value=100;}catch(e){$('exportStatus').textContent='Falha: '+String(e.message||e)}finally{setBusy(false)}
-});
-$('report').addEventListener('click',()=>{
- if(!state)return;const {a,b,issues}=state;const lines=['FS MOD CONVERTER 2.2 — ALISSON','Relatório local. Conversão binária de geometria NÃO implementada.','Origem: '+$('source').files[0].name,'Referência: '+($('reference').files[0]?.name||'não fornecida'),''];
- for(const r of [a,b].filter(Boolean)){lines.push(r.label+' | descVersion='+r.version+' | marcadores '+markerText(r));for(const s of r.shapes)lines.push(s.name+' | '+s.bytes+' bytes | CRC '+s.crc+' | HEX '+s.head+' | '+decodeSummary(s)+' | IDs ausentes: '+(s.decoded?.missingIds?.join(', ')||'—'));for(const i of r.i3ds)lines.push(i.name+' | GE '+i.exporter+' | shaders '+i.shader);lines.push('');}
- lines.push('OCORRÊNCIAS');for(const x of issues)lines.push('['+levels[x.level]+'] '+x.file+': '+x.msg);
- if(lastExport){lines.push('','EXPORTAÇÃO: '+lastExport.changed+' XMLs modificados; '+lastExport.validated+' entradas verificadas por CRC.',...lastExport.log)}else lines.push('','Nenhuma exportação nesta análise.');
- download(new Blob([lines.join('\n')],{type:'text/plain;charset=utf-8'}),'FS_Mod_Converter_2_2_relatorio.txt');
-});
-updateFiles();
-</script>
-</body>
-</html>
+ if(inputFile.size>100*1024*1024)fail('Limite de entrada: 100 MiB');
+ let entries=readZip(new Uint8Array(await inputFile.arrayBuffer())),names=new Set(entries.map(e=>e.name)),stats={external:new Set(),missing:new Set(),lower:new Set(entries.map(e=>e.name.toLowerCase()))};
+ if(!names.has('modDesc.xml'))fail('modDesc.xml deve estar na raiz do ZIP');
+ let updated=[],blocked=false;
+ for(let i=0;i<entries.length;i++){
+ let e=entries[i];progress(Math.round(90*i/entries.length),'Verificando '+e.name);await pause();
+ try{
+ let b=await unpack(e);
+ if(/\.i3d\.shapes$/i.test(e.name)){
+  let o=convertShape(b);r.shapes.push({arquivo:e.name,origem:o.version,destino:5,status:'estrutura validada',malhas:o.meshes,vertices:o.vertices,triangulos:o.triangles,bytesDensidadeRemovidos:o.removed});r.malhas+=o.meshes;r.vertices+=o.vertices;r.triangulos+=o.triangles;if(o.version===7&&convert){e=replace(e,o.output);r.formasConvertidas++}
+ }else if(/\.(xml|i3d)$/i.test(e.name)){
+  let doc=xmlRead(b);if(convert){let fixes=fixCase(doc,e.name,names);if(fixes.length){e=replace(e,xmlBytes(doc));r.xml.push({arquivo:e.name,ajuste:'Referências de capitalização: '+fixes.join('; ')})}}audit(doc,e.name,names,stats);
+  if(e.name==='modDesc.xml'){
+   if(doc.documentElement.localName!=='modDesc')fail('Raiz modDesc inválida');
+   const old=doc.documentElement.getAttribute('descVersion');r.descVersion=old;
+   if(convert&&Number(old)>=54&&Number(old)<=89){doc.documentElement.setAttribute('descVersion','51');e=replace(e,xmlBytes(doc));r.xml.push({arquivo:e.name,ajuste:'descVersion '+old+' → 51 (metadado experimental; não prova compatibilidade)'})}
+   else if(convert&&!(Number(old)>=40&&Number(old)<=53)){fail('descVersion de origem fora do intervalo suportado')}
+   if(doc.querySelector('vehicleTypes,extraSourceFiles,specializations'))r.pendencias.push('modDesc inclui tipos ou scripts personalizados; não removidos.');
+  }
+  if(doc.documentElement.localName==='vehicle'&&doc.documentElement.getAttribute('type')!=='tractor')r.pendencias.push(e.name+': tipo de veículo '+doc.documentElement.getAttribute('type')+' requer compatibilidade com motor FS19.');
+ }else if(/\.lua$/i.test(e.name))r.pendencias.push(e.name+': script mantido, nunca executado ou portado.');
+ }catch(err){blocked=true;r.pendencias.push(e.name+': '+err.message)}
+ updated.push(e);
+ }
+ r.referenciasExternas=[...stats.external];r.referenciasLocaisNaoResolvidas=[...stats.missing];
+ if(!r.shapes.length){blocked=true;r.pendencias.push('Nenhum i3d.shapes identificado.')}
+ if(r.referenciasExternas.length)r.pendencias.push('Recursos da base do jogo não são verificáveis neste navegador.');
+ if(r.referenciasLocaisNaoResolvidas.length)r.pendencias.push('Há referências locais não resolvidas; verificar manualmente.');
+ r.exportavel=!blocked;r.pendencias.push('Shaders, scripts, XML de veículo, sons, texturas e versão móvel não testados. Não representa um mod funcional garantido.');
+ if(convert&&!blocked){progress(94,'Montando ZIP experimental...');result=writeZip(updated);let reparsed=readZip(new Uint8Array(await result.arrayBuffer()));if(reparsed.length!==updated.length)fail('Reabertura do ZIP falhou');r.zipBytes=result.size}
+ progress(100,blocked?'Concluído com bloqueios — exportação desativada':convert?'ZIP experimental pronto':'Análise concluída');
+ }catch(err){result=null;r.exportavel=false;r.pendencias.push(err.message);progress(100,'Falha: '+err.message)}
+ report=r;$('outcome').hidden=false;$('count').textContent=r.shapes.length;$('meshes').textContent=r.malhas;$('vertices').textContent=r.vertices.toLocaleString('pt-BR');$('flag').textContent=r.exportavel?'Estrutura analisada; teste no jogo pendente':'Exportação bloqueada';
+ let lines=[...r.shapes.map(s=>s.arquivo+' · v'+s.origem+' → v5 · '+s.malhas+' malhas'),...r.xml.map(x=>x.arquivo+': '+x.ajuste),...r.pendencias,...r.referenciasLocaisNaoResolvidas.map(x=>'Referência local: '+x),...r.referenciasExternas.map(x=>'Base do jogo: '+x)];
+ $('details').textContent=lines.join('\n');$('download').disabled=!result;$('report').disabled=false;busy=false;$('file').disabled=false;$('analyze').disabled=$('convert').disabled=false;
+}
+$('file').addEventListener('change',()=>{inputFile=$('file').files[0]||null;result=report=null;$('download').disabled=$('report').disabled=true;$('outcome').hidden=true;$('filename').textContent=inputFile?inputFile.name+' · '+mb(inputFile.size):'Nenhum ZIP escolhido';$('analyze').disabled=$('convert').disabled=!inputFile;progress(0,'Aguardando análise')});
+$('analyze').onclick=()=>run(false);$('convert').onclick=()=>run(true);
+$('download').onclick=()=>{if(result)dl(result,inputFile.name.replace(/\.zip$/i,'')+'_FS19_EXPERIMENTAL.zip')};
+$('report').onclick=()=>{if(report)dl(new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),'Diagnostico_FS_Mod_Converter_3.json')};
+
+</script></body></html>
