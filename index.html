@@ -4,7 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FS Mod Converter</title>
+<title>FS Mod Converter 1.3</title>
+
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
 
 <style>
@@ -16,30 +17,41 @@ background:#071426;
 color:white;
 font-family:Arial,sans-serif;
 }
-.container{max-width:500px;margin:auto}
+.container{max-width:550px;margin:auto}
 header{text-align:center;padding:25px 0}
-.logo{font-size:48px}
-h1{color:#38aaff}
-p{color:#b9c9dc}
+.logo{font-size:55px}
+h1{color:#38aaff;font-size:27px}
+p{color:#b9c9dc;line-height:1.5}
 .card{
 background:#10243d;
 padding:22px;
 border-radius:16px;
 border:1px solid #21466b;
 }
-input{width:100%;margin:20px 0}
+input[type=file]{
+width:100%;
+margin:20px 0;
+color:white;
+}
 button{
 width:100%;
 padding:15px;
-margin-bottom:10px;
+margin-bottom:12px;
 border:0;
 border-radius:10px;
 background:#087de0;
 color:white;
-font-size:16px;
+font-size:15px;
 font-weight:bold;
 }
 button:disabled{opacity:.4}
+.opcao{
+display:block;
+font-size:14px;
+line-height:1.5;
+margin:15px 0;
+color:#c7daef;
+}
 #status{
 margin-top:15px;
 padding:15px;
@@ -48,17 +60,27 @@ border-radius:10px;
 color:#55baff;
 white-space:pre-wrap;
 overflow-wrap:anywhere;
+font-size:14px;
+line-height:1.6;
+}
+progress{
+width:100%;
+height:15px;
+accent-color:#087de0;
 }
 footer{
 text-align:center;
 margin-top:35px;
 color:#789;
+font-size:13px;
 }
 </style>
 </head>
 
 <body>
+
 <div class="container">
+
 <header>
 <div class="logo">🚜</div>
 <h1>FS MOD CONVERTER</h1>
@@ -66,200 +88,521 @@ color:#789;
 </header>
 
 <div class="card">
+
 <h2>Selecionar MOD</h2>
+
 <input type="file" id="mod" accept=".zip">
 
 <button id="btnAnalisar" onclick="analisar()">
 ANALISAR MOD
 </button>
 
+<label class="opcao">
+<input type="checkbox" id="remover">
+Remover experimentalmente placas e sensores de cultivo dos XML de veículos.
+</label>
+
 <button id="btnConverter" onclick="converter()" disabled>
 CONVERTER MOD
 </button>
 
+<button id="btnRelatorio" onclick="baixarRelatorio()" disabled>
+BAIXAR RELATÓRIO
+</button>
+
+<progress id="progresso" value="0" max="100"></progress>
+
 <div id="status">Aguardando arquivo...</div>
+
 </div>
 
-<footer>FS Mod Converter • Versão 1.2</footer>
+<footer>
+FS Mod Converter • Versão 1.3 Experimental
+</footer>
+
 </div>
 
 <script>
-let arquivoOriginal = null;
 
 const entrada = document.getElementById("mod");
 const status = document.getElementById("status");
+const progresso = document.getElementById("progresso");
 const btnAnalisar = document.getElementById("btnAnalisar");
 const btnConverter = document.getElementById("btnConverter");
+const btnRelatorio = document.getElementById("btnRelatorio");
+const remover = document.getElementById("remover");
+
+let original = null;
+let relatorio = "";
+let dados = null;
 
 entrada.onchange = function(){
-arquivoOriginal = null;
+original = null;
+dados = null;
+relatorio = "";
+progresso.value = 0;
 btnConverter.disabled = true;
-status.textContent = "Arquivo selecionado. Analise o MOD.";
+btnRelatorio.disabled = true;
+status.textContent = "Arquivo selecionado.";
 };
 
-function lerXML(conteudo){
+function lerXML(texto){
+if(/<!DOCTYPE/i.test(texto)){
+throw new Error("DOCTYPE não permitido.");
+}
+
 const doc = new DOMParser()
-.parseFromString(conteudo,"application/xml");
+.parseFromString(texto,"application/xml");
 
 if(doc.querySelector("parsererror")){
 throw new Error("XML inválido.");
 }
+
 return doc;
 }
 
+async function lerTexto(arquivo){
+const bytes = await arquivo.async("uint8array");
+
+if(bytes.length > 10000000){
+throw new Error("Arquivo XML muito grande.");
+}
+
+const inicio = new TextDecoder()
+.decode(bytes.slice(0,250));
+
+const declaracao = inicio.match(
+/encoding\s*=\s*["']([^"']+)["']/i
+);
+
+const encoding = declaracao
+? declaracao[1]
+: "utf-8";
+
+return new TextDecoder(
+encoding,{fatal:true}
+).decode(bytes);
+}
+
+function salvarXML(doc){
+const texto = new XMLSerializer()
+.serializeToString(doc)
+.replace(/^<\?xml[^?]*\?>\s*/i,"");
+
+const resultado =
+'<?xml version="1.0" encoding="UTF-8"?>\n'+texto;
+
+lerXML(resultado);
+return resultado;
+}
+
+function baixar(blob,nome){
+const url = URL.createObjectURL(blob);
+const a = document.createElement("a");
+
+a.href = url;
+a.download = nome;
+
+document.body.appendChild(a);
+a.click();
+a.remove();
+
+setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+function ocupado(valor){
+entrada.disabled = valor;
+btnAnalisar.disabled = valor;
+remover.disabled = valor;
+btnConverter.disabled = valor || !original;
+btnRelatorio.disabled = valor || !relatorio;
+}
+
+function nomeSeguro(nome){
+return nome.replace(/^FS22_/i,"")
+.replace(/\.zip$/i,"")
+.replace(/[^a-zA-Z0-9_]/g,"_");
+}
+
 async function analisar(){
+
 const arquivo = entrada.files[0];
 
 if(!arquivo){
-status.textContent = "Selecione um arquivo ZIP.";
+status.textContent = "Selecione um MOD.";
 return;
 }
 
-arquivoOriginal = null;
-btnAnalisar.disabled = true;
-btnConverter.disabled = true;
-entrada.disabled = true;
+original = null;
+dados = null;
+relatorio = "";
 
-status.textContent = "Analisando MOD...";
+ocupado(true);
+progresso.value = 0;
 
 try{
+
+if(typeof JSZip === "undefined"){
+throw new Error("Biblioteca ZIP não carregada.");
+}
+
+if(arquivo.size > 157286400){
+throw new Error("Limite atual: 150 MB.");
+}
+
+status.textContent = "Abrindo arquivo ZIP...";
+
 const zip = await JSZip.loadAsync(arquivo);
+
 const nomes = Object.keys(zip.files)
 .filter(n => !zip.files[n].dir);
 
-const desc = nomes.find(n => n === "modDesc.xml");
-
-if(!desc){
-throw new Error("modDesc.xml não encontrado na raiz do ZIP.");
+if(!zip.file("modDesc.xml")){
+throw new Error("modDesc.xml não encontrado na raiz.");
 }
 
-const doc = lerXML(await zip.file(desc).async("string"));
-const versao = doc.documentElement.getAttribute("descVersion");
+const desc = lerXML(
+await lerTexto(zip.file("modDesc.xml"))
+);
 
-const xml = nomes.filter(n => /\.xml$/i.test(n));
-const i3d = nomes.filter(n => /\.i3d$/i.test(n));
-const dds = nomes.filter(n => /\.dds$/i.test(n));
-const lua = nomes.filter(n => /\.lua$/i.test(n));
-
-let referencias = 0;
-let invalidos = 0;
-
-for(const nome of xml){
-const conteudo = await zip.file(nome).async("string");
-
-if(conteudo.includes("$data/")){
-referencias++;
+if(desc.documentElement.localName !== "modDesc"){
+throw new Error("modDesc.xml inválido.");
 }
+
+const versao = desc.documentElement
+.getAttribute("descVersion");
+
+const xml = nomes.filter(n=>/\.xml$/i.test(n));
+const i3d = nomes.filter(n=>/\.i3d$/i.test(n));
+const dds = nomes.filter(n=>/\.dds$/i.test(n));
+const lua = nomes.filter(n=>/\.lua$/i.test(n));
+const gls = nomes.filter(n=>/\.gls$/i.test(n));
+
+const avisos = [];
+const invalidos = [];
+const modelos = [];
+const recursos = new Set();
+const veiculos = [];
+
+const documentos = [...xml,...i3d];
+
+for(let i=0;i<documentos.length;i++){
+
+const nome = documentos[i];
+
+status.textContent = "Analisando: "+nome;
+
+progresso.value = Math.round(
+(i+1)/documentos.length*100
+);
 
 try{
-lerXML(conteudo);
-}catch(e){
-invalidos++;
-}
+
+const texto = await lerTexto(zip.file(nome));
+const doc = lerXML(texto);
+
+const refs = texto.match(
+/\$dataS?\/[^"'<> \r\n]+/gi
+)||[];
+
+refs.forEach(r=>recursos.add(r));
+
+if(doc.documentElement.localName === "vehicle"){
+
+veiculos.push(nome);
+
+for(const el of Array.from(
+doc.documentElement.children
+)){
+
+if(["licensePlates","cropSensor"].includes(
+el.localName
+)){
+avisos.push(nome+": "+el.localName+
+" deve ser revisado para FS19.");
 }
 
-status.textContent =
-"✅ ANÁLISE CONCLUÍDA\n\n"+
-"Arquivo: "+arquivo.name+"\n"+
-"Versão original: "+versao+"\n"+
-"Versão de destino: 53\n"+
+}
+
+}
+
+if(/\.i3d$/i.test(nome)){
+
+const exp = doc.querySelector("Asset Export");
+const editor = exp
+? exp.getAttribute("version")
+: "Desconhecido";
+
+modelos.push(nome+" — Editor "+editor);
+
+if(parseInt(editor,10)>=9){
+avisos.push(nome+
+": reexportação e revisão do modelo necessárias.");
+}
+
+}
+
+}catch(e){
+invalidos.push(nome+": "+e.message);
+}
+
+}
+
+if(lua.length){
+avisos.push(
+"Scripts LUA encontrados. Verificar se são utilizados e compatíveis com o FS19."
+);
+}
+
+if(gls.length){
+avisos.push(
+"Arquivos de som GLS encontrados: revisar no FS19."
+);
+}
+
+dados = {
+versao,
+veiculos,
+invalidos
+};
+
+relatorio =
+"FS MOD CONVERTER 1.3\n\n"+
+"MOD: "+arquivo.name+"\n"+
+"DescVersion original: "+versao+"\n"+
+"DescVersion destino: 53\n"+
 "Total de arquivos: "+nomes.length+"\n\n"+
 "XML: "+xml.length+"\n"+
 "I3D: "+i3d.length+"\n"+
 "DDS: "+dds.length+"\n"+
-"LUA: "+lua.length+"\n\n"+
-"XML inválidos: "+invalidos+"\n"+
-"XML com referências $data/: "+referencias+"\n\n"+
-"⚠️ Modelos, scripts e referências precisam de revisão.";
+"LUA: "+lua.length+"\n"+
+"GLS: "+gls.length+"\n\n"+
+"VEÍCULOS:\n"+veiculos.join("\n")+
+"\n\nMODELOS 3D:\n"+modelos.join("\n")+
+"\n\nAVISOS:\n"+avisos.join("\n")+
+"\n\nXML/I3D INVÁLIDOS:\n"+
+(invalidos.join("\n")||"Nenhum encontrado")+
+"\n\nREFERÊNCIAS AO JOGO:\n"+
+Array.from(recursos).join("\n")+
+"\n\nReferências externas ainda não verificadas no FS19.";
 
-if(doc.documentElement.localName === "modDesc" &&
-Number(versao) > 53 &&
-invalidos === 0){
-arquivoOriginal = arquivo;
-btnConverter.disabled = false;
+if(invalidos.length===0 && Number(versao)>53){
+original = arquivo;
 }
+
+status.textContent =
+"✅ ANÁLISE CONCLUÍDA\n\n"+
+"DescVersion: "+versao+"\n"+
+"Arquivos: "+nomes.length+"\n"+
+"Veículos: "+veiculos.length+"\n"+
+"XML: "+xml.length+"\n"+
+"I3D: "+i3d.length+"\n"+
+"DDS: "+dds.length+"\n"+
+"LUA: "+lua.length+"\n\n"+
+"Avisos: "+avisos.length+"\n"+
+"Referências externas: "+recursos.size+"\n"+
+"Arquivos com erro: "+invalidos.length+"\n\n"+
+(original
+? "Conversão experimental disponível."
+: "Conversão indisponível para este arquivo.")+
+"\n\nBaixe o relatório para ver os detalhes.";
 
 }catch(e){
 status.textContent = "❌ Erro: "+e.message;
 }finally{
-btnAnalisar.disabled = false;
-entrada.disabled = false;
+ocupado(false);
 }
+
+}
+
+function corrigirCaminho(caminho,nomes){
+
+if(!caminho || caminho.startsWith("$")){
+return caminho;
+}
+
+if(nomes.includes(caminho)){
+return caminho;
+}
+
+const encontrados = nomes.filter(
+n=>n.toLowerCase()===caminho.toLowerCase()
+);
+
+return encontrados.length===1
+? encontrados[0]
+: caminho;
+
 }
 
 async function converter(){
-if(!arquivoOriginal)return;
 
-btnConverter.disabled = true;
-btnAnalisar.disabled = true;
-entrada.disabled = true;
+if(!original || !dados)return;
 
-status.textContent = "Preparando conversão experimental...";
+ocupado(true);
+progresso.value = 0;
+
+const alteracoes = [];
 
 try{
-const zip = await JSZip.loadAsync(arquivoOriginal);
+
+const zip = await JSZip.loadAsync(original);
+
+const nomes = Object.keys(zip.files)
+.filter(n=>!zip.files[n].dir);
 
 const doc = lerXML(
-await zip.file("modDesc.xml").async("string")
+await lerTexto(zip.file("modDesc.xml"))
 );
 
-const antiga = doc.documentElement.getAttribute("descVersion");
+doc.documentElement
+.setAttribute("descVersion","53");
 
-doc.documentElement.setAttribute("descVersion","53");
+alteracoes.push(
+"modDesc.xml: "+dados.versao+" → 53"
+);
 
-const novoXML = new XMLSerializer().serializeToString(doc);
+const itens = doc.querySelectorAll(
+"storeItem[xmlFilename], brand[image]"
+);
 
-zip.file("modDesc.xml",novoXML);
+for(const item of itens){
 
-const blob = await zip.generateAsync({
+const atributo = item.hasAttribute("xmlFilename")
+? "xmlFilename"
+: "image";
+
+const anterior = item.getAttribute(atributo);
+const novo = corrigirCaminho(anterior,nomes);
+
+if(novo!==anterior){
+
+item.setAttribute(atributo,novo);
+
+alteracoes.push(
+"Corrigido: "+anterior+" → "+novo
+);
+
+}
+
+}
+
+const icone = doc.querySelector("iconFilename");
+
+if(icone){
+
+const anterior = icone.textContent.trim();
+const novo = corrigirCaminho(anterior,nomes);
+
+if(novo!==anterior){
+
+icone.textContent = novo;
+
+alteracoes.push(
+"Ícone corrigido: "+anterior+" → "+novo
+);
+
+}
+
+}
+
+zip.file("modDesc.xml",salvarXML(doc));
+
+for(const nome of dados.veiculos){
+
+const veiculo = lerXML(
+await lerTexto(zip.file(nome))
+);
+
+let mudou = false;
+
+if(remover.checked){
+
+for(const el of Array.from(
+veiculo.documentElement.children
+)){
+
+if(["licensePlates","cropSensor"].includes(
+el.localName
+)){
+
+alteracoes.push(
+nome+": removido "+el.localName
+);
+
+el.remove();
+mudou = true;
+
+}
+
+}
+
+}
+
+if(mudou){
+zip.file(nome,salvarXML(veiculo));
+}
+
+}
+
+status.textContent = "Gerando ZIP experimental...";
+
+const novoZIP = await zip.generateAsync({
+
 type:"blob",
 compression:"DEFLATE",
 compressionOptions:{level:3}
+
 },function(meta){
+
+progresso.value = meta.percent;
+
 status.textContent =
 "Gerando ZIP: "+Math.round(meta.percent)+"%";
+
 });
 
-let nome = arquivoOriginal.name
-.replace(/^FS22_/i,"")
-.replace(/\.zip$/i,"")
-.replace(/[^a-zA-Z0-9_]/g,"_");
+const nomeFinal =
+"FS19_"+nomeSeguro(original.name)+
+"_Experimental.zip";
 
-nome = "FS19_"+nome+"_Experimental.zip";
+baixar(novoZIP,nomeFinal);
 
-const link = document.createElement("a");
-const url = URL.createObjectURL(blob);
-
-link.href = url;
-link.download = nome;
-document.body.appendChild(link);
-link.click();
-link.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),60000);
+relatorio +=
+"\n\nALTERAÇÕES REALIZADAS:\n"+
+alteracoes.join("\n")+
+"\n\nConversão parcial. Compatibilidade não validada.";
 
 status.textContent =
 "✅ ZIP EXPERIMENTAL GERADO!\n\n"+
-"DescVersion: "+antiga+" → 53\n"+
-"Arquivo: "+nome+"\n\n"+
-"Arquivo original preservado.\n\n"+
-"⚠️ Conversão parcial: I3D, LUA, texturas "+
-"e demais XML ainda não foram adaptados.\n"+
-"É necessário testar no FS19.";
+nomeFinal+"\n\n"+
+alteracoes.join("\n")+
+"\n\nArquivo original preservado.\n\n"+
+"⚠️ I3D, shapes, shaders, sons e scripts "+
+"ainda precisam de revisão.\n\n"+
+"Teste necessário no FS19 para PC.";
 
 }catch(e){
 status.textContent = "❌ Erro: "+e.message;
 }finally{
-btnConverter.disabled = false;
-btnAnalisar.disabled = false;
-entrada.disabled = false;
+ocupado(false);
 }
+
 }
+
+function baixarRelatorio(){
+
+if(!relatorio)return;
+
+const blob = new Blob(
+[relatorio],
+{type:"text/plain;charset=utf-8"}
+);
+
+baixar(blob,"Relatorio_FSModConverter.txt");
+
+}
+
 </script>
 </body>
 </html>
-
-
-
-
-
