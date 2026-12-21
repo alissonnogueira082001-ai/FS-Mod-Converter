@@ -1,608 +1,129 @@
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FS Mod Converter 1.3</title>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js"></script>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#081b35">
+<title>FS Mod Converter 2.1 | Alisson</title>
 <style>
-*{box-sizing:border-box}
-body{
-margin:0;
-padding:20px;
-background:#071426;
-color:white;
-font-family:Arial,sans-serif;
-}
-.container{max-width:550px;margin:auto}
-header{text-align:center;padding:25px 0}
-.logo{font-size:55px}
-h1{color:#38aaff;font-size:27px}
-p{color:#b9c9dc;line-height:1.5}
-.card{
-background:#10243d;
-padding:22px;
-border-radius:16px;
-border:1px solid #21466b;
-}
-input[type=file]{
-width:100%;
-margin:20px 0;
-color:white;
-}
-button{
-width:100%;
-padding:15px;
-margin-bottom:12px;
-border:0;
-border-radius:10px;
-background:#087de0;
-color:white;
-font-size:15px;
-font-weight:bold;
-}
-button:disabled{opacity:.4}
-.opcao{
-display:block;
-font-size:14px;
-line-height:1.5;
-margin:15px 0;
-color:#c7daef;
-}
-#status{
-margin-top:15px;
-padding:15px;
-background:#071426;
-border-radius:10px;
-color:#55baff;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
-font-size:14px;
-line-height:1.6;
-}
-progress{
-width:100%;
-height:15px;
-accent-color:#087de0;
-}
-footer{
-text-align:center;
-margin-top:35px;
-color:#789;
-font-size:13px;
-}
+:root{color-scheme:dark;--bg:#071528;--panel:#10233d;--panel2:#142c49;--edge:#274664;--text:#ebf5ff;--muted:#a2bdd6;--blue:#2189f7;--light:#7bc4ff;--green:#67e0b0;--yellow:#ffd17b;--red:#ff9c9c}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 70% 0,#153d67 0,transparent 50%),var(--bg);color:var(--text);font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.5}main{max-width:930px;margin:auto;padding:20px 16px 48px}header{display:flex;align-items:center;gap:13px;padding:10px 0 24px}.logo{width:52px;height:52px;border-radius:15px;background:linear-gradient(145deg,#40a9ff,#0861c7);box-shadow:0 8px 30px #0b79d84a;display:grid;place-items:center;font-size:21px;font-weight:900;letter-spacing:-1px;color:white}h1{font-size:clamp(21px,5vw,31px);line-height:1.15;margin:0;letter-spacing:-.6px}header p{margin:3px 0 0;color:var(--muted);font-size:13px}h2{font-size:18px;margin:0 0 12px}h3{font-size:15px;margin:0 0 8px}p{margin:0 0 10px}.panel{background:linear-gradient(130deg,var(--panel),#0b2038);border:1px solid var(--edge);border-radius:18px;margin-bottom:14px;padding:17px;box-shadow:0 12px 30px #0002}.notice{background:#152c47;border-left:3px solid var(--light);padding:12px 14px;color:#c6def6;font-size:13px;border-radius:7px;margin-bottom:15px}.notice strong{color:white}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.file-card{display:block;border:1px dashed #4577a6;border-radius:13px;padding:14px;background:#0a1b30;cursor:pointer;min-width:0}.file-card:hover,.file-card:focus-within{border-color:var(--light);background:#122d4d}.file-card strong{display:block;font-size:15px}.file-card small{color:var(--muted);display:block;margin:4px 0 10px}.file-card input{display:block;font-size:13px;width:100%;color:var(--muted)}input::file-selector-button{border:0;border-radius:7px;padding:9px;background:#244b73;color:white;font-weight:650;cursor:pointer;margin-right:6px}.file-name{font-size:12px;color:var(--light);margin-top:9px;overflow-wrap:anywhere;min-height:18px}.actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:14px}button{background:linear-gradient(150deg,#289cff,#0966d4);border:1px solid #42a4ff;border-radius:10px;color:white;font-size:14px;font-weight:700;padding:12px 16px;min-height:44px;cursor:pointer}button:hover{filter:brightness(1.1)}button.secondary{background:#172e4b;border-color:#365d83}button:disabled{opacity:.42;cursor:not-allowed;filter:none}button:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid #89caff;outline-offset:3px}progress{display:block;width:100%;height:8px;margin:10px 0 0;accent-color:var(--blue)}#status{font-size:13px;margin-top:10px;color:var(--muted);overflow-wrap:anywhere}#status.error{color:var(--red)}#status.ok{color:var(--green)}.summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:12px 0}.metric{background:#0b1d33;border:1px solid #244662;border-radius:12px;padding:10px;min-width:0}.metric span{display:block;font-size:11px;color:var(--muted)}.metric b{display:block;font-size:22px;font-weight:800;color:var(--light);overflow-wrap:anywhere}.scroll{overflow-x:auto;max-height:430px;overflow-y:auto;border:1px solid #244662;border-radius:10px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:9px 10px;text-align:left;border-bottom:1px solid #1e3a55;vertical-align:top;overflow-wrap:anywhere}thead{position:sticky;top:0;z-index:1;background:#163952}th{color:#b9daf4;font-weight:650}td code{font-size:11px;white-space:normal;color:var(--light)}.pill{display:inline-block;border-radius:6px;font-weight:750;font-size:11px;padding:3px 7px;white-space:nowrap;background:#23445c;color:var(--light)}.pill.critical{background:#5b2b3b;color:var(--red)}.pill.warning{background:#523d25;color:var(--yellow)}.pill.fix{background:#17433d;color:var(--green)}.pill.info{background:#21415d;color:#b8d9fb}.muted{font-size:12px;color:var(--muted)}.sub{margin-top:18px}.switch{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid #244662;cursor:pointer}.switch input{width:20px;height:20px;flex:none;accent-color:var(--blue);margin:3px 0 0}.switch strong{display:block;font-size:14px}.switch small{display:block;color:var(--muted);font-size:12px;margin-top:3px}.toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin:8px 0}select,input[type=search]{background:#081b30;color:var(--text);border:1px solid #355c80;border-radius:8px;padding:9px;font-size:13px;min-width:0}input[type=search]{flex:1}details{margin:12px 0}summary{cursor:pointer;color:var(--light);font-weight:650;font-size:14px}pre{white-space:pre-wrap;overflow-wrap:anywhere;background:#081a2d;border-radius:9px;padding:10px;font-size:12px;color:#b9d9f6;max-height:290px;overflow:auto}.danger{color:var(--red)}footer{text-align:center;color:var(--muted);font-size:12px;padding:5px 0}button.primary{flex:1}button.secondary{flex:1}[hidden]{display:none!important}@media(max-width:580px){main{padding:15px 12px 35px}.grid{grid-template-columns:1fr}.panel{padding:14px}.summary{gap:5px}.metric{padding:8px}.metric b{font-size:19px}.actions button{flex:1}.scroll{max-height:380px}th,td{padding:7px;font-size:11px}.logo{width:48px;height:48px}}
 </style>
 </head>
-
 <body>
-
-<div class="container">
-
-<header>
-<div class="logo">🚜</div>
-<h1>FS MOD CONVERTER</h1>
-<p>Farming Simulator 22 → Farming Simulator 19</p>
-</header>
-
-<div class="card">
-
-<h2>Selecionar MOD</h2>
-
-<input type="file" id="mod" accept=".zip">
-
-<button id="btnAnalisar" onclick="analisar()">
-ANALISAR MOD
-</button>
-
-<label class="opcao">
-<input type="checkbox" id="remover">
-Remover experimentalmente placas e sensores de cultivo dos XML de veículos.
-</label>
-
-<button id="btnConverter" onclick="converter()" disabled>
-CONVERTER MOD
-</button>
-
-<button id="btnRelatorio" onclick="baixarRelatorio()" disabled>
-BAIXAR RELATÓRIO
-</button>
-
-<progress id="progresso" value="0" max="100"></progress>
-
-<div id="status">Aguardando arquivo...</div>
-
+<main>
+<header><div class="logo" aria-hidden="true">FS</div><div><h1>FS Mod Converter <span style="color:var(--light)">2.1</span></h1><p>Alisson • FS22 para FS19 • Android / navegador</p></div></header>
+<div class="notice"><strong>Modo experimental:</strong> valida o binário completo, compara cabeçalhos e associa os I3D aos arquivos de formas. Não decodifica nem converte a malha. Os ZIPs ficam no seu aparelho.</div>
+<section class="panel">
+<h2>1. Selecione os mods</h2>
+<div class="grid">
+<label class="file-card"><strong>Mod de origem (FS22)</strong><small>O ZIP que você quer adaptar.</small><input id="source" type="file" accept=".zip,application/zip" aria-label="Mod de origem FS22"><div class="file-name" id="sourceName"></div></label>
+<label class="file-card"><strong>Referência funcional (FS19)</strong><small>Opcional, mas recomendado: escolha um mod que você já testou.</small><input id="reference" type="file" accept=".zip,application/zip" aria-label="Mod de referência FS19"><div class="file-name" id="referenceName"></div></label>
 </div>
-
-<footer>
-FS Mod Converter • Versão 1.3 Experimental
-</footer>
-
+<div class="actions"><button id="analyze" class="primary" disabled>Analisar arquivos</button><button id="reset" class="secondary">Limpar</button></div>
+<progress id="progress" max="100" value="0" hidden></progress><div id="status" role="status" aria-live="polite">Escolha pelo menos o mod de origem.</div>
+</section>
+<section class="panel" id="overview" hidden>
+<h2>2. Resultado da análise</h2>
+<div class="summary" id="metrics"></div>
+<div class="scroll"><table><thead><tr><th>Indicador</th><th>Origem</th><th>Referência</th></tr></thead><tbody id="compare"></tbody></table></div>
+<p class="muted" style="margin-top:10px">Versões observadas: 05 no A135 FS19 e 07 no A144 FS22. A interpretação do cabeçalho segue documentação comunitária; não é uma especificação oficial.</p>
+<div class="sub"><h3>Leitor binário experimental</h3>
+<div class="scroll"><table><thead><tr><th>ZIP / arquivo</th><th>Bytes</th><th>Cabeçalho (4 B)</th><th>CRC / entropia</th><th>IDs XML únicos*</th></tr></thead><tbody id="shapes"></tbody></table></div>
+<p class="muted">* IDs declarados no XML, não contagem de malhas decodificadas.</p>
+<label for="binaryFile" class="muted">Inspecionar arquivo</label><select id="binaryFile" style="display:block;width:100%;margin:5px 0 10px"></select>
+<div id="binaryDetail" class="scroll"><table><tbody id="binaryFields"></tbody></table></div>
+<div class="toolbar"><label for="offset" class="muted">Offset em hex (ex.: 0, 10, FF)</label><input id="offset" type="text" value="0" inputmode="text" maxlength="10" style="width:100px;background:#081b30;color:white;border:1px solid #355c80;padding:9px;border-radius:8px"><button id="peek" class="secondary">Ler 128 bytes</button></div>
+<pre id="dump" aria-live="polite"></pre>
+<details><summary>Distribuição dos bytes após o cabeçalho</summary><pre id="histogram"></pre></details>
+<details><summary>Metodologia e limites do leitor 2.1</summary><p class="muted">O leitor valida comprimento e CRC-32 de todo .i3d.shapes descompactado; calcula SHA-256 quando Web Crypto está disponível (HTTPS), entropia de Shannon e distribuição dos 256 valores de byte do payload. O CRC confirma integridade frente ao ZIP, não compatibilidade com o jogo. Em cabeçalhos v5/v7 com bytes 1 e 3 iguais a zero, o byte 0 é interpretado como versão e o byte 2 como semente conforme projetos comunitários. Os demais bytes são opacos: não inferimos IDs, vértices, índices, offsets de entidades ou parâmetros pela leitura de números aleatórios. O formato comunitário descreve blocos cifrados, entidades com tipo e tamanho, e diferenças de layout entre versões (por exemplo, densidade UV por subset a partir da v6). Não foi implementada a decodificação desses blocos. O XML pode mencionar o mesmo shapeId mais de uma vez. A associação é feita pelo externalShapesFile resolvido dentro do ZIP; não comprova que o ID exista no binário. Alterar 07 para 05 não converte a geometria.</p>
+<p class="muted">Fontes comunitárias: <a style="color:var(--light)" href="https://github.com/Donkie/I3DShapesTool" target="_blank" rel="noopener">I3DShapesTool</a>; <a style="color:var(--light)" href="https://github.com/nadine-brinkmann/i3d-to-objx/blob/master/NOTES.md" target="_blank" rel="noopener">notas do cabeçalho</a> e <a style="color:var(--light)" href="https://github.com/BrewingCoder/giants-fs-codecs/blob/master/shapes_codec.py" target="_blank" rel="noopener">giants-fs-codecs: layout de entidades</a>.</p></details>
+<div class="actions"><button id="binaryJson" class="secondary">Baixar análise binária (JSON)</button></div>
 </div>
-
+<details><summary>Arquivos I3D e texturas DDS</summary><pre id="assets"></pre></details>
+<div class="sub"><h3>Incompatibilidades e referências</h3><div class="toolbar"><select id="severity" aria-label="Filtrar incompatibilidades"><option value="all">Todas</option><option value="critical">Bloqueios</option><option value="warning">Atenção</option><option value="fix">Correções</option><option value="info">Informações</option></select><input id="query" type="search" placeholder="Buscar arquivo..." aria-label="Buscar arquivo"></div><div class="scroll"><table><thead><tr><th>Tipo</th><th>Arquivo</th><th>Detalhe</th></tr></thead><tbody id="issues"></tbody></table></div><p class="muted" id="issueCount" style="margin-top:7px"></p></div>
+</section>
+<section class="panel" id="exportPanel" hidden>
+<h2>3. Exportar ZIP experimental</h2>
+<label class="switch"><input id="fixCase" type="checkbox" checked><div><strong>Corrigir maiúsculas, minúsculas e barras</strong><small>Só quando existe um único caminho local correspondente.</small></div></label>
+<label class="switch"><input id="fixExt" type="checkbox"><div><strong>Trocar referência PNG ↔ DDS, se o outro arquivo existir</strong><small>Opcional. Não converte nem modifica a textura.</small></div></label>
+<label class="switch"><input id="desc" type="checkbox" disabled><div><strong>Usar descVersion do ZIP de referência</strong><small>Experimento de registro na loja. Não garante compatibilidade de motor, física ou gráfico.</small></div></label>
+<p class="muted" style="margin-top:12px">Malhas, texturas, scripts e demais arquivos são preservados. XMLs alterados serão revalidados. O ZIP exportado passa por verificação CRC de todos os arquivos.</p>
+<div class="notice" id="exportNotice"></div>
+<div class="actions"><button id="export" class="primary">Gerar ZIP experimental</button><button id="report" class="secondary">Baixar relatório</button></div>
+<progress id="exportProgress" max="100" value="0" hidden></progress><div id="exportStatus" role="status" aria-live="polite" class="muted" style="margin-top:10px"></div>
+</section>
+<footer>FS Mod Converter 2.1 • Alisson • Processamento local</footer>
+<details class="panel"><summary>Resultados de referência dos Valtra originais</summary>
+<p class="muted" style="margin-top:10px">Teste de desenvolvimento com os ZIPs previamente enviados: FS19_ValtraASeries.zip e FS22_ValtraASeriesSA_NattoEdit.zip. Valores fixos de referência; os resultados acima são calculados a partir dos arquivos selecionados.</p>
+<div class="scroll"><table><thead><tr><th>Arquivo</th><th>Bytes</th><th>Header</th><th>CRC-32</th><th>IDs XML únicos</th></tr></thead><tbody>
+<tr><td>FS19 ASeries</td><td>9596184</td><td>05 00 D6 00</td><td>0526EFC3</td><td>193</td></tr>
+<tr><td>FS19 A5Series</td><td>9611612</td><td>05 00 A5 00</td><td>80308619</td><td>194</td></tr>
+<tr><td>FS22 A144</td><td>11072892</td><td>07 00 D5 00</td><td>B04DDDA4</td><td>231</td></tr>
+</tbody></table></div>
+<p class="muted" style="margin-top:10px">18 arquivos shapes validados (8 FS19, 10 FS22). Teste do núcleo JavaScript em Node com adaptador XML: todos os shapes foram associados e validados por CRC; exportação de origem com correção de caminhos e descVersion 80 → 53: 12 XMLs modificados, 120 entradas conferidas, 10 shapes comparados byte a byte sem alteração. Interface e execução no Android ainda não testadas diretamente. Sem decodificação nem conversão de geometria.</p>
+</details>
+</main>
 <script>
-
-const entrada = document.getElementById("mod");
-const status = document.getElementById("status");
-const progresso = document.getElementById("progresso");
-const btnAnalisar = document.getElementById("btnAnalisar");
-const btnConverter = document.getElementById("btnConverter");
-const btnRelatorio = document.getElementById("btnRelatorio");
-const remover = document.getElementById("remover");
-
-let original = null;
-let relatorio = "";
-let dados = null;
-
-entrada.onchange = function(){
-original = null;
-dados = null;
-relatorio = "";
-progresso.value = 0;
-btnConverter.disabled = true;
-btnRelatorio.disabled = true;
-status.textContent = "Arquivo selecionado.";
-};
-
-function lerXML(texto){
-if(/<!DOCTYPE/i.test(texto)){
-throw new Error("DOCTYPE não permitido.");
-}
-
-const doc = new DOMParser()
-.parseFromString(texto,"application/xml");
-
-if(doc.querySelector("parsererror")){
-throw new Error("XML inválido.");
-}
-
-return doc;
-}
-
-async function lerTexto(arquivo){
-const bytes = await arquivo.async("uint8array");
-
-if(bytes.length > 10000000){
-throw new Error("Arquivo XML muito grande.");
-}
-
-const inicio = new TextDecoder()
-.decode(bytes.slice(0,250));
-
-const declaracao = inicio.match(
-/encoding\s*=\s*["']([^"']+)["']/i
-);
-
-const encoding = declaracao
-? declaracao[1]
-: "utf-8";
-
-return new TextDecoder(
-encoding,{fatal:true}
-).decode(bytes);
-}
-
-function salvarXML(doc){
-const texto = new XMLSerializer()
-.serializeToString(doc)
-.replace(/^<\?xml[^?]*\?>\s*/i,"");
-
-const resultado =
-'<?xml version="1.0" encoding="UTF-8"?>\n'+texto;
-
-lerXML(resultado);
-return resultado;
-}
-
-function baixar(blob,nome){
-const url = URL.createObjectURL(blob);
-const a = document.createElement("a");
-
-a.href = url;
-a.download = nome;
-
-document.body.appendChild(a);
-a.click();
-a.remove();
-
-setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
-
-function ocupado(valor){
-entrada.disabled = valor;
-btnAnalisar.disabled = valor;
-remover.disabled = valor;
-btnConverter.disabled = valor || !original;
-btnRelatorio.disabled = valor || !relatorio;
-}
-
-function nomeSeguro(nome){
-return nome.replace(/^FS22_/i,"")
-.replace(/\.zip$/i,"")
-.replace(/[^a-zA-Z0-9_]/g,"_");
-}
-
-async function analisar(){
-
-const arquivo = entrada.files[0];
-
-if(!arquivo){
-status.textContent = "Selecione um MOD.";
-return;
-}
-
-original = null;
-dados = null;
-relatorio = "";
-
-ocupado(true);
-progresso.value = 0;
-
-try{
-
-if(typeof JSZip === "undefined"){
-throw new Error("Biblioteca ZIP não carregada.");
-}
-
-if(arquivo.size > 157286400){
-throw new Error("Limite atual: 150 MB.");
-}
-
-status.textContent = "Abrindo arquivo ZIP...";
-
-const zip = await JSZip.loadAsync(arquivo);
-
-const nomes = Object.keys(zip.files)
-.filter(n => !zip.files[n].dir);
-
-if(!zip.file("modDesc.xml")){
-throw new Error("modDesc.xml não encontrado na raiz.");
-}
-
-const desc = lerXML(
-await lerTexto(zip.file("modDesc.xml"))
-);
-
-if(desc.documentElement.localName !== "modDesc"){
-throw new Error("modDesc.xml inválido.");
-}
-
-const versao = desc.documentElement
-.getAttribute("descVersion");
-
-const xml = nomes.filter(n=>/\.xml$/i.test(n));
-const i3d = nomes.filter(n=>/\.i3d$/i.test(n));
-const dds = nomes.filter(n=>/\.dds$/i.test(n));
-const lua = nomes.filter(n=>/\.lua$/i.test(n));
-const gls = nomes.filter(n=>/\.gls$/i.test(n));
-
-const avisos = [];
-const invalidos = [];
-const modelos = [];
-const recursos = new Set();
-const veiculos = [];
-
-const documentos = [...xml,...i3d];
-
-for(let i=0;i<documentos.length;i++){
-
-const nome = documentos[i];
-
-status.textContent = "Analisando: "+nome;
-
-progresso.value = Math.round(
-(i+1)/documentos.length*100
-);
-
-try{
-
-const texto = await lerTexto(zip.file(nome));
-const doc = lerXML(texto);
-
-const refs = texto.match(
-/\$dataS?\/[^"'<> \r\n]+/gi
-)||[];
-
-refs.forEach(r=>recursos.add(r));
-
-if(doc.documentElement.localName === "vehicle"){
-
-veiculos.push(nome);
-
-for(const el of Array.from(
-doc.documentElement.children
-)){
-
-if(["licensePlates","cropSensor"].includes(
-el.localName
-)){
-avisos.push(nome+": "+el.localName+
-" deve ser revisado para FS19.");
-}
-
-}
-
-}
-
-if(/\.i3d$/i.test(nome)){
-
-const exp = doc.querySelector("Asset Export");
-const editor = exp
-? exp.getAttribute("version")
-: "Desconhecido";
-
-modelos.push(nome+" — Editor "+editor);
-
-if(parseInt(editor,10)>=9){
-avisos.push(nome+
-": reexportação e revisão do modelo necessárias.");
-}
-
-}
-
-}catch(e){
-invalidos.push(nome+": "+e.message);
-}
-
-}
-
-if(lua.length){
-avisos.push(
-"Scripts LUA encontrados. Verificar se são utilizados e compatíveis com o FS19."
-);
-}
-
-if(gls.length){
-avisos.push(
-"Arquivos de som GLS encontrados: revisar no FS19."
-);
-}
-
-dados = {
-versao,
-veiculos,
-invalidos
-};
-
-relatorio =
-"FS MOD CONVERTER 1.3\n\n"+
-"MOD: "+arquivo.name+"\n"+
-"DescVersion original: "+versao+"\n"+
-"DescVersion destino: 53\n"+
-"Total de arquivos: "+nomes.length+"\n\n"+
-"XML: "+xml.length+"\n"+
-"I3D: "+i3d.length+"\n"+
-"DDS: "+dds.length+"\n"+
-"LUA: "+lua.length+"\n"+
-"GLS: "+gls.length+"\n\n"+
-"VEÍCULOS:\n"+veiculos.join("\n")+
-"\n\nMODELOS 3D:\n"+modelos.join("\n")+
-"\n\nAVISOS:\n"+avisos.join("\n")+
-"\n\nXML/I3D INVÁLIDOS:\n"+
-(invalidos.join("\n")||"Nenhum encontrado")+
-"\n\nREFERÊNCIAS AO JOGO:\n"+
-Array.from(recursos).join("\n")+
-"\n\nReferências externas ainda não verificadas no FS19.";
-
-if(invalidos.length===0 && Number(versao)>53){
-original = arquivo;
-}
-
-status.textContent =
-"✅ ANÁLISE CONCLUÍDA\n\n"+
-"DescVersion: "+versao+"\n"+
-"Arquivos: "+nomes.length+"\n"+
-"Veículos: "+veiculos.length+"\n"+
-"XML: "+xml.length+"\n"+
-"I3D: "+i3d.length+"\n"+
-"DDS: "+dds.length+"\n"+
-"LUA: "+lua.length+"\n\n"+
-"Avisos: "+avisos.length+"\n"+
-"Referências externas: "+recursos.size+"\n"+
-"Arquivos com erro: "+invalidos.length+"\n\n"+
-(original
-? "Conversão experimental disponível."
-: "Conversão indisponível para este arquivo.")+
-"\n\nBaixe o relatório para ver os detalhes.";
-
-}catch(e){
-status.textContent = "❌ Erro: "+e.message;
-}finally{
-ocupado(false);
-}
-
-}
-
-function corrigirCaminho(caminho,nomes){
-
-if(!caminho || caminho.startsWith("$")){
-return caminho;
-}
-
-if(nomes.includes(caminho)){
-return caminho;
-}
-
-const encontrados = nomes.filter(
-n=>n.toLowerCase()===caminho.toLowerCase()
-);
-
-return encontrados.length===1
-? encontrados[0]
-: caminho;
-
-}
-
-async function converter(){
-
-if(!original || !dados)return;
-
-ocupado(true);
-progresso.value = 0;
-
-const alteracoes = [];
-
-try{
-
-const zip = await JSZip.loadAsync(original);
-
-const nomes = Object.keys(zip.files)
-.filter(n=>!zip.files[n].dir);
-
-const doc = lerXML(
-await lerTexto(zip.file("modDesc.xml"))
-);
-
-doc.documentElement
-.setAttribute("descVersion","53");
-
-alteracoes.push(
-"modDesc.xml: "+dados.versao+" → 53"
-);
-
-const itens = doc.querySelectorAll(
-"storeItem[xmlFilename], brand[image]"
-);
-
-for(const item of itens){
-
-const atributo = item.hasAttribute("xmlFilename")
-? "xmlFilename"
-: "image";
-
-const anterior = item.getAttribute(atributo);
-const novo = corrigirCaminho(anterior,nomes);
-
-if(novo!==anterior){
-
-item.setAttribute(atributo,novo);
-
-alteracoes.push(
-"Corrigido: "+anterior+" → "+novo
-);
-
-}
-
-}
-
-const icone = doc.querySelector("iconFilename");
-
-if(icone){
-
-const anterior = icone.textContent.trim();
-const novo = corrigirCaminho(anterior,nomes);
-
-if(novo!==anterior){
-
-icone.textContent = novo;
-
-alteracoes.push(
-"Ícone corrigido: "+anterior+" → "+novo
-);
-
-}
-
-}
-
-zip.file("modDesc.xml",salvarXML(doc));
-
-for(const nome of dados.veiculos){
-
-const veiculo = lerXML(
-await lerTexto(zip.file(nome))
-);
-
-let mudou = false;
-
-if(remover.checked){
-
-for(const el of Array.from(
-veiculo.documentElement.children
-)){
-
-if(["licensePlates","cropSensor"].includes(
-el.localName
-)){
-
-alteracoes.push(
-nome+": removido "+el.localName
-);
-
-el.remove();
-mudou = true;
-
-}
-
-}
-
-}
-
-if(mudou){
-zip.file(nome,salvarXML(veiculo));
-}
-
-}
-
-status.textContent = "Gerando ZIP experimental...";
-
-const novoZIP = await zip.generateAsync({
-
-type:"blob",
-compression:"DEFLATE",
-compressionOptions:{level:3}
-
-},function(meta){
-
-progresso.value = meta.percent;
-
-status.textContent =
-"Gerando ZIP: "+Math.round(meta.percent)+"%";
-
-});
-
-const nomeFinal =
-"FS19_"+nomeSeguro(original.name)+
-"_Experimental.zip";
-
-baixar(novoZIP,nomeFinal);
-
-relatorio +=
-"\n\nALTERAÇÕES REALIZADAS:\n"+
-alteracoes.join("\n")+
-"\n\nConversão parcial. Compatibilidade não validada.";
-
-status.textContent =
-"✅ ZIP EXPERIMENTAL GERADO!\n\n"+
-nomeFinal+"\n\n"+
-alteracoes.join("\n")+
-"\n\nArquivo original preservado.\n\n"+
-"⚠️ I3D, shapes, shaders, sons e scripts "+
-"ainda precisam de revisão.\n\n"+
-"Teste necessário no FS19 para PC.";
-
-}catch(e){
-status.textContent = "❌ Erro: "+e.message;
-}finally{
-ocupado(false);
-}
-
-}
-
-function baixarRelatorio(){
-
-if(!relatorio)return;
-
-const blob = new Blob(
-[relatorio],
-{type:"text/plain;charset=utf-8"}
-);
-
-baixar(blob,"Relatorio_FSModConverter.txt");
-
-}
-
-</script>
-</body>
-</html>
+'use strict';
+const $=id=>document.getElementById(id);
+const enc=new TextEncoder(), utf8=new TextDecoder('utf-8',{fatal:true}), xmlDecoder=new TextDecoder('utf-8',{fatal:true});
+const MiB=1024*1024, LIMIT=512*MiB, MAX_ENTRY=256*MiB, MAX_TOTAL=2*1024*MiB, MAX_TEXT=8*MiB, MAX_ENTRIES=10000;
+const CRC_TABLE=Uint32Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=(n&1)?(0xedb88320^(n>>>1)):(n>>>1);return n>>>0});
+const view=b=>new DataView(b.buffer,b.byteOffset,b.byteLength);
+const u16=(b,o)=>view(b).getUint16(o,true),u32=(b,o)=>view(b).getUint32(o,true);
+const crcUpdate=(crc,b)=>{for(let i=0;i<b.length;i++)crc=CRC_TABLE[(crc^b[i])&255]^(crc>>>8);return crc>>>0};
+const crc32=b=>(crcUpdate(0xffffffff,b)^0xffffffff)>>>0;
+const hex=b=>Array.from(b,x=>x.toString(16).padStart(2,'0').toUpperCase()).join(' ');
+const size=n=>n<1024?n+' B':n<MiB?(n/1024).toFixed(1)+' KB':(n/MiB).toFixed(1)+' MB';
+const same=(a,b)=>a.length===b.length&&a.every((v,i)=>v===b[i]);
+const read=async(blob,a,b)=>new Uint8Array(await blob.slice(a,b).arrayBuffer());
+const yieldUI=()=>new Promise(r=>setTimeout(r,0));
+function assert(v,m){if(!v)throw new Error(m)}
+function safeName(n){return n.length>0&&!n.includes('\\')&&!n.startsWith('/')&&!/^[a-z]:/i.test(n)&&!n.includes('\0')&&!n.split('/').some(p=>p==='..'||p==='.')&& !n.includes('//')}
+function decodeName(b,flags){if(!(flags&2048)&&b.some(v=>v>=128))throw new Error('Nome legado não ASCII sem marca UTF-8: ZIP não suportado. Recompacte com nomes UTF-8.');return utf8.decode(b)}
+class Zip {
+ constructor(blob,entries){this.blob=blob;this.entries=entries;this.map=new Map(entries.map(e=>[e.name,e]));this.fold=new Map();for(const e of entries){const k=e.name.toLowerCase();if(!this.fold.has(k))this.fold.set(k,[]);this.fold.get(k).push(e.name)}}
+ static async open(blob){
+  assert(blob.size>=22&&blob.size<=LIMIT,'ZIP fora do limite de 512 MB ou inválido.');
+  const tail=await read(blob,Math.max(0,blob.size-65557),blob.size);let pos=-1;
+  for(let i=tail.length-22;i>=0;i--)if(u32(tail,i)===0x06054b50&&i+22+u16(tail,i+20)===tail.length){pos=i;break}
+  assert(pos>=0,'Fim do ZIP não encontrado.');
+  const count=u16(tail,pos+10),cdSize=u32(tail,pos+12),cdOff=u32(tail,pos+16),end=blob.size-tail.length+pos;
+  assert(u16(tail,pos+4)===0&&u16(tail,pos+6)===0&&u16(tail,pos+8)===count,'ZIP multidisco não suportado.');
+  assert(count>0&&count<65535&&count<=MAX_ENTRIES&&cdOff!==0xffffffff&&cdSize!==0xffffffff&&cdOff+cdSize===end&&cdSize<=32*MiB,'ZIP64 ou diretório ZIP inválido.');
+  const cd=await read(blob,cdOff,cdOff+cdSize);let p=0,total=0;const entries=[],seen=new Set();
+  for(let i=0;i<count;i++){
+   assert(p+46<=cd.length&&u32(cd,p)===0x02014b50,'Diretório central corrompido.');
+   const flags=u16(cd,p+8),method=u16(cd,p+10),crc=u32(cd,p+16),csize=u32(cd,p+20),usize=u32(cd,p+24),nl=u16(cd,p+28),xl=u16(cd,p+30),cl=u16(cd,p+32),off=u32(cd,p+42),attrs=u32(cd,p+38);
+   assert(p+46+nl+xl+cl<=cd.length,'Registro ZIP truncado.');
+   assert((flags&~(2|4|8|2048))===0&&(method===0||method===8),'ZIP criptografado ou método de compressão não suportado.');
+   assert(usize<=MAX_ENTRY&&csize<=LIMIT&&off<cdOff&&(method!==0||csize===usize),'Arquivo ZIP excede o limite ou tamanho inconsistente.');
+   const nb=cd.slice(p+46,p+46+nl),name=decodeName(nb,flags);
+   assert(safeName(name)&&!seen.has(name)&&((attrs>>>16)&0xf000)!==0xa000,'Caminho inseguro, duplicado ou link simbólico no ZIP: '+name);
+   const dir=name.endsWith('/');assert(!dir||usize===0,'Diretório inválido: '+name);
+   total+=usize;assert(total<=MAX_TOTAL,'ZIP descompactado excede 2 GB.');
+   seen.add(name);entries.push({name,nb,flags,method,crc,csize,usize,off,attrs,dir,time:u16(cd,p+12),date:u16(cd,p+14)});p+=46+nl+xl+cl;
+  }
+  assert(p===cd.length,'Dados extras não reconhecidos no diretório central.');
+  const ranges=[];
+  for(const e of entries){
+   const h=await read(blob,e.off,e.off+30);
+   assert(h.length===30&&u32(h,0)===0x04034b50&&u16(h,6)===e.flags&&u16(h,8)===e.method,'Cabeçalho local inválido: '+e.name);
+   const nl=u16(h,26),xl=u16(h,28),nameb=await read(blob,e.off+30,e.off+30+nl);
+   assert(same(e.nb,nameb),'Nome local divergente: '+e.name);
+   if(!(e.flags&8))assert(u32(h,14)===e.crc&&u32(h,18)===e.csize&&u32(h,22)===e.usize,'Tamanho/CRC local divergente: '+e.name);
+   e.start=e.off+30+nl+xl; e.end=e.start+e.csize;
+   assert(e.end<=cdOff,'Dados ZIP fora do limite: '+e.name);ranges.push([e.off,e.end]);
+  }
+  ranges.sort((a,b)=>a[0]-b[0]);for(let i=1;i<ranges.length;i++)assert(ranges[i][0]>=ranges[i-1][1],'Entradas ZIP sobrepostas.');
+  return new Zip(blob,entries);
+ }
+ stream(e){let s=this.blob.slice(e.start,e.end).stream();if(e.method===8){assert(typeof DecompressionStream!=='undefined','Atualize o Chrome: descompressão não disponível.');try{s=s.pipeThrough(new DecompressionStream('deflate-raw'))}catch(_){throw new Error('O navegador não suporta DEFLATE bruto. Use Chrome Android atualizado.')}}return s}
+ async inspect(e,limit=Infinity,verify=false){
+  const rd=this.stream(e).getReader();let n=0,c=0xffffffff;const parts=[];let kept=0;
+  try{while(true){const {done,value}=await rd.read();if(done)break;n+=value.length;assert(n<=e.usize&&n<=MAX_ENTRY,'Tamanho descompactado inválido: '+e.name);if(verify)c=crcUpdate(c,value);if(kept<limit){const sub=value.slice(0,Math.min(value.length,limit-kept));parts.push(sub);kept+=sub.length}if(!verify&&kept>=limit){await rd.cancel();break}}if(verify){assert(n===e.usize&&((c^0xffffffff)>>>0)===e.crc,'CRC inválido: '+e.name)}}finally{rd.releaseLock()}
+  const out=new Uint8Array(kept);let off=0;for(const b of parts){out.set(b,off);off+=b.length}return out;
+ }
+ async text(e){assert(e.usize<=MAX_TEXT,'XML muito grande: '+e.name);const b=await this.inspect(e,Infinity,true);const head=new TextDecoder('windows-1252').decode(b.subarray(0,200));const label=(head.match(/encoding\s*=\s*['"]([^'"]+)/i)||[])[1];if(b[0]===255&&b[1]===254)return new TextDecoder('utf-16le',{fatal:true}).decode(b);if(b[0]===254&&b[1]===255)return new TextDecoder('utf-16be',{fatal:true}).decode(b);if(b[0]===0xef&&b[1]===0xbb&&b[2]===0xbf){try{return xmlDecoder.decode(b)}catch(e){if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b.subarray(3));throw e}}if(label&& !/^utf-?8$/i.test(label))return new TextDecoder(label,{fatal:true}).decode(b);return xmlDecoder.decode(b)}
+ async verifyAll(c
